@@ -8,9 +8,9 @@ import { openContactModal } from "@/components/ui/contact-modal"
 
 const NAV_ITEMS = [
   { label: "Work", href: "/work" },
-  { label: "Services", href: "/#services" },
-  { label: "Studio", href: "/#studio" },
-  { label: "Insights", href: "/#insights" },
+  { label: "Services", href: "/services" },
+  { label: "Studio", href: "/studio" },
+  { label: "Insights", href: "/insights" },
   { label: "Talk", action: "contact" as const },
 ]
 
