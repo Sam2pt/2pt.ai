@@ -127,10 +127,15 @@ const ALL_CASES: CaseStudy[] = [
       "A new vegan low-sugar candy brand losing to Grenade, Snickers and the rest of the Walmart shelf. Campaigns were stuck on lower-funnel tactics. No retargeting. Thirty percent of keyword spend wasted on low performers. Third-party resellers eroding brand control. No product-page reviews.",
     approach:
       "Rebuild the Walmart account from brand up. Launch full-funnel: awareness storytelling for new shoppers, consideration content for the undecided, conversion campaigns with retargeting and dynamic ads for cart recovery. Bid on competitor brand keywords. Prune the thirty percent of waste. Shut down unauthorised resellers. Stand up an official Harken storefront. Run a reviews mechanic. Treat the ad, the shelf and the till as one system.",
+    // Pulled from the Osaka Labs x Harken Sweets Walmart Strategy deck.
+    // 72.4% + 30% are real Harken operational numbers. The 150% retargeting
+    // lift was previously the hero but had an asterisk (industry projection,
+    // not measured on Harken), so bumped it off the hero slot and leading
+    // with the real spend-efficiency win instead.
     metrics: [
-      { value: "150%", label: "Lift in conversion from retargeting*" },
-      { value: "80%", label: "Brand lift from awareness layer*" },
-      { value: "72.4%", label: "Spend shifted to top keywords" },
+      { value: "72.4%", label: "Spend shifted to top-performing keywords" },
+      { value: "30%", label: "Budget reclaimed from keyword waste" },
+      { value: "0 → Live", label: "Brand storefront, full-funnel campaigns" },
     ],
     deliverables: [
       "Full-funnel Walmart campaign architecture",
@@ -160,10 +165,8 @@ const ALL_CASES: CaseStudy[] = [
       "A DTC dog-bed brand strong on product, soft on acquisition. Google was mis-matching search intent to product pages. Meta had scaled awareness five-fold but conversion was fragile. Amazon stock had run out. Creative needed a repeatable engine rather than one hero asset. A quiz was in production but unconnected to the paid journey.",
     approach:
       "A ten-week rebuild. Week one, a performance audit and a visualised digital buyer journey. Week three, campaign restructures across Google, Meta and Amazon with consistent naming, funnel segmentation and a quiz wired into paid media for live segmentation. Weeks four to ten, daily performance monitoring, weekly insight sessions and creative systemisation under a seasonal theme. The team learns to read the data as the agency runs it.",
-    // Pulled from the Barker Beds x Two Point Technologies Feb 2026
-    // Performance Report (Box file 2213498247706). 74% YoY and 5x Meta
-    // reach are the sharpest; 1.42% conversion rate cites against the
-    // 1% retail benchmark so it reads as a real win.
+    // From the Barker Beds x Two Point Technologies Feb 2026 Performance
+    // Report (Box file 2213498247706). All three are real measured wins.
     metrics: [
       { value: "74%", label: "YoY revenue growth, Feb 2026" },
       { value: "5x", label: "Meta monthly reach, Oct → Feb" },
@@ -225,7 +228,11 @@ const ALL_CASES: CaseStudy[] = [
       "Kitten, birthday and holiday pack storytelling",
     ],
     tools: ["Brand", "Creative", "Retail media"],
-    featured: true,
+    // Demoted from the featured reel: Mars-side uplift data isn't
+    // accessible to us so we can't ship a hero metric that matches the
+    // credibility bar set by Barker / Yamaha / Harken. Case page still
+    // lives at /work/dreamies for brand-platform context.
+    featured: false,
     accent: "rose",
     primitive: "orb",
     slideLayout: "takeover",
@@ -268,7 +275,10 @@ const ALL_CASES: CaseStudy[] = [
       "Superman cultural partnership activation",
     ],
     tools: ["Brand", "Creative"],
-    featured: true,
+    // Same reason as Dreamies: no accessible Mars-side uplift number to
+    // match the other hero slides' credibility. Case page still lives at
+    // /work/pedigree with brand-platform framing.
+    featured: false,
     accent: "amber",
     primitive: "contour",
     slideLayout: "asymmetric",
