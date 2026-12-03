@@ -3,7 +3,8 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { SERVICES } from "@/lib/services"
-import { TONES, type ToneName } from "@/lib/palette"
+import { TONES } from "@/lib/palette"
+import { serviceTone } from "@/lib/work-tones"
 
 // Set in type rather than logos: favicon services return square app icons
 // with opaque backgrounds, which collapse to white blocks on the dark hero.
@@ -34,18 +35,10 @@ const BRANDS = [
   "Declaration Partners",
 ]
 
-// The six disciplines the headline's "integrated" refers to, one tone each.
-const DISCIPLINE_TONES: Record<string, ToneName> = {
-  strategy: "cobaltPink",
-  creative: "pinkTomato",
-  media: "aubergineLime",
-  brand: "chartreusePlum",
-  "customer-intelligence": "forestMint",
-  technology: "butterCobalt",
-}
+const FIELD = TONES.chartreusePlum
 
 function DisciplineTile({ slug, index, name, tagline }: { slug: string; index: string; name: string; tagline: string }) {
-  const t = TONES[DISCIPLINE_TONES[slug] ?? "aubergineLime"]
+  const t = serviceTone(slug)
   return (
     <Link
       href={`/services/${slug}`}
@@ -93,26 +86,27 @@ export function TypographicHero() {
   return (
     <section
       aria-label="Hero"
-      className="relative bg-[var(--2pt-black)] text-[var(--2pt-white)] min-h-dvh flex flex-col overflow-hidden"
+      className="relative min-h-dvh flex flex-col overflow-hidden"
+      style={{ backgroundColor: FIELD.bg, color: FIELD.ink, ["--hero-ink" as string]: FIELD.ink }}
     >
       {/* Top system strip */}
       <div className="relative z-10 flex items-center justify-between max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16 pt-16 md:pt-20 text-[10px] font-mono tracking-[0.3em] uppercase">
-        <div className="flex items-center gap-3 text-[var(--2pt-white)]/70">
+        <div className="flex items-center gap-3 text-[var(--hero-ink)]/70">
           <span className="relative inline-flex w-1.5 h-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--2pt-green)] opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--2pt-green)]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--hero-ink)] opacity-75" />
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--hero-ink)]" />
           </span>
-          <span className="text-[var(--2pt-white)]/80">Live</span>
-          <span className="text-[var(--2pt-white)]/30">·</span>
-          <span className="text-[var(--2pt-white)]/65 hidden md:inline">Two Point Technologies</span>
+          <span className="text-[var(--hero-ink)]/80">Live</span>
+          <span className="text-[var(--hero-ink)]/30">·</span>
+          <span className="text-[var(--hero-ink)]/65 hidden md:inline">Two Point Technologies</span>
         </div>
-        <div className="flex items-center gap-6 text-[var(--2pt-white)]/55">
+        <div className="flex items-center gap-6 text-[var(--hero-ink)]/55">
           <span>
-            <span className="text-[var(--2pt-white)]/35 mr-2">NYC</span>
+            <span className="text-[var(--hero-ink)]/35 mr-2">NYC</span>
             <span className="tabular-nums">{nyc}</span>
           </span>
           <span>
-            <span className="text-[var(--2pt-white)]/35 mr-2">LDN</span>
+            <span className="text-[var(--hero-ink)]/35 mr-2">LDN</span>
             <span className="tabular-nums">{ldn}</span>
           </span>
         </div>
@@ -121,45 +115,45 @@ export function TypographicHero() {
       {/* Main stack, bottom-anchored */}
       <div className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-12 lg:px-16 pt-32 md:pt-40 pb-16 md:pb-24 lg:pb-28 max-w-[1600px] mx-auto w-full">
         <h1
-          className="font-semibold tracking-[-0.035em] leading-[1.02] text-[var(--2pt-white)] [text-wrap:balance] max-w-[1100px]"
+          className="font-semibold tracking-[-0.035em] leading-[1.02] text-[var(--hero-ink)] [text-wrap:balance] max-w-[1100px]"
           style={{ fontSize: "clamp(36px, 5vw, 92px)" }}
         >
           The integrated innovation studio for the{" "}
-          <span className="text-[var(--2pt-green)]">intelligent age.</span>
+          <span className="italic font-normal tracking-[-0.01em]" style={{ fontFamily: "var(--font-serif)" }}>intelligent age.</span>
         </h1>
 
-        <div className="mt-12 md:mt-16 flex flex-wrap items-center gap-x-8 md:gap-x-10 gap-y-5 text-[11px] md:text-[13px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-white)]/70">
+        <div className="mt-12 md:mt-16 flex flex-wrap items-center gap-x-8 md:gap-x-10 gap-y-5 text-[11px] md:text-[13px] font-mono tracking-[0.18em] uppercase text-[var(--hero-ink)]/70">
           <span className="inline-flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-            <span className="text-[var(--2pt-white)]/85">New York</span>
-            <span className="text-[var(--2pt-white)]/30">+</span>
-            <span className="text-[var(--2pt-white)]/85">London</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--hero-ink)]" />
+            <span className="text-[var(--hero-ink)]/85">New York</span>
+            <span className="text-[var(--hero-ink)]/30">+</span>
+            <span className="text-[var(--hero-ink)]/85">London</span>
           </span>
 
-          <span className="h-3 w-px bg-[var(--2pt-white)]/20 hidden xl:inline-block" />
+          <span className="h-3 w-px bg-[var(--hero-ink)]/20 hidden xl:inline-block" />
 
           <a
             href="https://www.anthropic.com/partners"
-            className="group inline-flex items-center gap-2 hover:text-[var(--2pt-white)] transition-colors duration-500"
+            className="group inline-flex items-center gap-2 hover:text-[var(--hero-ink)] transition-colors duration-500"
           >
             {/* Anthropic mark — a small typographic A, no raster logo */}
             <span
               aria-hidden
-              className="inline-flex items-center justify-center w-4 h-4 border border-[var(--2pt-white)]/40 text-[9px] font-semibold tracking-normal text-[var(--2pt-white)]/85 rounded-[1px]"
+              className="inline-flex items-center justify-center w-4 h-4 border border-[var(--hero-ink)]/40 text-[9px] font-semibold tracking-normal text-[var(--hero-ink)]/85 rounded-[1px]"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               A
             </span>
-            <span className="text-[var(--2pt-white)]/85">Anthropic</span>
-            <span className="text-[var(--2pt-white)]/30">·</span>
-            <span className="text-[var(--2pt-white)]/55">Claude Partner Network</span>
+            <span className="text-[var(--hero-ink)]/85">Anthropic</span>
+            <span className="text-[var(--hero-ink)]/30">·</span>
+            <span className="text-[var(--hero-ink)]/55">Claude Partner Network</span>
           </a>
 
-          <span className="h-3 w-px bg-[var(--2pt-white)]/20 hidden xl:inline-block" />
+          <span className="h-3 w-px bg-[var(--hero-ink)]/20 hidden xl:inline-block" />
 
           <Link
             href="#work"
-            className="group inline-flex items-baseline gap-2 text-[var(--2pt-white)]/80 hover:text-[var(--2pt-white)] transition-colors duration-500 border-b border-[var(--2pt-white)]/25 hover:border-[var(--2pt-green)] pb-0.5"
+            className="group inline-flex items-baseline gap-2 text-[var(--hero-ink)]/80 hover:text-[var(--hero-ink)] transition-colors duration-500 border-b border-[var(--hero-ink)]/25 hover:border-[var(--hero-ink)] pb-0.5"
           >
             The work
             <span aria-hidden className="transition-transform duration-500 group-hover:translate-y-0.5 inline-block">
@@ -174,15 +168,15 @@ export function TypographicHero() {
           ))}
         </div>
 
-        <div className="mt-16 md:mt-20 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">
-          <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-5">
+        <div className="mt-16 md:mt-20 border-t border-[var(--hero-ink)]/15 pt-8 md:pt-10">
+          <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--hero-ink)]/50 mb-5">
             Clients include
           </p>
           <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-x-8">
             {BRANDS.map((name) => (
               <li
                 key={name}
-                className="border-t border-[var(--2pt-white)]/10 py-3 md:py-3.5 font-medium tracking-[-0.02em] leading-[1.2] text-[var(--2pt-white)]/85"
+                className="border-t border-[var(--hero-ink)]/10 py-3 md:py-3.5 font-medium tracking-[-0.02em] leading-[1.2] text-[var(--hero-ink)]/85"
                 style={{ fontSize: "clamp(15px, 1.25vw, 20px)" }}
               >
                 {name}
@@ -192,15 +186,6 @@ export function TypographicHero() {
         </div>
       </div>
 
-      {/* Subtle ambient green wash */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 82% 80%, rgba(74,222,128,0.14) 0%, transparent 60%)",
-        }}
-      />
     </section>
   )
 }
