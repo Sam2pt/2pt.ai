@@ -19,6 +19,8 @@ export const TONES = {
   pinkForest: { bg: "#FF9ACB", ink: "#0B3D20" },
   // Pedigree orange with cocoa ink (6.9:1).
   orangeCocoa: { bg: "#F7941D", ink: "#3A1A00" },
+  // THIS sky blue with chocolate ink, from this.co.
+  skyChocolate: { bg: "#BFE3FF", ink: "#2B1810" },
   // Yamaha black with purple ink (6.5:1).
   blackViolet: { bg: "#0B0812", ink: "#A47CFF" },
 } satisfies Record<string, Tone>

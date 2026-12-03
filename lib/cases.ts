@@ -298,7 +298,7 @@ const ALL_CASES: CaseStudy[] = [
     metrics: [
       { value: "1.9M", label: "Paid social impressions in a month" },
       { value: "3,246", label: "New followers in two months" },
-      { value: "$1.22", label: "Cost per new follower" },
+      { value: "$1.22", label: "Per new potential customer" },
     ],
     deliverables: [
       "Blind taste test film",

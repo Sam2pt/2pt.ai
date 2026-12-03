@@ -12,7 +12,7 @@ const CASE_TONE_NAMES: Record<string, ToneName> = {
   yazoo: "chartreusePlum",
   "fortnum-mason": "tealPeach",
   ncr: "blackFlame",
-  this: "skyBrick",
+  this: "skyChocolate",
 }
 
 const SERVICE_TONE_NAMES: Record<string, ToneName> = {
@@ -31,8 +31,8 @@ export function serviceTone(slug: string): Tone {
   return TONES[SERVICE_TONE_NAMES[slug] ?? "forestMint"]
 }
 
-// Food reads badly in duotone, so these cases show photography in full colour.
-const FULL_COLOUR_CASES = new Set(["this"])
+// Cases that show photography in full colour instead of the duotone.
+const FULL_COLOUR_CASES = new Set<string>()
 
 export function caseUsesDuotone(slug: string): boolean {
   return !FULL_COLOUR_CASES.has(slug)
