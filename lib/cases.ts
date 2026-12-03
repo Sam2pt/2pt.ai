@@ -111,7 +111,8 @@ const ALL_CASES: CaseStudy[] = [
     primitive: "mesh",
     slideLayout: "split",
     imageSrc: "/images/yamaha-genos2-studio.png",
-    videoSrc: "/videos/work/yamaha/yamaha-moment.mp4",
+    // Video removed — statics with light motion read more premium than
+    // Box's preview-compressed clips.
     secondaryImageSrc: "/images/work/yamaha/yamaha-mopiano.png",
   },
   {
@@ -156,7 +157,7 @@ const ALL_CASES: CaseStudy[] = [
     primitive: "wedge",
     slideLayout: "oversize-metric",
     imageSrc: "/images/harkenall-1.jpg",
-    videoSrc: "/videos/work/harken-sweets/harken-shrunk-the-bar.mp4",
+    // Video removed — static reads sharper at viewport scale.
     secondaryImageSrc: "/images/work/harken-sweets/harken-walmart-purple.png",
   },
   {
@@ -247,7 +248,6 @@ const ALL_CASES: CaseStudy[] = [
     // sofa / pack in the frame.
     imageSrc: "/images/work/dreamies/dreamies-shot-4.jpg",
     imagePosition: "center 40%",
-    videoSrc: "/videos/work/dreamies/dreamies-the-wall.mp4",
     secondaryImageSrc: "/images/work/dreamies/dreamies-bite.png",
   },
   {

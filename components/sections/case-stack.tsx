@@ -187,46 +187,33 @@ function FullBleedMedia({
   return (
     <div className={position}>
       {c.imageSrc ? (
-        <Image
-          src={c.imageSrc}
-          alt={c.client}
-          fill
-          priority={priority}
-          sizes="100vw"
-          quality={92}
-          className="object-cover"
+        <div
+          className="absolute inset-0 overflow-hidden"
           style={{
-            objectPosition: c.imagePosition ?? "center",
-            transform: `scale(1.08) translate(${tilt.x * -14}px, ${tilt.y * -14}px)`,
-            transition: "transform 1200ms cubic-bezier(0.22,1,0.36,1)",
-            filter: IMAGE_FILTER,
+            // Cursor parallax on the outer layer only. The inner image
+            // runs its own slow Ken Burns zoom continuously so the slide
+            // feels alive without video weight.
+            transform: `translate(${tilt.x * -10}px, ${tilt.y * -10}px)`,
+            transition: "transform 1400ms cubic-bezier(0.22,1,0.36,1)",
           }}
-        />
+        >
+          <Image
+            src={c.imageSrc}
+            alt={c.client}
+            fill
+            priority={priority}
+            sizes="100vw"
+            quality={95}
+            className="object-cover case-ken-burns"
+            style={{
+              objectPosition: c.imagePosition ?? "center",
+              filter: IMAGE_FILTER,
+            }}
+          />
+        </div>
       ) : (
         <div className="absolute inset-0 bg-[var(--2pt-black)]" />
       )}
-      {c.videoSrc ? (
-        <video
-          ref={videoRef}
-          src={c.videoSrc}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{
-            objectPosition: c.imagePosition ?? "center",
-            transform: `scale(1.08) translate(${tilt.x * -14}px, ${tilt.y * -14}px)`,
-            transition: "transform 1200ms cubic-bezier(0.22,1,0.36,1)",
-            filter: IMAGE_FILTER,
-          }}
-        />
-      ) : null}
-      {/* Removed: film-grain overlay + green mix-blend wash. Together they
-          were adding visible noise that read as compression on top of the
-          Box preview images. Keeping only the readability gradient (added
-          by the layouts themselves). */}
     </div>
   )
 }
