@@ -56,7 +56,7 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
           {/* Logo — top left */}
           <Link
             href="/"
-            className="pointer-events-auto absolute left-6 md:left-8 top-5 inline-flex items-center gap-2 text-[22px] font-semibold italic tracking-tight text-[var(--2pt-black)] hover:text-[var(--2pt-green)] transition-colors duration-500"
+            className="pointer-events-auto absolute left-6 md:left-8 top-5 inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[var(--2pt-white)]/90 backdrop-blur-md text-[20px] font-semibold italic tracking-tight text-[var(--2pt-black)] hover:text-[var(--2pt-green)] transition-colors duration-500"
             aria-label="Two Point Technologies — home"
           >
             2pt
@@ -124,7 +124,7 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
           <div className="md:hidden fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 pt-4">
             <Link
               href="/"
-              className="text-[20px] font-semibold italic tracking-tight text-[var(--2pt-black)]"
+              className="inline-flex items-center h-10 px-4 rounded-full bg-[var(--2pt-white)]/90 backdrop-blur-md text-[18px] font-semibold italic tracking-tight text-[var(--2pt-black)]"
             >
               2pt
             </Link>
