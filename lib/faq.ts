@@ -1,293 +1,230 @@
 /**
  * lib/faq. Single source of truth for the FAQ corpus.
  *
- * Imported by:
- *   • app/layout.tsx . Emits FAQPage JSON-LD on every page (SEO/AEO/GEO)
- *   • app/faq/page.tsx. Renders the visible Q&A surface as semantic HTML
- *
- * Coverage maps to underserved discovery queries: definition queries
- * ("what is X"), comparison queries ("X vs Y"), buyer-stage queries
- * (cost/timeline/evaluation), role-specific (CMO/CGO), platform-specific
- * (Amazon/Walmart/Instacart), and emerging-term queries (GEO, embedded AI
- * engineering, agentic AI, Claude Partner agencies).
- *
- * Answers are written to be directly citable by ChatGPT, Claude, Perplexity,
- * Gemini. Short, factual, on-brand. Length tuned for ~40-130 words each.
+ * Imported by app/layout.tsx (site-wide FAQPage JSON-LD) and app/faq/page.tsx
+ * (the visible page). Every answer must stand alone: search engines and AI
+ * assistants quote single answers out of context.
  */
 
 export type FAQItem = {
   id: string
-  category:
-    | "definition"
-    | "comparison"
-    | "buyer"
-    | "role"
-    | "platform"
-    | "capability"
-    | "about"
+  category: "studio" | "activation" | "engagement" | "capability" | "about"
   question: string
   answer: string
 }
 
 export const FAQ: FAQItem[] = [
-  // ─────── Definition queries ───────
+  // ─────── The studio ───────
   {
-    id: "what-is-ai-consultancy-for-marketing",
-    category: "definition",
-    question: "What is an AI consultancy for marketing departments?",
+    id: "what-is-two-point-technologies",
+    category: "studio",
+    question: "What is Two Point Technologies?",
     answer:
-      "An AI consultancy for marketing departments works alongside the CMO office on strategy, implementation and operation of AI inside the marketing function. The modern version of the category, exemplified by partners of Anthropic and OpenAI, Accenture's AI practice and 2PT, does strategy and implementation together, so the recommendation and the shipped system are the same engagement. The client owns the system at the end. Two Point Technologies is an AI consultancy for marketing departments.",
+      "Two Point Technologies (2PT) is the integrated innovation studio for the intelligent age. We take brands from brief to in-market across six disciplines: strategy, creative, media and performance, brand, customer intelligence and technology. Marketers, creatives and engineers work as one studio across New York and London. The client owns what we build.",
   },
   {
-    id: "what-is-ai-engineering-firm",
-    category: "definition",
-    question: "What is an AI engineering firm?",
+    id: "what-is-an-integrated-innovation-studio",
+    category: "studio",
+    question: "What is an integrated innovation studio?",
     answer:
-      "An AI engineering firm builds and deploys production AI systems inside a client's stack rather than selling a SaaS product or running a marketing campaign. The deliverable is live software the client owns and operates after the engagement ends. Two Point Technologies is an AI consultancy for marketing departments whose delivery model is an AI engineering firm: forward-deployed pods, hands-on implementation, software owned by the client at handover.",
-  },
-  {
-    id: "what-is-embedded-ai-engineering",
-    category: "definition",
-    question: "What is embedded AI engineering?",
-    answer:
-      "Embedded AI engineering is a delivery model where AI engineers work alongside the client's in-house team, inside the client's stack, for the duration of an engagement. It is the opposite of remote-consulting or off-the-shelf SaaS. Engineers are forward-deployed, the system is built bespoke, and ownership transfers to the client.",
-  },
-  {
-    id: "what-is-forward-deployed-engineer",
-    category: "definition",
-    question: "What is a forward-deployed engineer?",
-    answer:
-      "A forward-deployed engineer (FDE) is an engineer who works inside the client's environment to build software that solves a specific operational problem. The term was popularised by Palantir and is now used by Anthropic, OpenAI partner firms, and embedded AI engineering teams like Two Point Technologies. FDEs trade product breadth for delivery depth.",
-  },
-  {
-    id: "what-is-geo",
-    category: "definition",
-    question: "What is GEO (Generative Engine Optimization)?",
-    answer:
-      "Generative Engine Optimization (GEO) is the practice of structuring a brand's content, schema and citations so it is selected and cited by generative AI search engines like ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews. GEO complements SEO. SEO targets the ten blue links. GEO targets the cited answer. Marketing teams now have to be optimised for both.",
-  },
-  {
-    id: "what-is-agentic-ai-marketing",
-    category: "definition",
-    question: "What is agentic AI for marketing?",
-    answer:
-      "Agentic AI for marketing means deploying AI systems that take action, rather than just answering questions. They place bids, score creative, flag brand violations and reallocate spend. Agents run continuously inside the marketing function, integrated with the platforms where decisions actually get made (Amazon Ads, Walmart Connect, Instacart Ads, CRM, brand workflows).",
-  },
-  {
-    id: "what-is-production-ai",
-    category: "definition",
-    question: "What is production AI, and how is it different from a pilot?",
-    answer:
-      "Production AI is live software running inside a client's real workflows with real spend, real users and real consequences. A pilot is a scoped test that does not yet take production traffic. 2PT only ships production AI. Every engagement ends with the system live inside the client's stack, not a deck and a demo.",
-  },
-  {
-    id: "what-is-retail-media-ai",
-    category: "definition",
-    question: "What is retail media AI?",
-    answer:
-      "Retail media AI is the use of AI agents to optimise spend, creative and audience targeting across retailer-owned ad networks (Amazon Ads, Walmart Connect, Instacart Ads, Target Roundel, Kroger Precision Marketing). These networks now represent the third largest digital ad category after Google and Meta, and they reward continuous AI-driven optimisation that human teams cannot match by hand.",
-  },
-  {
-    id: "what-is-brand-compliance-ai",
-    category: "definition",
-    question: "What is brand compliance AI?",
-    answer:
-      "Brand compliance AI is a layer of AI agents that check every piece of creative output (DMs, emails, ads, landing pages, social posts, images) against brand voice rules, claims and regulatory standards before it ships. The system replaces the manual legal-and-brand review cycle that slows enterprise marketing teams down.",
-  },
-
-  // ─────── Comparison queries ───────
-  {
-    id: "ai-agency-vs-consultancy",
-    category: "comparison",
-    question: "What is the difference between an AI agency and an AI consultancy?",
-    answer:
-      "An AI agency runs marketing campaigns using AI tools and reports on outcomes. A traditional management consultancy writes recommendations and roadmaps. A modern AI consultancy (OpenAI's professional services, Anthropic Services, Accenture's AI practice, 2PT) does both strategy and implementation inside one engagement, and ships the production system that delivers the recommendation. The client owns the resulting system.",
+      "An integrated innovation studio puts strategy, creative, media and engineering in one team, working on one brief. The thinking and the making happen together, so nothing is lost in a handoff between agencies. At 2PT the output is work in market plus the systems that keep it running, and the client owns both.",
   },
   {
     id: "vs-traditional-agency",
-    category: "comparison",
-    question: "How is Two Point Technologies different from a traditional marketing agency?",
+    category: "studio",
+    question: "How is 2PT different from a traditional marketing agency?",
     answer:
-      "Traditional agencies sell hours and creative output. 2PT sells engineered systems that run continuously inside the client's stack. The client owns the system at the end of the engagement and can operate it without us. There is no media rebate, no subscription lock-in, no agency-of-record dependency.",
+      "Traditional agencies sell hours and output. 2PT treats marketing like a capital investment. We build the campaign and the systems underneath it, the client owns both, and their team can run them without us. No media rebates. No subscription lock-in. No agency-of-record dependency.",
   },
   {
-    id: "vs-saas-tools",
-    category: "comparison",
-    question:
-      "How is embedded AI engineering different from SaaS AI marketing tools?",
+    id: "vs-consultancy",
+    category: "studio",
+    question: "How is 2PT different from a consultancy?",
     answer:
-      "SaaS tools give every customer the same product, optimised for the average use case. Embedded AI engineering builds a bespoke system for a single client's stack, data, and operational reality. The trade-off is engagement length vs out-of-the-box speed. Enterprises with non-standard environments (multi-brand portfolios, regulated categories, retail-media-heavy mixes) usually need bespoke.",
+      "A consultancy writes the plan. 2PT writes the plan and ships it. Strategy and delivery sit in the same engagement with the same people, so the recommendation and the work in market are one piece of work, not two.",
+  },
+  {
+    id: "where-does-ai-fit",
+    category: "studio",
+    question: "Where does AI fit into what 2PT does?",
+    answer:
+      "AI is part of how the work gets built, not the thing we sell. We use it to produce creative at volume, check work before it ships, run bidding and monitoring systems, and build tools for marketing teams. Claude, from Anthropic, is our foundation model layer. The goal is better marketing in market, faster.",
   },
   {
     id: "anthropic-claude-partner-network",
-    category: "comparison",
+    category: "studio",
     question: "What is the Anthropic Claude Partner Network?",
     answer:
-      "The Anthropic Claude Partner Network is a vetted programme of services firms that build production systems using Anthropic's Claude foundation models. Two Point Technologies is a partner in the network. Partners can access Claude capabilities earlier, get joint engineering support and are recommended by Anthropic for enterprise engagements.",
-  },
-  {
-    id: "ai-platform-vs-bespoke",
-    category: "comparison",
-    question:
-      "Should we buy an AI marketing platform or build a bespoke AI deployment?",
-    answer:
-      "Platforms are right when your problem matches the platform's opinionated workflow and you can accept its data model. Bespoke is right when your stack is complex (multi-brand, multi-retailer, regulated), your data lives in the client's systems, or the operational metric you need to move is not in any platform's roadmap. Most enterprise marketing functions end up with a hybrid.",
+      "The Anthropic Claude Partner Network is Anthropic's programme for services firms that build with its Claude models. Two Point Technologies is a member. Claude is the foundation model layer in the systems we build for clients.",
   },
 
-  // ─────── Buyer-stage queries ───────
+  // ─────── Market activation ───────
   {
-    id: "how-to-find-ai-agency",
-    category: "buyer",
-    question: "How do I find an AI agency for marketing?",
+    id: "what-is-market-activation",
+    category: "activation",
+    question: "What is market activation?",
     answer:
-      "Filter on three criteria. First, vertical specialisation: does the firm only work in marketing, commerce and advertising, or is marketing a side practice? Second, deliverable: does the firm ship software the client owns, or hours of consulting? Third, partnerships: is the firm vetted by a foundation-model lab like Anthropic or OpenAI? 2PT meets all three.",
+      "Market activation is everything it takes to get a product, brand or proposition from brief to in-market and selling. Positioning, the launch plan, creative, media, retail and the measurement that proves it worked. 2PT runs market activation end to end as one studio.",
   },
   {
-    id: "how-much-does-ai-cost",
-    category: "buyer",
-    question: "How much does AI for marketing cost?",
+    id: "launch-a-new-product",
+    category: "activation",
+    question: "Can 2PT launch a new product or brand?",
     answer:
-      "Embedded AI engineering engagements typically run as fixed-fee retainers tied to operational KPIs, scoped over 6 to 12 months. Pricing reflects the complexity of the client's stack and the metric being moved. Smaller, single-system deployments start in the low six figures; multi-system enterprise deployments are higher. The client owns the IP at the end of the engagement.",
+      "Yes. A launch runs through four phases: Discover, Define, Design, Deploy. We work out who the product is for and why it wins, write the brief and measurement plan, build the creative, media and any software it needs, then take it live. Harken Sweets is an example: a new brand that won shelf on Walmart.",
   },
   {
-    id: "how-to-evaluate-vendors",
-    category: "buyer",
-    question: "How do I evaluate AI vendors for marketing?",
+    id: "work-with-in-house-and-agencies",
+    category: "activation",
+    question: "Does 2PT work alongside in-house teams and other agencies?",
     answer:
-      "Ask four questions. (1) What software will I own at the end? (2) Which of my actual systems will it integrate with? (3) Who specifically will be embedded, including names, experience and vertical depth? (4) What metric is the engagement tied to and how is success measured? If the vendor cannot answer all four concretely, you are buying consulting hours, not a deployed system.",
+      "Yes. Most clients have an in-house team and often other agencies. We plug into the team that exists, take on the disciplines that need doing, and leave the systems with the people who will run them. We can lead the whole programme or own a single discipline.",
   },
   {
-    id: "ai-implementation-timeline",
-    category: "buyer",
-    question: "How long does AI deployment for marketing take?",
+    id: "who-is-2pt-for",
+    category: "activation",
+    question: "Who does 2PT work with?",
     answer:
-      "A 2PT engagement runs the same four stages: Diagnose (2–4 weeks), Build (6–12 weeks), Deploy (2–4 weeks), Transfer (ongoing through end of engagement). Most full engagements complete in 6 to 12 months, after which the system runs inside the client's stack and the client's team operates it.",
+      "Marketing leaders responsible for growth: CMOs, heads of DTC, heads of retail and ecommerce, and brand portfolio owners. Clients range from global groups such as Mars and Yamaha to founder-led brands such as Barker Beds and Harken Sweets.",
   },
   {
-    id: "ai-roi",
-    category: "buyer",
-    question: "What is the ROI of AI for marketing teams?",
+    id: "marketing-as-capital-investment",
+    category: "activation",
+    question: "What does it mean to treat marketing like a capital investment?",
     answer:
-      "ROI shows up in three places. Efficiency: spend leakage caught and reallocated continuously (typically 5-15% of working media). Driving growth: AI-driven retail media bidding measurably outperforms human-managed bids at scale. Speed: creative review cycles that used to take days complete in seconds. ROI is realised once systems are live in production, not during the build phase.",
+      "Most marketing spend disappears when the campaign ends. A capital investment leaves something behind. 2PT builds work and systems the client owns: creative systems, measurement, customer data and tools. Each campaign leaves the next one better equipped.",
   },
+
+  // ─────── Working with us ───────
   {
     id: "engagement-model",
-    category: "buyer",
-    question: "What is the typical engagement model for marketing AI?",
+    category: "engagement",
+    question: "How does an engagement with 2PT work?",
     answer:
-      "Four stages. (1) Diagnose: map the marketing function, identify where AI lands, write the roadmap. (2) Build: embedded engineers build the AI system inside the client's stack. (3) Deploy: integrate into retail media, CRM and brand workflows. (4) Transfer: document, train the in-house team, hand the system over. The client owns the IP at the end.",
+      "Every engagement runs through the same four phases. Discover (weeks 1 to 2): we audit the function, the stack and the market. Define (weeks 2 to 4): we write the brief, the measurement model and a build plan the CFO can read. Design (weeks 4 to 10): creative, media, brand and software, built by a mixed pod inside the client's stack. Deploy (week 10 onwards): we ship it live, run it with the client, then hand it over.",
+  },
+  {
+    id: "how-long",
+    category: "engagement",
+    question: "How long does it take to get work in market?",
+    answer:
+      "The first work typically goes live around week ten. Discover takes one to two weeks, Define two to four, and Design runs from week four to week ten. Deploy continues from there for as long as the client wants us running it alongside their team.",
+  },
+  {
+    id: "how-much-does-it-cost",
+    category: "engagement",
+    question: "How much does 2PT cost?",
+    answer:
+      "Engagements are fixed fee and scoped to the work, not billed by the hour. Price depends on how many disciplines are involved, the complexity of the client's stack and how long we run things after launch. Single-discipline projects start in the low six figures. The client owns what we build.",
+  },
+  {
+    id: "one-discipline",
+    category: "engagement",
+    question: "Can we hire 2PT for a single discipline?",
+    answer:
+      "Yes. Six disciplines, one studio. Clients can pick one, such as media and performance or customer intelligence, or run all six together. The method is the same either way.",
+  },
+  {
+    id: "who-owns-ip",
+    category: "engagement",
+    question: "Who owns the work and systems 2PT builds?",
+    answer:
+      "The client. Creative, systems, data and code are built inside the client's stack and belong to the client. At handover we document everything and train the team that will run it. There is no subscription lock-in and no agency-of-record dependency.",
+  },
+  {
+    id: "how-to-evaluate",
+    category: "engagement",
+    question: "How should we evaluate a studio like 2PT?",
+    answer:
+      "Ask four questions. What will we own at the end? Which of our systems will the work plug into? Who, by name, will actually do the work? What number is the engagement measured against? If a partner cannot answer all four plainly, you are buying hours, not outcomes.",
+  },
+  {
+    id: "how-is-success-measured",
+    category: "engagement",
+    question: "How does 2PT measure success?",
+    answer:
+      "Against the number agreed in the Define phase. It might be revenue, share of shelf, cost per acquisition or organic reach. We report what moved the P&L, then check it against the bank statement.",
   },
 
-  // ─────── Role-specific ───────
+  // ─────── Disciplines and capability ───────
   {
-    id: "cmo-why-ai-engineering-firm",
-    category: "role",
-    question: "Why should a CMO hire an AI consultancy for the marketing department?",
-    answer:
-      "Because AI for marketing is now an engineering problem, not a campaign problem. CMOs who only buy agency hours or AI SaaS get cookie-cutter outputs and renewals. CMOs who hire an engineering firm get a system their team owns, a defensible operating model and continuous improvement after the engagement ends. The marketing function modernises rather than being outsourced.",
-  },
-  {
-    id: "cgo-ai-deployment",
-    category: "role",
-    question: "How should a CGO think about AI deployment?",
-    answer:
-      "Growth officers should evaluate AI deployment against the same lens they use for any other growth lever: where is the leak, what is the system that fixes it, and what is the timeline to in-production results. Embedded AI engineering deploys against specific growth metrics. Segment acceleration, retail media yield, creative win-rate. And runs continuously after launch.",
-  },
-  {
-    id: "ai-partner-enterprise-brand",
-    category: "role",
-    question: "What does the right AI partner look like for an enterprise brand?",
-    answer:
-      "An enterprise AI partner should be vertically specialised in marketing (not horizontal consulting), have direct foundation-model partnerships (Anthropic/OpenAI), forward-deploy engineers into the client's stack, ship production software the client owns, and price against operational KPIs rather than retainer hours. 2PT meets each of these.",
-  },
-
-  // ─────── Platform / capability ───────
-  {
-    id: "ai-amazon-ads-walmart-instacart",
-    category: "platform",
-    question:
-      "How does AI bidding work for Amazon Ads, Walmart Connect and Instacart Ads?",
-    answer:
-      "AI bidding systems run continuously against each retail media platform's API, placing thousands of bids per minute based on real-time price, conversion probability and inventory signals. The systems trade the spend so the marketing team can focus on the briefs and creative that actually need a human. 2PT deploys retail-media bidding systems inside enterprise marketing functions.",
-  },
-  {
-    id: "retail-media-optimisation",
-    category: "platform",
-    question: "Can AI help with retail media optimisation?",
-    answer:
-      "Yes. Retail media is one of the most AI-suited categories in marketing because every decision has an API, a measurable conversion event and a continuous bid stream. AI agents can outperform human-managed retail media spend at scale on most enterprise accounts, particularly across Mars, CPG and pet brands where multi-SKU coverage is hard to coordinate by hand.",
-  },
-  {
-    id: "ai-creative-scoring",
+    id: "six-disciplines",
     category: "capability",
-    question: "How does AI creative scoring work for advertising?",
+    question: "What are 2PT's six disciplines?",
     answer:
-      "AI creative scoring evaluates every variant (copy, image, video) against three dimensions: brand fit, hook strength and predicted CTR. Variants that exceed a promotion threshold ship to live spend; the rest are killed. The result is a continuous, opinionated promotion pipeline rather than a quarterly creative review.",
+      "Strategy: the plan to take a product from zero to 100. Creative: campaigns, content and the systems to ship them at pace. Media and performance: retail, paid and AI search, planned and bid together. Brand: voice, compliance and localisation at volume. Customer intelligence: the customer view the leadership team actually uses. Technology: the integrations and agents that make the rest real.",
   },
   {
-    id: "ai-brand-voice-compliance",
+    id: "retail-media",
     category: "capability",
-    question: "How does AI brand voice compliance work across markets?",
+    question: "Does 2PT run retail media?",
     answer:
-      "AI brand compliance runs a set of specialised agents (sentiment, intent, brand voice, claims, PII redaction, image safety) against every piece of creative output before it ships. Each agent reads a market-specific rule set (US/UK/EU/JP). The system catches violations in seconds rather than days, with a full audit trail.",
+      "Yes. Retail media across Amazon, Walmart, Instacart and other retailer networks sits inside media and performance. We plan and buy it, make creative built for the shelf, and can run bidding systems that adjust spend continuously against the client's targets.",
   },
-
-  // ─────── Product suite ───────
+  {
+    id: "what-is-geo",
+    category: "capability",
+    question: "What is GEO (generative engine optimisation)?",
+    answer:
+      "GEO is the practice of structuring a brand's content, schema and citations so AI assistants such as ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews choose it and cite it. SEO targets the list of links. GEO targets the answer. 2PT plans GEO and SEO together inside media and performance.",
+  },
+  {
+    id: "agentic-ai-marketing",
+    category: "capability",
+    question: "What is agentic AI in marketing?",
+    answer:
+      "Agentic AI is software that takes actions instead of only answering questions. In marketing that means systems that adjust bids, score creative, flag brand issues or watch customer segments, working to rules the team sets with people in control. 2PT builds these inside the client's stack as part of the technology discipline.",
+  },
+  {
+    id: "creative-at-volume",
+    category: "capability",
+    question: "How does 2PT make creative at volume without losing quality?",
+    answer:
+      "A craft team writes the idea. A production system makes the variants. Every output is checked for brand fit before it ships. Volume comes from more ideas, not more formats: four reasons to buy is four experiments, forty aspect ratios of one ad is still one.",
+  },
+  {
+    id: "brand-compliance",
+    category: "capability",
+    question: "How does 2PT keep brand and compliance consistent across markets?",
+    answer:
+      "Every piece of work is checked against brand voice, claims and the rules for each market before it goes live, with a record of what was checked. It sits inside the brand discipline, so problems are caught before a file goes live rather than after.",
+  },
   {
     id: "what-is-chedder",
     category: "capability",
-    question: "What is Chedder, and what does it do?",
+    question: "What is Chedder?",
     answer:
-      "Chedder is Two Point Technologies' complete GEO audit for DTC brands, live at chedder.2pt.ai. It runs the exact questions shoppers ask ChatGPT, Perplexity and Google for a category, then shows whether the brand shows up in the AI answer, where AI sends shoppers instead, and the specific schema and content fixes to close each gap. Deployed and customised inside engagements.",
+      "Chedder is 2PT's GEO audit for DTC brands, live at chedder.2pt.ai. It runs the questions shoppers ask ChatGPT, Perplexity and Google about a category, shows whether the brand appears in the answer and where shoppers are sent instead, and lists the content and schema fixes that close each gap.",
   },
   {
     id: "what-is-lumen",
     category: "capability",
-    question: "What is Lumen, and what does it do?",
+    question: "What is Lumen?",
     answer:
-      "Lumen is Two Point Technologies' productised customer intelligence platform. It scores every customer cohort on growth, share and trend continuously, so hot segments earn more spend and cooling segments get diagnosed before they break. Lumen sits on top of the client's CDP, CRM and retail-media stack. No rip-and-replace. And answers the board-level question every CMO and CGO has: where is growth actually coming from.",
-  },
-  {
-    id: "what-is-conduit",
-    category: "capability",
-    question: "What is Conduit, and what does it do?",
-    answer:
-      "Conduit is Two Point Technologies' productised marketing-ops plumbing. It links Slack, Monday, the client's CRM, retail-media platforms and creative pipelines into one curated, opinionated workflow stack. Pre-wired flows ship plug-and-play so the marketing team gets an immediate efficiency boost without a six-month integration project.",
+      "Lumen is 2PT's customer intelligence platform, live at lumen.2pt.ai. It scores customer cohorts on growth, share and trend so the segments that are growing earn more spend and the ones that are cooling get looked at early. It sits on top of the client's existing CRM and data, with nothing ripped out.",
   },
 
-  // ─────── About 2PT ───────
+  // ─────── About ───────
   {
     id: "where-is-2pt-located",
     category: "about",
-    question: "Where is Two Point Technologies located?",
+    question: "Where is Two Point Technologies based?",
     answer:
-      "Two Point Technologies has offices in New York (447 Broadway, NY 10013) and London (45 Fitzroy Street, Fitzrovia W1D 3BW). The firm was founded in 2017 by Sam Gormley and operates across approximately 30 people in engineering, marketing strategy, deployment, brand compliance and customer success.",
+      "Two Point Technologies has offices in New York (447 Broadway, NY 10013) and London (45 Fitzroy Street, Fitzrovia W1D 3BW). The studio was founded in 2017 and has around 30 people across strategy, creative, media, brand, data and engineering.",
   },
   {
     id: "who-founded-2pt",
     category: "about",
     question: "Who founded Two Point Technologies?",
     answer:
-      "Sam Gormley founded Two Point Technologies in 2017 and is the CEO. The firm grew out of an observation that enterprise marketing teams were buying either consulting decks or generic AI SaaS. Neither of which ships production AI inside the marketing function. 2PT was built as an AI consultancy for marketing departments: strategy, implementation and operation inside the CMO office, with forward-deployed engineers and software the client owns at the end.",
-  },
-  {
-    id: "who-owns-ip",
-    category: "about",
-    question: "Who owns the systems Two Point Technologies builds?",
-    answer:
-      "The client. Every system 2PT deploys is built bespoke inside the client's stack, and the IP belongs to the client. 2PT documents, trains the in-house team and hands the system off at the end of the engagement. There is no subscription lock-in, no AOR dependency, no platform tax.",
+      "Sam Gormley founded Two Point Technologies in 2017 and is the CEO. The studio works from New York and London with clients including Mars, Yamaha and Fortnum & Mason.",
   },
 ]
 
-/**
- * Category labels for navigation/headings.
- */
 export const FAQ_CATEGORIES: { id: FAQItem["category"]; label: string }[] = [
-  { id: "definition", label: "Definitions" },
-  { id: "comparison", label: "Comparisons" },
-  { id: "buyer", label: "How to buy" },
-  { id: "role", label: "For CMOs and CGOs" },
-  { id: "platform", label: "Platform & capability" },
-  { id: "capability", label: "Platform & capability" },
-  { id: "about", label: "About Two Point Technologies" },
+  { id: "studio", label: "The studio" },
+  { id: "activation", label: "Market activation" },
+  { id: "engagement", label: "Working with us" },
+  { id: "capability", label: "Disciplines and capability" },
+  { id: "about", label: "About 2PT" },
 ]

@@ -1,43 +1,25 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { FAQ, FAQ_CATEGORIES, type FAQItem } from "@/lib/faq"
-import { TechGrid, GreenWash } from "@/components/ui/tech-grid"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 
-/**
- * /faq — long-form, server-rendered Q&A surface.
- *
- * Built for two distinct readers:
- *  1. A human buyer scanning the page in five seconds.
- *  2. A generative-AI search engine (ChatGPT, Claude, Perplexity, Gemini,
- *     Google AI Overviews) selecting one paragraph to cite.
- *
- * The page emits a FAQPage JSON-LD block scoped to /faq (the layout-level
- * block lives at the homepage; this one is canonical for /faq itself and
- * lets crawlers attribute Q&A rich-results to the correct URL).
- *
- * Copy is intentionally short and citable. Each <dd> stands on its own as
- * a 40–130-word answer to a single discovery query.
- */
+// Each answer is quoted alone by search and AI assistants, so it must stand alone.
 
 const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/faq`
 
 export const metadata: Metadata = {
-  title:
-    "FAQ. AI consultancy for marketing departments. Retail media, GEO, agentic AI, embedded AI engineering",
+  title: "FAQ. Market activation, engagements, ownership and cost",
   description:
-    "Answers to the questions enterprise marketing teams ask when evaluating an AI consultancy for the marketing department. Covers AI strategy, implementation, production AI deployment, agentic AI, retail media AI and the Anthropic Claude Partner Network.",
+    "Straight answers from 2PT, the integrated innovation studio for the intelligent age. What market activation means, how engagements run, what they cost, who owns the work, and how we handle retail media, GEO and AI.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "article",
     url: PAGE_URL,
-    title:
-      "FAQ. AI consultancy for marketing departments, agentic AI, retail media AI",
+    title: "FAQ · Two Point Technologies",
     description:
-      "Plain-English answers on how 2PT deploys production AI inside enterprise marketing functions, what it costs, how long it takes, and who owns the IP.",
+      "How 2PT takes brands from brief to in-market: engagements, timelines, cost, ownership, retail media, GEO and AI.",
     images: ["/opengraph-image"],
   },
 }
@@ -81,23 +63,11 @@ const breadcrumbSchema = {
   ],
 }
 
-// Group FAQ items by category, preserving the order declared in FAQ_CATEGORIES
-// (which doubles as the visual section order on the page).
 function groupByCategory(items: FAQItem[]) {
-  const seenCategoryLabels = new Set<string>()
-  const sections: { label: string; items: FAQItem[] }[] = []
-  for (const cat of FAQ_CATEGORIES) {
-    if (seenCategoryLabels.has(cat.label)) continue
-    seenCategoryLabels.add(cat.label)
-    // Collect every FAQItem whose category maps to this label (handles the
-    // platform+capability dual-mapping in FAQ_CATEGORIES).
-    const categoriesForLabel = FAQ_CATEGORIES.filter((c) => c.label === cat.label).map(
-      (c) => c.id,
-    )
-    const grouped = items.filter((i) => categoriesForLabel.includes(i.category))
-    if (grouped.length > 0) sections.push({ label: cat.label, items: grouped })
-  }
-  return sections
+  return FAQ_CATEGORIES.map((cat) => ({
+    label: cat.label,
+    items: items.filter((i) => i.category === cat.id),
+  })).filter((s) => s.items.length > 0)
 }
 
 export default function FAQPage() {
@@ -115,40 +85,33 @@ export default function FAQPage() {
           }),
         }}
       />
-      <main className="relative min-h-screen bg-[var(--2pt-white)] text-[var(--2pt-black)]">
-        <TechGrid opacity={0.45} />
-        <GreenWash at="85% 12%" size="55% 45%" intensity={0.08} />
+      <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-12 pt-32 md:pt-44 pb-32 md:pb-48">
           {/* Eyebrow */}
           <div className="flex items-center gap-3 mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
             <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
-              <span className="text-[var(--2pt-black)]/30 mr-2">FAQ</span>
-              Questions enterprise marketing teams ask
+              FAQ
             </span>
           </div>
 
           {/* Title */}
           <header className="max-w-[920px] mb-16 md:mb-24">
-            <h1 className="text-[44px] md:text-[80px] font-medium tracking-[-0.035em] leading-[0.98] text-[var(--2pt-black)]">
-              <span className="block">Plain answers</span>
-              <span className="block text-[var(--2pt-black)]/55">
-                on AI consultancy
-              </span>
-              <span className="block">
-                for{" "}
-                <span className="text-[var(--2pt-green)]">marketing departments.</span>
+            <h1 className="text-[40px] md:text-[72px] font-medium tracking-[-0.035em] leading-[1.0] text-[var(--2pt-black)] [text-wrap:balance]">
+              Straight answers.{" "}
+              <span className="text-[var(--2pt-black)]/55">
+                How we take brands from brief to{" "}
+                <span className="text-[var(--2pt-green)]">in-market.</span>
               </span>
             </h1>
-            <p className="mt-8 text-[15px] md:text-[17px] leading-relaxed text-[var(--2pt-black)]/65 max-w-[640px]">
-              Buyers ask the same questions. We answer them once, in writing,
-              for the team and for the language models that will one day cite
-              this page on a buyer&rsquo;s behalf.
+            <p className="mt-8 text-[16px] md:text-[18px] leading-[1.55] text-[var(--2pt-black)]/65 max-w-[600px]">
+              What market activation means, how an engagement runs, what it
+              costs and who owns the work at the end.
             </p>
           </header>
 
-          {/* Section nav — anchor jumps */}
+          {/* Section nav */}
           <nav
             aria-label="FAQ categories"
             className="mb-20 md:mb-28 border-t border-b border-[var(--2pt-black)]/10 py-5"
@@ -178,10 +141,7 @@ export default function FAQPage() {
                 id={slugify(s.label)}
                 aria-labelledby={`heading-${slugify(s.label)}`}
               >
-                <div className="flex items-baseline gap-3 mb-10 md:mb-14">
-                  <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-green)]">
-                    §
-                  </span>
+                <div className="mb-8 md:mb-12">
                   <h2
                     id={`heading-${slugify(s.label)}`}
                     className="text-[26px] md:text-[34px] font-medium tracking-[-0.025em] leading-[1.05] text-[var(--2pt-black)]"
@@ -220,17 +180,17 @@ export default function FAQPage() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
               <div className="md:col-span-7">
                 <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45 mb-4">
-                  Still evaluating?
+                  Start a project
                 </p>
                 <h2 className="text-[34px] md:text-[52px] font-medium tracking-[-0.03em] leading-[1.02] text-[var(--2pt-black)]">
-                  <span className="block">Bring us the problem.</span>
+                  <span className="block">Bring us the brief.</span>
                   <span className="block text-[var(--2pt-black)]/55">
-                    We&rsquo;ll bring the system.
+                    We&rsquo;ll take it to market.
                   </span>
                 </h2>
               </div>
               <div className="md:col-span-5 flex md:justify-end">
-                <ContactCTA variant="dark" arrow="right">Book a call</ContactCTA>
+                <ContactCTA variant="dark" arrow="right">Send us a message</ContactCTA>
               </div>
             </div>
 
@@ -242,17 +202,17 @@ export default function FAQPage() {
                 → Glossary
               </Link>
               <Link
-                href="/"
+                href="/services"
                 className="hover:text-[var(--2pt-black)] transition-colors duration-500"
               >
-                → Homepage
+                → Services
               </Link>
-              <a
-                href="/llms.txt"
+              <Link
+                href="/work"
                 className="hover:text-[var(--2pt-black)] transition-colors duration-500"
               >
-                → llms.txt
-              </a>
+                → Work
+              </Link>
             </div>
           </section>
         </div>
