@@ -54,7 +54,6 @@ const ACCENT = "#2433E0"
 const ACCENT_SOFT = "#FFD1E8"
 
 const CARD = { bg: "#FFFFFF", ink: "#0A0A0A" }
-const OFFICE_TONES = [{ bg: "#FFFFFF", ink: "#0A0A0A" }, DARK]
 
 const T_COVER = TONES.oxbloodLilac
 const T_WHO = DARK
@@ -66,8 +65,8 @@ const alpha = (hex: string, a: number) =>
   `${hex}${Math.round(a * 255).toString(16).padStart(2, "0")}`
 
 const OFFICES = [
-  { city: "New York", short: "NYC", tz: "America/New_York", address: "447 Broadway, NY 10013", area: "SoHo" },
-  { city: "London", short: "LDN", tz: "Europe/London", address: "45 Fitzroy Street, W1D 3BW", area: "Fitzrovia" },
+  { city: "New York", short: "NYC", tz: "America/New_York", address: "447 Broadway, NY 10013", area: "SoHo", image: "/images/studio/nyc-taxi.jpg", position: "center 40%" },
+  { city: "London", short: "LDN", tz: "Europe/London", address: "45 Fitzroy Street, W1D 3BW", area: "Fitzrovia", image: "/images/studio/london-shakespeare.jpg", position: "62% center" },
 ] as const
 
 const SHIPPED_FOR = [
@@ -688,19 +687,31 @@ function Offices() {
 
   const tiles = (
     <div className="grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 h-full">
-      {OFFICES.map((o, i) => {
-        const tone = OFFICE_TONES[i]
+      {OFFICES.map((o) => {
         return (
           <article
             key={o.city}
-            className="flex flex-col justify-between px-6 pb-8 pt-24 md:px-12 md:pb-12 md:pt-28 lg:px-16 lg:pb-16"
-            style={{ backgroundColor: tone.bg, color: tone.ink }}
+            className="relative overflow-hidden flex flex-col justify-between px-6 pb-8 pt-24 md:px-12 md:pb-12 md:pt-28 lg:px-16 lg:pb-16 bg-[#0A0A0A] text-white"
           >
-            <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.3em] uppercase">
+            {/* City icon photo behind the type, darkened toward the text. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={o.image}
+              alt=""
+              aria-hidden
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ objectPosition: o.position }}
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0"
+              style={{ background: "linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0.15) 35%, rgba(10,10,10,0.82) 100%)" }}
+            />
+            <div className="relative flex items-center justify-between text-[10px] font-mono tracking-[0.3em] uppercase">
               <span>{o.area}</span>
               <span>Local time</span>
             </div>
-            <div>
+            <div className="relative">
               <h2
                 className="font-semibold tracking-[-0.045em] leading-[0.88] whitespace-nowrap"
                 style={{ fontSize: "clamp(52px, 8vw, 150px)" }}
@@ -708,7 +719,7 @@ function Offices() {
                 {o.city}.
               </h2>
               <p
-                className="mt-3 font-medium tabular-nums tracking-[-0.03em] opacity-70"
+                className="mt-3 font-medium tabular-nums tracking-[-0.03em] opacity-80"
                 style={{ fontSize: "clamp(36px, 4.6vw, 84px)" }}
               >
                 {fmt(o.tz)}
