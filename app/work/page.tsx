@@ -1,287 +1,199 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { CASES } from "@/lib/cases"
 import { FloatingNav } from "@/components/ui/floating-nav"
+import { PosterTile } from "@/components/ui/poster-tile"
 import { ContactCTA } from "@/components/ui/contact-cta"
-import { LumenCase } from "@/components/work/lumen-case"
-import { YamahaCase } from "@/components/work/yamaha-case"
-import { WorkCasePicker } from "@/components/work/work-case-picker"
+import { CASES } from "@/lib/cases"
 
 /**
- * /work — long-scroll case-study magazine.
+ * /work — case-study index as an editorial grid.
  *
- * Every enabled case renders as a full spread with its own beat nav
- * that sticky-hands-off as the reader scrolls between cases. Add a
- * case by dropping its component under the previous one and wrapping
- * it in its own <section> so sticky positioning stays scoped.
+ * Reads as a working portfolio: oversized tiles, each case with its own
+ * accent and a bold atmospheric composition. Every tile links through to
+ * /work/[slug] for the long-form case page.
  */
 
 const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/work`
-const LUMEN_SLUG = "vc-portfolio-customer-intelligence"
-const YAMAHA_SLUG = "yamaha-global-geo"
 
 export const metadata: Metadata = {
-  title:
-    "Work · one brain, seven brands + search and AI discovery · Two Point Technologies",
+  title: "Work. Case studies from 2pt.",
   description:
-    "Selected case studies: a shared customer brain across a New York venture firm's D2C portfolio, and search plus AI discovery for Yamaha's global online music school.",
+    "Selected engagements from Two Point Technologies: strategy, creative, media, brand, customer intelligence and technology for enterprise marketing departments.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    type: "article",
+    type: "website",
     url: PAGE_URL,
-    title: "Work · Two Point Technologies",
+    title: "Work. Case studies from 2pt.",
     description:
-      "Production AI deployed inside enterprise marketing teams.",
+      "Selected 2pt engagements across marketing strategy, creative, media and production AI.",
     images: ["/opengraph-image"],
   },
 }
 
-const lumen = CASES.find((c) => c.slug === LUMEN_SLUG)
-const yamaha = CASES.find((c) => c.slug === YAMAHA_SLUG)
-
-const collection = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${PAGE_URL}#collection`,
-  url: PAGE_URL,
-  name: "Two Point Technologies · Selected Work",
-  description:
-    "Case studies of production AI systems deployed by Two Point Technologies inside enterprise marketing functions.",
-  isPartOf: { "@id": `${SITE_URL}#website` },
-  hasPart: CASES.map((c) => ({
-    "@type": "CreativeWork",
-    "@id": `${SITE_URL}/work/${c.slug}#case`,
-    name: c.title,
-    about: c.client,
-    url: `${SITE_URL}/work/${c.slug}`,
-    datePublished: c.year,
-  })),
-}
-
-const breadcrumb = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Two Point Technologies", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Work", item: PAGE_URL },
-  ],
-}
-
-function articleFor(
-  c: NonNullable<typeof lumen>,
-  anchor: string,
-): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "@id": `${PAGE_URL}#${anchor}`,
-    headline: `${c.client}${c.brand ? " · " + c.brand : ""}. ${c.title}`,
-    description: c.summary,
-    articleBody: [c.problem, c.approach, c.system].join("\n\n"),
-    url: `${PAGE_URL}#${anchor}`,
-    mainEntityOfPage: PAGE_URL,
-    image: `${SITE_URL}/opengraph-image`,
-    author: { "@id": `${SITE_URL}#sam-gormley` },
-    publisher: { "@id": `${SITE_URL}#organization` },
-    inLanguage: "en-US",
-    datePublished: c.year,
-    articleSection: c.sector,
-    keywords: [...c.tools, ...c.tags].join(", "),
-  }
-}
-
 export default function WorkIndexPage() {
-  if (!lumen) return null
-  const articles = [
-    articleFor(lumen, "article-lumen"),
-    yamaha ? articleFor(yamaha, "article-yamaha") : null,
-  ].filter(Boolean)
+  const featured = CASES.filter((c) => c.featured)
+  const rest = CASES.filter((c) => !c.featured)
 
   return (
     <>
-      <FloatingNav forceDark />
-
-      {/* Scroll-driven progress rail. Fills as the reader moves through
-          the whole magazine. Uses modern animation-timeline: scroll(). */}
-      <div
-        aria-hidden
-        className="fixed top-12 left-0 right-0 z-40 h-[2px] bg-[var(--2pt-white)]/6"
-      >
-        <div
-          className="scroll-progress h-full origin-left"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent, #22d3ee 30%, #a78bfa 70%, transparent)",
-          }}
-        />
-      </div>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [collection, breadcrumb, ...articles],
-          }),
-        }}
-      />
-
-      <main className="relative min-h-screen bg-[var(--2pt-black)] text-[var(--2pt-white)] [overflow-x:clip]">
-        {/* Ambient layers */}
-        <div
-          aria-hidden
-          className="fixed inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0.025) 0%, transparent 35%, transparent 70%, rgba(0,0,0,0.4) 100%)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="fixed inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1.4px)",
-            backgroundSize: "30px 30px",
-            opacity: 0.4,
-            WebkitMaskImage:
-              "radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 88%)",
-            maskImage:
-              "radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 88%)",
-          }}
-        />
-
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 md:px-10 lg:px-16 pt-20 md:pt-24 pb-24 md:pb-32">
-          <WorkCasePicker />
-
-          {/* Case 01 — Lumen. No section-level wash: accent identity is
-              carried by the beat-pill nav and the cyan metric numerals. */}
-          <section
-            aria-labelledby="case-lumen-title"
-            id="case-lumen"
-            className="relative"
-          >
-            <span id="case-lumen-title" className="sr-only">
-              Case 01. {lumen.client}. {lumen.title}
+      <FloatingNav />
+      <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-32 md:pt-44 pb-32 md:pb-48">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3 mb-10">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
+              <span className="text-[var(--2pt-black)]/30 mr-2">Work</span>
+              Selected engagements · {CASES.length.toString().padStart(2, "0")}
             </span>
-            <LumenCase
-              c={{
-                slug: lumen.slug,
-                client: lumen.client,
-                sector: lumen.sector,
-                year: lumen.year,
-                title: lumen.title,
-              }}
-            />
-          </section>
+          </div>
 
-          {/* Case-to-case transition — kept tight so the sticky beat-nav
-              from Case 01 finishes handing off before Case 02's begins. */}
-          {yamaha ? (
-            <div className="relative mt-8 md:mt-12 mb-4 md:mb-6 flex items-center gap-4">
-              <span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{ background: "#a78bfa" }}
+          {/* Title */}
+          <header className="max-w-[1100px] mb-20 md:mb-28">
+            <h1 className="text-[52px] md:text-[96px] font-medium tracking-[-0.035em] leading-[0.98] text-[var(--2pt-black)] [text-wrap:balance]">
+              <span className="block">Work that ships.</span>
+              <span className="block text-[var(--2pt-black)]/55">
+                Systems, campaigns,
+              </span>
+              <span className="block">
+                and the odd{" "}
+                <span className="text-[var(--2pt-green)]">brand revival.</span>
+              </span>
+            </h1>
+          </header>
+
+          {/* Featured grid — 2 per row at desktop, oversized */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 mb-20 md:mb-28">
+            {featured.map((c, i) => (
+              <CaseGridItem
+                key={c.slug}
+                case={c}
+                index={(i + 1).toString().padStart(2, "0")}
+                size="large"
               />
-              <span className="text-[10px] font-mono tracking-[0.32em] uppercase text-white/55">
-                Case 02 · next
-              </span>
-              <span className="flex-1 h-px bg-white/10" />
-              <span className="text-[10px] font-mono tracking-[0.28em] uppercase text-white/40">
-                {yamaha.client} · {yamaha.brand ?? ""}
-              </span>
-            </div>
+            ))}
+          </div>
+
+          {/* Divider */}
+          {rest.length > 0 ? (
+            <>
+              <div className="border-t border-[var(--2pt-black)]/10 pt-12 mb-12">
+                <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/40">
+                  Also in the archive
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-20 md:mb-28">
+                {rest.map((c, i) => (
+                  <CaseGridItem
+                    key={c.slug}
+                    case={c}
+                    index={(featured.length + i + 1).toString().padStart(2, "0")}
+                    size="small"
+                  />
+                ))}
+              </div>
+            </>
           ) : null}
 
-          {/* Case 02 — Yamaha. Same treatment as Case 01. */}
-          {yamaha ? (
-            <section
-              aria-labelledby="case-yamaha-title"
-              id="case-yamaha"
-              className="relative"
-            >
-              <span id="case-yamaha-title" className="sr-only">
-                Case 02. {yamaha.client}. {yamaha.title}
-              </span>
-              <YamahaCase
-                c={{
-                  slug: yamaha.slug,
-                  client: yamaha.client,
-                  brand: yamaha.brand,
-                  sector: yamaha.sector,
-                  year: yamaha.year,
-                  title: yamaha.title,
-                }}
-              />
-            </section>
-          ) : null}
-
-          {/* Final CTA */}
-          <section
-            aria-label="Talk to us"
-            className="mt-24 md:mt-32 border-t border-white/12 pt-16 md:pt-20"
-          >
+          {/* CTA strip */}
+          <section className="mt-16 md:mt-24 border-t border-[var(--2pt-black)]/10 pt-16 md:pt-24">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
               <div className="md:col-span-7">
-                <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-white/45 mb-4">
-                  Want work like this on your stack?
+                <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45 mb-4">
+                  A brief in mind?
                 </p>
-                <h2 className="text-[30px] md:text-[46px] font-semibold tracking-[-0.025em] leading-[1.08] text-white">
-                  <span className="block">Bring us the problem.</span>
-                  <span className="block text-white/55">
+                <h2 className="text-[34px] md:text-[52px] font-medium tracking-[-0.03em] leading-[1.02] text-[var(--2pt-black)]">
+                  <span className="block">Bring the problem.</span>
+                  <span className="block text-[var(--2pt-black)]/55">
                     We&rsquo;ll bring the system.
                   </span>
                 </h2>
               </div>
               <div className="md:col-span-5 flex md:justify-end">
-                <ContactCTA variant="light">Get in touch</ContactCTA>
+                <ContactCTA variant="dark" arrow="right">Book a call</ContactCTA>
               </div>
+            </div>
+            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/45">
+              <Link
+                href="/services"
+                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
+              >
+                → Services
+              </Link>
+              <Link
+                href="/studio"
+                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
+              >
+                → Studio
+              </Link>
+              <Link
+                href="/insights"
+                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
+              >
+                → Insights
+              </Link>
             </div>
           </section>
-
-          {/* Colophon */}
-          <footer className="mt-16 md:mt-20 pt-6 border-t border-white/8">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[10px] font-mono tracking-[0.22em] uppercase text-white/45">
-                <Link
-                  href="/"
-                  className="hover:text-white transition-colors duration-300"
-                >
-                  → Home
-                </Link>
-                <Link
-                  href="/#what-we-solve"
-                  className="hover:text-white transition-colors duration-300"
-                >
-                  → What we solve
-                </Link>
-                <Link
-                  href="/faq"
-                  className="hover:text-white transition-colors duration-300"
-                >
-                  → FAQ
-                </Link>
-                <Link
-                  href="/glossary"
-                  className="hover:text-white transition-colors duration-300"
-                >
-                  → Glossary
-                </Link>
-                <a
-                  href="mailto:info@twopointtechnologies.com"
-                  className="hover:text-white transition-colors duration-300"
-                >
-                  → info@twopointtechnologies.com
-                </a>
-              </div>
-              <div className="text-[10px] font-mono tracking-[0.2em] uppercase text-white/30">
-                Two Point Technologies · MMXXVI
-              </div>
-            </div>
-          </footer>
         </div>
       </main>
     </>
+  )
+}
+
+function CaseGridItem({
+  case: c,
+  index,
+  size,
+}: {
+  case: (typeof CASES)[number]
+  index: string
+  size: "large" | "small"
+}) {
+  const aspect = size === "large" ? "5/4" : "4/5"
+  return (
+    <Link
+      href={`/work/${c.slug}`}
+      className="group block"
+      aria-label={`Open the ${c.client} case study`}
+    >
+      <PosterTile
+        accent={c.accent}
+        primitive={c.primitive}
+        aspect={aspect}
+        index={index}
+        imageSrc={c.imageSrc}
+        imageAlt={c.client}
+        className="transition-transform duration-[900ms] group-hover:scale-[1.01]"
+      />
+      <div
+        className={`mt-${size === "large" ? "6" : "5"} grid grid-cols-12 gap-4 items-baseline`}
+      >
+        <div className={size === "large" ? "col-span-8" : "col-span-9"}>
+          <p className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/45 mb-2">
+            {c.sector}
+          </p>
+          <h3
+            className={`${
+              size === "large"
+                ? "text-[22px] md:text-[28px]"
+                : "text-[18px] md:text-[20px]"
+            } font-medium tracking-[-0.02em] leading-[1.15] text-[var(--2pt-black)] [text-wrap:balance]`}
+          >
+            {c.client}
+            <span className="text-[var(--2pt-black)]/40"> — {c.title}</span>
+          </h3>
+        </div>
+        <div
+          className={`${
+            size === "large" ? "col-span-4" : "col-span-3"
+          } flex justify-end`}
+        >
+          <span className="text-[10px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40">
+            {c.year}
+          </span>
+        </div>
+      </div>
+    </Link>
   )
 }

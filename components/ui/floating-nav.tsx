@@ -8,7 +8,9 @@ import { openContactModal } from "@/components/ui/contact-modal"
 
 const NAV_ITEMS = [
   { label: "Work", href: "/work" },
-  { label: "Solve", href: "/#what-we-solve" },
+  { label: "Services", href: "/#services" },
+  { label: "Studio", href: "/#studio" },
+  { label: "Insights", href: "/#insights" },
   { label: "Talk", action: "contact" as const },
 ]
 
@@ -123,7 +125,7 @@ export function FloatingNav({
                     ? pathname === "/work" || pathname?.startsWith("/work/")
                     : false
                 const commonClass =
-                  "nav-item group relative px-3 py-2 text-[11px] font-mono tracking-[0.18em] uppercase transition-[color,opacity] duration-500"
+                  "nav-item group relative px-2.5 py-2 text-[11px] font-mono tracking-[0.16em] uppercase transition-[color,opacity] duration-500"
                 const dotAndLine = (
                   <>
                     <span className="relative z-10 inline-flex items-center gap-1.5">

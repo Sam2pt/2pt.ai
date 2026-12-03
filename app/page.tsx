@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/sections/hero-section"
 import { ClientStrip } from "@/components/sections/client-strip"
+import { ServicesSection } from "@/components/sections/services-section"
 import { WhatWeSolveCinematic } from "@/components/sections/what-we-solve-cinematic"
 import { WorkPreview } from "@/components/sections/work-preview"
 import { HowWeDeploy } from "@/components/sections/how-we-deploy"
@@ -28,8 +29,9 @@ export default function Home() {
         <div className="hidden md:contents">
           <HeroSection />
           <ClientStrip />
-          <WhatWeSolveCinematic />
           <WorkPreview />
+          <ServicesSection />
+          <WhatWeSolveCinematic />
           <HowWeDeploy />
           <ContactSection />
         </div>
