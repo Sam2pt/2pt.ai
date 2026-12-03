@@ -322,7 +322,11 @@ const ALL_CASES: CaseStudy[] = [
       "Embedded engineers alongside each brand's growth lead",
     ],
     tools: ["Customer intelligence", "Technology"],
-    featured: true,
+    // Demoted from the featured reel because we can't name the client.
+    // Anonymous "A New York venture firm" reads as placeholder next to
+    // Yamaha / Harken / Barker. Case page still lives for crawl / SEO
+    // but doesn't carry the homepage.
+    featured: false,
     accent: "cyan",
     primitive: "mesh",
   },
