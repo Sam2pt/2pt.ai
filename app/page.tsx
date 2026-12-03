@@ -1,5 +1,5 @@
-import { BrandTicker } from "@/components/sections/brand-ticker"
-import { CaseStack } from "@/components/sections/case-stack"
+import { TypographicHero } from "@/components/sections/typographic-hero"
+import { EditorialCases } from "@/components/sections/editorial-cases"
 import { ImpactStrip } from "@/components/sections/impact-strip"
 import { MethodSection } from "@/components/sections/method-section"
 import { PullQuote } from "@/components/sections/pull-quote"
@@ -16,8 +16,8 @@ export default function Home() {
       <FloatingNav />
       <main className="min-h-screen [overflow-x:clip]">
         <div className="hidden md:contents">
-          <CaseStack />
-          <BrandTicker />
+          <TypographicHero />
+          <EditorialCases />
           <ImpactStrip />
           <ServicesSection />
           <PullQuote />
