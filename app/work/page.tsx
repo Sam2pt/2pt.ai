@@ -44,17 +44,10 @@ export default function WorkIndexPage() {
       <FloatingNav />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
         <div className="max-w-[1500px] mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-24 md:pb-36">
-          {/* System header strip */}
-          <div className="flex items-center justify-between mb-16 md:mb-20 border-b border-[var(--2pt-black)]/12 pb-4">
-            <div className="flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-              <span className="text-[var(--2pt-black)]/35">file</span>
-              <span>/ work /</span>
-              <span className="text-[var(--2pt-black)]/85">{CASES.length.toString().padStart(2, "0")} items</span>
-            </div>
-            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/40">
-              Grid view
-            </span>
+          {/* Clean eyebrow */}
+          <div className="mb-10 md:mb-14 flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+            <span>Work</span>
           </div>
 
           {/* Bold hero */}
@@ -161,18 +154,6 @@ function CasePanel({
       aria-label={`Open the ${c.client} case study`}
       className="group block bg-[var(--2pt-white)] border border-[var(--2pt-black)]/12 hover:border-[var(--2pt-green)] transition-colors duration-500"
     >
-      {/* Title bar */}
-      <div className="flex items-center justify-between gap-3 px-4 h-8 border-b border-[var(--2pt-black)]/10 bg-[var(--2pt-offwhite)]/60">
-        <PanelLabel>
-          <span className="text-[var(--2pt-black)]/35">case/</span>
-          <span className="text-[var(--2pt-black)]/80">{index}</span>
-          <span className="text-[var(--2pt-black)]/35"> · </span>
-          <span className="text-[var(--2pt-black)]/80">{c.slug}</span>
-        </PanelLabel>
-        <PanelLabel className="text-[var(--2pt-black)]/35 group-hover:text-[var(--2pt-green)] transition-colors duration-500">
-          {c.year}
-        </PanelLabel>
-      </div>
 
       {/* Image area */}
       <div

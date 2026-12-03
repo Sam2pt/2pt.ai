@@ -27,12 +27,19 @@ export function EditorialCases() {
     >
       <div className="max-w-[1500px] mx-auto">
         {/* Section header */}
-        <header className="flex items-center justify-between mb-16 md:mb-24 border-b border-[var(--2pt-black)]/12 pb-4">
-          <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60 flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-            <span className="text-[var(--2pt-black)]/35">panel/</span>
-            <span className="text-[var(--2pt-black)]/85">selected work</span>
-          </span>
+        <header className="flex items-end justify-between mb-16 md:mb-24 border-b border-[var(--2pt-black)]/12 pb-6">
+          <div>
+            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60 flex items-center gap-3 mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              Selected work
+            </span>
+            <h2
+              className="font-semibold tracking-[-0.03em] leading-[0.95] text-[var(--2pt-black)]"
+              style={{ fontSize: "clamp(36px, 5vw, 76px)" }}
+            >
+              The work.
+            </h2>
+          </div>
           <Link
             href="/work"
             className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60 hover:text-[var(--2pt-black)] transition-colors duration-500 border-b border-[var(--2pt-black)]/20 hover:border-[var(--2pt-black)] pb-1"
@@ -172,19 +179,9 @@ function Spread({
         </div>
       </div>
 
-      {/* Image panel — contained, not full-bleed */}
+      {/* Image panel — contained, not full-bleed. No title-bar chrome. */}
       <div className={`md:col-span-5 ${reverse ? "md:order-1" : ""}`}>
         <div className="relative w-full border border-[var(--2pt-black)]/12 bg-[var(--2pt-white)]">
-          {/* Title bar */}
-          <div className="flex items-center justify-between px-3 h-7 border-b border-[var(--2pt-black)]/10 bg-[var(--2pt-offwhite)]/60">
-            <span className="text-[9px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/50">
-              <span className="text-[var(--2pt-black)]/30">image/</span>
-              <span className="text-[var(--2pt-black)]/75">{c.slug}</span>
-            </span>
-            <span className="text-[9px] font-mono tabular-nums tracking-[0.22em] text-[var(--2pt-black)]/40">
-              {c.year}
-            </span>
-          </div>
           {c.imageSrc ? (
             <div className="relative w-full" style={{ aspectRatio: "4/5" }}>
               <Image

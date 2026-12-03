@@ -3,6 +3,41 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
+function ClientLogo({ name, domain }: { name: string; domain: string }) {
+  const [failed, setFailed] = useState(false)
+  const src = `https://favicone.com/${domain}?s=256`
+  return (
+    <li className="flex flex-col items-start gap-2.5">
+      <div className="relative w-full h-10 md:h-12 flex items-center">
+        {failed ? (
+          <span
+            className="font-medium tracking-[-0.025em] text-[var(--2pt-white)]/85"
+            style={{ fontSize: "clamp(16px, 1.4vw, 22px)" }}
+          >
+            {name}.
+          </span>
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={src}
+            alt={name}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="h-9 md:h-10 w-auto object-contain"
+            style={{
+              filter: "brightness(0) invert(1)",
+              opacity: 0.9,
+            }}
+          />
+        )}
+      </div>
+      <span className="text-[9px] md:text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-white)]/45">
+        {name}
+      </span>
+    </li>
+  )
+}
+
 /**
  * TypographicHero — the hero as a typographic cover.
  *
@@ -11,24 +46,32 @@ import { useEffect, useState } from "react"
  * Brand roster below as the proof surface. No hero image.
  */
 
-const BRANDS = [
-  "Mars",
-  "Pedigree",
-  "Dreamies",
-  "Cesar",
-  "Whiskas",
-  "Yazoo",
-  "Perfect Fit",
-  "Yamaha",
-  "Walmart",
-  "Marriott",
-  "Instacart",
-  "Sprouts",
-  "Fortnum & Mason",
-  "Barker Beds",
-  "Harken Sweets",
-  "NCR",
-  "Declaration Partners",
+/**
+ * Clients rendered as real brand logos via the Favicone free logo
+ * CDN (`https://favicone.com/{domain}?s={size}`). No API key needed,
+ * returns a crisp logo per domain. We render each inside a monochrome-
+ * inverted wrapper on the dark hero so brand-coloured logos read as a
+ * coherent white wall; the brand name sits underneath as mono caption
+ * and also acts as fallback for anything the API can't resolve.
+ */
+const BRANDS: Array<{ name: string; domain: string }> = [
+  { name: "Mars", domain: "mars.com" },
+  { name: "Pedigree", domain: "pedigree.com" },
+  { name: "Dreamies", domain: "dreamies.co.uk" },
+  { name: "Cesar", domain: "cesar.com" },
+  { name: "Whiskas", domain: "whiskas.co.uk" },
+  { name: "Yazoo", domain: "yazoo.co.uk" },
+  { name: "Perfect Fit", domain: "perfectfit.com" },
+  { name: "Yamaha", domain: "yamaha.com" },
+  { name: "Walmart", domain: "walmart.com" },
+  { name: "Marriott", domain: "marriott.com" },
+  { name: "Instacart", domain: "instacart.com" },
+  { name: "Sprouts", domain: "sprouts.com" },
+  { name: "Fortnum & Mason", domain: "fortnumandmason.com" },
+  { name: "Barker Beds", domain: "barkerbeds.com" },
+  { name: "Harken Sweets", domain: "harkensweets.com" },
+  { name: "NCR", domain: "ncr.com" },
+  { name: "Declaration Partners", domain: "declarationpartners.com" },
 ]
 
 function useClock(tz: string) {
@@ -144,17 +187,14 @@ export function TypographicHero() {
           and the software underneath. Owned by you.
         </p>
 
-        {/* Brand roster — grid, no count */}
+        {/* Brand roster — real logos via Favicone, with text fallback */}
         <div className="mt-12 md:mt-16 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">
           <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-6">
             Clients include
           </p>
-          <ul
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-3 font-medium text-[var(--2pt-white)]/85 tracking-[-0.025em] leading-[1.15]"
-            style={{ fontSize: "clamp(18px, 1.8vw, 28px)" }}
-          >
+          <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-6 gap-y-6">
             {BRANDS.map((b) => (
-              <li key={b}>{b}.</li>
+              <ClientLogo key={b.name} {...b} />
             ))}
           </ul>
         </div>

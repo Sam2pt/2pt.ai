@@ -90,17 +90,10 @@ export default function StudioPage() {
       <FloatingNav />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
         <div className="max-w-[1700px] mx-auto px-6 md:px-12 lg:px-20 pt-32 md:pt-40 pb-24 md:pb-36">
-          {/* System header */}
-          <div className="flex items-center justify-between mb-16 md:mb-20 border-b border-[var(--2pt-black)]/12 pb-4">
-            <div className="flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-              <span className="text-[var(--2pt-black)]/35">file</span>
-              <span>/ studio /</span>
-              <span className="text-[var(--2pt-black)]/85">NYC + LDN</span>
-            </div>
-            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/40">
-              Studio view
-            </span>
+          {/* Clean eyebrow */}
+          <div className="mb-10 md:mb-14 flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+            <span>Studio</span>
           </div>
 
           {/* Offices at the top */}

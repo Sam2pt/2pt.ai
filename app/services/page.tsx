@@ -29,19 +29,10 @@ export default function ServicesHubPage() {
       <FloatingNav />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
         <div className="max-w-[1500px] mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-24 md:pb-36">
-          {/* System header */}
-          <div className="flex items-center justify-between mb-16 md:mb-20 border-b border-[var(--2pt-black)]/12 pb-4">
-            <div className="flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-              <span className="text-[var(--2pt-black)]/35">file</span>
-              <span>/ services /</span>
-              <span className="text-[var(--2pt-black)]/85">
-                {SERVICES.length.toString().padStart(2, "0")} disciplines
-              </span>
-            </div>
-            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/40">
-              List view
-            </span>
+          {/* Clean eyebrow */}
+          <div className="mb-10 md:mb-14 flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+            <span>Services</span>
           </div>
 
           {/* Bold hero */}
@@ -61,20 +52,8 @@ export default function ServicesHubPage() {
             </p>
           </header>
 
-          {/* Services panel — single frame, discipline rows inside */}
-          <Panel
-            titleBar={
-              <>
-                <PanelLabel>
-                  <span className="text-[var(--2pt-black)]/35">panel/</span>
-                  <span className="text-[var(--2pt-black)]/80">disciplines</span>
-                </PanelLabel>
-                <PanelLabel className="text-[var(--2pt-black)]/45">
-                  {SERVICES.length.toString().padStart(2, "0")} / {SERVICES.length.toString().padStart(2, "0")}
-                </PanelLabel>
-              </>
-            }
-          >
+          {/* Discipline rows — no panel title-bar chrome */}
+          <div className="border-t border-[var(--2pt-black)]/12">
             <ul className="divide-y divide-[var(--2pt-black)]/10">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
@@ -135,7 +114,7 @@ export default function ServicesHubPage() {
                 </li>
               ))}
             </ul>
-          </Panel>
+          </div>
 
           {/* CTA */}
           <section className="mt-28 md:mt-36 border-t border-[var(--2pt-black)]/12 pt-16 md:pt-20">
