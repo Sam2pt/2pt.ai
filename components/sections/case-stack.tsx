@@ -3,7 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
-import { FEATURED_CASES } from "@/lib/cases"
+import { FEATURED_CASES, type CaseStudy } from "@/lib/cases"
 
 /**
  * CaseStack — the homepage IS the work.
@@ -97,12 +97,35 @@ function CaseSlide({
   index,
   intro,
 }: {
-  case: (typeof FEATURED_CASES)[number]
+  case: CaseStudy
   index: number
   intro?: typeof INTRO
 }) {
   const ref = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
+
+  // Play the slide's video only while the slide is in view; pause otherwise
+  // so we don't burn five videos at once in the background.
+  useEffect(() => {
+    const el = ref.current
+    const vid = videoRef.current
+    if (!el || !vid) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting && e.intersectionRatio > 0.4) {
+            vid.play().catch(() => {})
+          } else {
+            vid.pause()
+          }
+        }
+      },
+      { threshold: [0.4, 0.8] },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   const onMove = (e: React.MouseEvent) => {
     const r = ref.current?.getBoundingClientRect()
@@ -125,7 +148,9 @@ function CaseSlide({
       onMouseMove={onMove}
       onMouseLeave={onLeave}
     >
-      {/* Image */}
+      {/* Image poster + optional ambient video overlaid on top.
+          Same color-graded treatment on every slide so the shoots share
+          one editorial tone instead of competing with each other. */}
       {c.imageSrc ? (
         <Image
           src={c.imageSrc}
@@ -138,20 +163,64 @@ function CaseSlide({
             objectPosition: c.imagePosition ?? "center",
             transform: `scale(1.08) translate(${tilt.x * -14}px, ${tilt.y * -14}px)`,
             transition: "transform 1200ms cubic-bezier(0.22,1,0.36,1)",
+            filter: "brightness(0.82) contrast(1.08) saturate(0.88)",
           }}
         />
       ) : (
         <div className="absolute inset-0 bg-[var(--2pt-black)]" />
       )}
 
-      {/* Dark readability overlay */}
+      {c.videoSrc ? (
+        <video
+          ref={videoRef}
+          src={c.videoSrc}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{
+            objectPosition: c.imagePosition ?? "center",
+            transform: `scale(1.08) translate(${tilt.x * -14}px, ${tilt.y * -14}px)`,
+            transition: "transform 1200ms cubic-bezier(0.22,1,0.36,1)",
+            filter: "brightness(0.82) contrast(1.08) saturate(0.88)",
+          }}
+        />
+      ) : null}
+
+      {/* Shared green-shifted ambient wash — low-opacity gradient that
+          tints every slide toward the brand accent so transitions feel
+          like one reel, not five disparate posters. */}
       <div
         aria-hidden
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none mix-blend-color"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(10,30,20,0.18) 0%, rgba(74,222,128,0.05) 50%, rgba(10,30,20,0.28) 100%)",
+        }}
+      />
+
+      {/* Dark readability overlay — type-friendly gradient at bottom
+          where the case caption lives, lighter at top. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
         style={{
           background: intro
-            ? "linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.35) 30%, rgba(10,10,10,0.3) 55%, rgba(10,10,10,0.85) 100%)"
-            : "linear-gradient(180deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0.15) 40%, rgba(10,10,10,0.55) 75%, rgba(10,10,10,0.9) 100%)",
+            ? "linear-gradient(180deg, rgba(10,10,10,0.5) 0%, rgba(10,10,10,0.28) 30%, rgba(10,10,10,0.3) 55%, rgba(10,10,10,0.88) 100%)"
+            : "linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.12) 40%, rgba(10,10,10,0.55) 75%, rgba(10,10,10,0.92) 100%)",
+        }}
+      />
+
+      {/* Fine grain layer — gives every slide the same film texture */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none opacity-[0.12] mix-blend-overlay"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1.2px)",
+          backgroundSize: "3px 3px",
         }}
       />
 

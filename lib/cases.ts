@@ -63,6 +63,10 @@ export type CaseStudy = {
       visible when the image is full-bleed and cropped at viewport
       aspect ratios. Defaults to "center". */
   imagePosition?: string
+  /** Optional silent-autoplay loop video used in the case stack when
+      this slide enters the viewport. The imageSrc stays as the poster
+      so the slide reads instantly before the video starts playing. */
+  videoSrc?: string
   /** Optional mid-page secondary image for the detail view. */
   secondaryImageSrc?: string
   /** Soft-delete switch. Defaults to true. */
@@ -130,6 +134,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "amber",
     primitive: "wedge",
     imageSrc: "/images/harkenall-1.jpg",
+    videoSrc: "/videos/work/harken-sweets/harken-shrunk-the-bar.mp4",
     secondaryImageSrc: "/images/work/harken-sweets/harken-walmart-purple.png",
   },
   {
@@ -170,6 +175,7 @@ const ALL_CASES: CaseStudy[] = [
     // the visible area in viewport-sized hero crops.
     imageSrc: "/images/work/barker-beds/barker-puppy.jpg",
     imagePosition: "center 15%",
+    videoSrc: "/videos/work/barker-beds/barker-trim.mp4",
     secondaryImageSrc: "/images/work/barker-beds/barker-cordura.png",
   },
   {
@@ -206,6 +212,7 @@ const ALL_CASES: CaseStudy[] = [
     // sofa / pack in the frame.
     imageSrc: "/images/work/dreamies/dreamies-shot-4.jpg",
     imagePosition: "center 40%",
+    videoSrc: "/videos/work/dreamies/dreamies-the-wall.mp4",
     secondaryImageSrc: "/images/work/dreamies/dreamies-bite.png",
   },
   {
