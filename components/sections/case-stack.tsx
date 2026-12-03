@@ -27,8 +27,8 @@ import { FEATURED_CASES, type CaseStudy } from "@/lib/cases"
 
 const INTRO = {
   eyebrow: "Integrated innovation studio · NYC · LDN",
-  line1: "An integrated innovation studio",
-  line2: "for market activation.",
+  line1: "Old world. New world.",
+  line2: "One studio.",
 }
 
 const IMAGE_FILTER = "brightness(0.82) contrast(1.08) saturate(0.88)"
@@ -404,16 +404,20 @@ function IntroLayout({
           {intro.eyebrow}
         </p>
         <h1
-          className="font-semibold tracking-[-0.035em] leading-[0.9] max-w-[1500px] [text-wrap:balance]"
-          style={{ fontSize: "clamp(42px, 8vw, 140px)" }}
+          className="font-semibold tracking-[-0.04em] leading-[0.88] max-w-[1500px] [text-wrap:balance]"
+          style={{ fontSize: "clamp(48px, 9vw, 168px)" }}
         >
-          <span className="block text-[var(--2pt-white)]">{intro.line1}</span>
+          <span className="block text-[var(--2pt-white)]">Old world.</span>
           <span className="block text-[var(--2pt-white)]/55">
-            for <span className="text-[var(--2pt-green)]">market activation.</span>
+            <span className="text-[var(--2pt-green)]">New world.</span>
           </span>
+          <span className="block text-[var(--2pt-white)]">One studio.</span>
         </h1>
-        <p className="mt-8 text-[14px] md:text-[17px] leading-[1.5] text-[var(--2pt-white)]/80 max-w-[560px] [text-wrap:pretty]">
-          Strategy, creative, media, brand, performance, data. And the software that runs underneath. Owned by you.
+        <p className="mt-10 text-[16px] md:text-[20px] leading-[1.45] text-[var(--2pt-white)]/85 max-w-[540px] font-medium [text-wrap:balance]">
+          We take products and activations from zero to 100.
+        </p>
+        <p className="mt-4 text-[13px] md:text-[14px] leading-[1.55] text-[var(--2pt-white)]/60 max-w-[480px]">
+          Ten years of hands-on marketing. AI engineers alongside. Anthropic Claude Partner Network.
         </p>
         <div className="mt-10 flex items-center gap-5 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-white)]/60">
           <span>Showing</span>
