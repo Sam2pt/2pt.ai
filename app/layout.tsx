@@ -148,7 +148,7 @@ export const metadata: Metadata = {
     shortcut: "/favicon.png",
     other: [
       // Safari pinned-tab mono glyph
-      { rel: "mask-icon", url: "/icon.svg", color: "#4ADE80" },
+      { rel: "mask-icon", url: "/icon.svg", color: "#0A0A0A" },
     ],
   },
   appleWebApp: {

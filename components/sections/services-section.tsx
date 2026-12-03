@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { TONES, type ToneName } from "@/lib/palette"
+import { serviceTone } from "@/lib/work-tones"
 
 /**
  * Services — the plain menu.
@@ -20,7 +20,6 @@ type Service = {
   lead: string
   capabilities: string[]
   href: string
-  tone: ToneName
 }
 
 const SERVICES: Service[] = [
@@ -36,7 +35,6 @@ const SERVICES: Service[] = [
       "Measurement framework",
     ],
     href: "/services/strategy",
-    tone: "navyOrange",
   },
   {
     index: "02",
@@ -50,7 +48,6 @@ const SERVICES: Service[] = [
       "Production design and art direction",
     ],
     href: "/services/creative",
-    tone: "aubergineLime",
   },
   {
     index: "03",
@@ -64,7 +61,6 @@ const SERVICES: Service[] = [
       "Incrementality and attribution",
     ],
     href: "/services/media",
-    tone: "cobaltPink",
   },
   {
     index: "04",
@@ -78,7 +74,6 @@ const SERVICES: Service[] = [
       "Executive dashboards",
     ],
     href: "/services/customer-intelligence",
-    tone: "forestMint",
   },
   {
     index: "05",
@@ -92,7 +87,6 @@ const SERVICES: Service[] = [
       "Anthropic Claude Partner Network",
     ],
     href: "/services/technology",
-    tone: "tealPeach",
   },
 ]
 
@@ -108,7 +102,7 @@ export function ServicesSection() {
         <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 md:mb-20">
           <div>
             <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-5 flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              <span className="w-1.5 h-1.5" style={{ backgroundColor: "#2433E0" }} />
               Services
             </p>
             <h2
@@ -141,7 +135,7 @@ export function ServicesSection() {
               <div className="col-span-2 md:col-span-1">
                 <span
                   className="inline-flex items-center justify-center w-9 h-9 md:w-11 md:h-11 mt-0.5 text-[11px] md:text-[12px] font-mono tabular-nums tracking-[0.1em] transition-transform duration-500 group-hover:-rotate-6"
-                  style={{ backgroundColor: TONES[s.tone].bg, color: TONES[s.tone].ink }}
+                  style={{ backgroundColor: serviceTone(s.href.split("/").pop() ?? "").bg, color: serviceTone(s.href.split("/").pop() ?? "").ink }}
                 >
                   {s.index}
                 </span>
@@ -150,7 +144,7 @@ export function ServicesSection() {
               {/* Name + lead */}
               <div className="col-span-10 md:col-span-6 lg:col-span-5">
                 <h3
-                  className="font-medium tracking-[-0.02em] leading-[1.0] text-[var(--2pt-black)] group-hover:text-[var(--2pt-green)] transition-colors duration-500"
+                  className="font-medium tracking-[-0.02em] leading-[1.0] text-[var(--2pt-black)] group-hover:text-[#2433E0] transition-colors duration-500"
                   style={{ fontSize: "clamp(28px, 3.4vw, 48px)" }}
                 >
                   {s.name}

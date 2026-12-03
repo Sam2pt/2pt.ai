@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { TONES, type ToneName } from "@/lib/palette"
 
 /**
  * MethodSection — the Critical Four.
@@ -19,7 +18,6 @@ const PHASES = [
   {
     index: "01",
     name: "Discover",
-    tone: "chartreusePlum" as ToneName,
     duration: "Week 1-2",
     claim:
       "We audit the function, the stack and the market until we can draw the real picture.",
@@ -32,7 +30,6 @@ const PHASES = [
   {
     index: "02",
     name: "Define",
-    tone: "skyBrick" as ToneName,
     duration: "Week 2-4",
     claim:
       "We write the brief, the measurement model and the build plan the CFO can read.",
@@ -45,7 +42,6 @@ const PHASES = [
   {
     index: "03",
     name: "Design",
-    tone: "butterCobalt" as ToneName,
     duration: "Week 4-10",
     claim:
       "Creative, media and the software. Built together by a mixed pod inside your stack.",
@@ -58,7 +54,6 @@ const PHASES = [
   {
     index: "04",
     name: "Deploy",
-    tone: "pinkForest" as ToneName,
     duration: "Week 10 + ongoing",
     claim:
       "We ship it live, run it with you, then hand it over. The system stays yours.",
@@ -81,7 +76,7 @@ export function MethodSection() {
         {/* Header */}
         <header className="mb-20 md:mb-28 max-w-[1300px]">
           <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/60 mb-6 flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+            <span className="w-1.5 h-1.5 bg-[var(--2pt-white)]/70" />
             Method · The Critical Four
           </p>
           <h2
@@ -89,7 +84,7 @@ export function MethodSection() {
             style={{ fontSize: "clamp(40px, 6.4vw, 108px)" }}
           >
             One process. From kick-off to{" "}
-            <span className="text-[var(--2pt-green)]">shipped and owned.</span>
+            <span className="text-[var(--2pt-white)]">shipped and owned.</span>
           </h2>
           <p className="mt-8 text-[17px] md:text-[20px] leading-[1.5] text-[var(--2pt-white)]/75 max-w-[760px]">
             Every engagement runs through the same four phases. Strategy and
@@ -115,7 +110,7 @@ export function MethodSection() {
             style={{ fontSize: "clamp(28px, 3.6vw, 52px)" }}
           >
             Solid plans the leadership can commit to.{" "}
-            <span className="text-[var(--2pt-green)]">
+            <span className="text-[var(--2pt-white)]">
               Flexible tech that adapts underneath.
             </span>
           </p>
@@ -169,15 +164,11 @@ function PhaseRow({
         transition: `opacity 1000ms cubic-bezier(0.22,1,0.36,1) ${delay}ms, transform 1000ms cubic-bezier(0.22,1,0.36,1) ${delay}ms`,
       }}
     >
-      {/* Phase tile, one two-tone pair per phase */}
+      {/* Phase number. Neutral on purpose: colour pairs belong to disciplines and cases. */}
       <div className="col-span-3 md:col-span-2">
         <span
-          className="flex items-end justify-start w-16 h-16 md:w-24 md:h-24 lg:w-32 lg:h-32 p-2.5 md:p-3.5 font-semibold tracking-[-0.04em] leading-none tabular-nums transition-transform duration-700 group-hover:-rotate-3"
-          style={{
-            backgroundColor: TONES[phase.tone].bg,
-            color: TONES[phase.tone].ink,
-            fontSize: "clamp(24px, 3.2vw, 52px)",
-          }}
+          className="flex items-end justify-start w-16 h-16 md:w-24 md:h-24 lg:w-32 lg:h-32 p-2.5 md:p-3.5 border border-[var(--2pt-white)]/30 text-[var(--2pt-white)] font-semibold tracking-[-0.04em] leading-none tabular-nums"
+          style={{ fontSize: "clamp(24px, 3.2vw, 52px)" }}
         >
           {phase.index}
         </span>

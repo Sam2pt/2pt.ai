@@ -18,19 +18,12 @@ const NAV_ITEMS: { label: string; href: string; tone: Tone }[] = [
 
 const CTA = TONES.cobaltPink
 
-// "2pt" plus two points: the wordmark, set inside the bar.
+// The official 2pt box mark, flush in the bar's first cell.
 function Wordmark() {
   return (
-    <Link
-      href="/"
-      aria-label="Two Point Technologies home"
-      className="flex items-center gap-2 px-5 h-full text-[18px] font-semibold tracking-[-0.04em] text-[var(--2pt-black)]"
-    >
-      2pt
-      <span aria-hidden className="flex gap-[3px] translate-y-[1px]">
-        <span className="w-[6px] h-[6px]" style={{ backgroundColor: CTA.bg }} />
-        <span className="w-[6px] h-[6px]" style={{ backgroundColor: TONES.pinkTomato.ink }} />
-      </span>
+    <Link href="/" aria-label="Two Point Technologies home" className="block h-full aspect-square shrink-0">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/2pt-box-black.svg" alt="2pt" className="block w-full h-full" />
     </Link>
   )
 }
@@ -51,7 +44,7 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
       {/* One continuous bar: wordmark, segments, CTA. */}
       <div aria-label="Primary" role="navigation" className="fixed inset-x-0 top-0 z-50 pointer-events-none">
         <div className="max-w-[1600px] mx-auto px-4 md:px-12 lg:px-16 pt-4 md:pt-5">
-          <div className="pointer-events-auto flex items-stretch h-11 bg-[var(--2pt-white)] border border-[var(--2pt-black)]/15">
+          <div className="pointer-events-auto flex items-stretch h-11 bg-[var(--2pt-white)] border border-[var(--2pt-black)]">
             <Wordmark />
 
             <ul className="hidden lg:flex flex-1 justify-center border-l border-[var(--2pt-black)]/15">

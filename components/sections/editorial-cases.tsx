@@ -1,6 +1,7 @@
 "use client"
 
-import Image from "next/image"
+import { CaseVisual } from "@/components/work/case-visual"
+import { caseTone } from "@/lib/work-tones"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { FEATURED_CASES, type CaseStudy } from "@/lib/cases"
@@ -30,7 +31,7 @@ export function EditorialCases() {
         <header className="flex items-end justify-between mb-16 md:mb-24 border-b border-[var(--2pt-black)]/12 pb-6">
           <div>
             <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60 flex items-center gap-3 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              <span className="w-1.5 h-1.5" style={{ backgroundColor: "#2433E0" }} />
               Selected work
             </span>
             <h2
@@ -69,6 +70,7 @@ function Spread({
   reverse: boolean
 }) {
   const metric = c.metrics[0]
+  const tone = caseTone(c.slug)
   const ref = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)
   const [displayed, setDisplayed] = useState("0")
@@ -141,14 +143,17 @@ function Spread({
 
         {/* Metric moment */}
         {metric ? (
-          <div className="mt-10 pt-8 border-t border-[var(--2pt-black)]/12 flex items-baseline gap-5 flex-wrap">
+          <div
+            className="mt-10 px-6 md:px-8 py-6 md:py-8 flex items-baseline gap-5 flex-wrap"
+            style={{ backgroundColor: tone.bg, color: tone.ink }}
+          >
             <span
-              className="font-semibold tabular-nums tracking-[-0.05em] text-[var(--2pt-green)] leading-[0.85]"
-              style={{ fontSize: "clamp(72px, 11vw, 180px)" }}
+              className="font-semibold tabular-nums tracking-[-0.05em] leading-[0.85]"
+              style={{ fontSize: "clamp(64px, 9vw, 156px)" }}
             >
               {displayed}
             </span>
-            <span className="text-[10px] md:text-[12px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/60 max-w-[220px] leading-[1.4]">
+            <span className="text-[10px] md:text-[12px] font-mono tracking-[0.22em] uppercase opacity-80 max-w-[220px] leading-[1.4]">
               {metric.label}
             </span>
           </div>
@@ -167,7 +172,8 @@ function Spread({
         <div className="mt-10">
           <Link
             href={`/work/${c.slug}`}
-            className="group inline-flex items-center gap-3 px-5 h-11 bg-[var(--2pt-black)] text-[var(--2pt-white)] hover:bg-[var(--2pt-green)] hover:text-[var(--2pt-black)] transition-colors duration-500"
+            className="group inline-flex items-center gap-3 px-5 h-11 transition-transform duration-300 hover:-translate-y-0.5"
+            style={{ backgroundColor: tone.bg, color: tone.ink }}
           >
             <span className="text-[11px] font-mono tracking-[0.2em] uppercase">
               Read the case
@@ -179,37 +185,16 @@ function Spread({
         </div>
       </div>
 
-      {/* Image panel — contained, not full-bleed. No title-bar chrome. */}
       <div className={`md:col-span-5 -order-1 ${reverse ? "md:order-1" : "md:order-none"}`}>
-        <div className="relative w-full border border-[var(--2pt-black)]/12 bg-[var(--2pt-white)]">
-          {c.imageSrc ? (
-            <div className="relative w-full aspect-[3/2] md:aspect-[4/5]">
-              <Image
-                src={c.imageSrc}
-                alt={c.client}
-                fill
-                sizes="(max-width: 768px) 100vw, 40vw"
-                quality={95}
-                className="object-cover"
-                style={{ objectPosition: c.imagePosition ?? "center" }}
-              />
-            </div>
-          ) : (
-            <div
-              className="relative w-full aspect-[3/2] md:aspect-[4/5] flex flex-col justify-between p-6 bg-[var(--2pt-offwhite)]"
-            >
-              <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/35">
-                Image to follow
-              </span>
-              <span
-                className="font-semibold tracking-[-0.03em] leading-[0.9] text-[var(--2pt-black)]/85"
-                style={{ fontSize: "clamp(28px, 3vw, 44px)" }}
-              >
-                {c.client}.
-              </span>
-            </div>
-          )}
-        </div>
+        <CaseVisual
+          src={c.imageSrc}
+          alt={c.client}
+          slug={c.slug}
+          variant="masthead"
+          position={c.imagePosition}
+          sizes="(max-width: 768px) 90vw, 40vw"
+          className="max-w-[520px] mx-auto"
+        />
       </div>
     </article>
   )

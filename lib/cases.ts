@@ -110,10 +110,9 @@ const ALL_CASES: CaseStudy[] = [
     accent: "violet",
     primitive: "mesh",
     slideLayout: "split",
-    imageSrc: "/images/yamaha-genos2-studio.png",
-    // Video removed — statics with light motion read more premium than
-    // Box's preview-compressed clips.
-    secondaryImageSrc: "/images/work/yamaha/yamaha-mopiano.png",
+    imageSrc: "/images/work/yamaha/yamaha-saxophone.jpg",
+    imagePosition: "60% center",
+    secondaryImageSrc: "/images/work/yamaha/yamaha-piano-keys.jpg",
   },
   {
     slug: "harken-sweets",
@@ -156,9 +155,9 @@ const ALL_CASES: CaseStudy[] = [
     accent: "amber",
     primitive: "wedge",
     slideLayout: "oversize-metric",
-    imageSrc: "/images/harkenall-1.jpg",
-    // Video removed — static reads sharper at viewport scale.
-    secondaryImageSrc: "/images/work/harken-sweets/harken-walmart-purple.png",
+    imageSrc: "/images/work/harken-sweets/harken-bars-fan.jpg",
+    imagePosition: "center 40%",
+    secondaryImageSrc: "/images/work/harken-sweets/harken-valentines.jpg",
   },
   {
     slug: "barker-beds",
@@ -194,15 +193,9 @@ const ALL_CASES: CaseStudy[] = [
     accent: "green",
     primitive: "arc",
     slideLayout: "cinematic",
-    // All Barker lifestyle shots in Box have baked-in ad copy at the
-    // bottom. Using the puppy frame but aligning the crop high so the
-    // dog's face is the focal point and the baked-in caption sits below
-    // the visible area in viewport-sized hero crops.
-    imageSrc: "/images/work/barker-beds/barker-puppy.jpg",
-    // Center on the puppy's face — avoids the baked-in caption at the
-    // very bottom and keeps the dog's body inside the viewport crop.
-    imagePosition: "center 35%",
-    secondaryImageSrc: "/images/work/barker-beds/barker-cordura.png",
+    imageSrc: "/images/work/barker-beds/barker-owner-travel.jpg",
+    imagePosition: "center 45%",
+    secondaryImageSrc: "/images/work/barker-beds/barker-lakeside.jpg",
   },
   {
     slug: "dreamies",
@@ -243,12 +236,9 @@ const ALL_CASES: CaseStudy[] = [
     accent: "rose",
     primitive: "orb",
     slideLayout: "takeover",
-    // Swapped to the cleaner kitten+pack shot — no baked-in ad copy,
-    // subject sits centre-right so a bottom overlay reads against the
-    // sofa / pack in the frame.
-    imageSrc: "/images/work/dreamies/dreamies-shot-4.jpg",
-    imagePosition: "center 40%",
-    secondaryImageSrc: "/images/work/dreamies/dreamies-bite.png",
+    imageSrc: "/images/work/dreamies/dreamies-kitten.jpg",
+    imagePosition: "center 35%",
+    secondaryImageSrc: "/images/work/dreamies/dreamies-cat-treat.jpg",
   },
   {
     slug: "pedigree",
@@ -288,14 +278,9 @@ const ALL_CASES: CaseStudy[] = [
     accent: "amber",
     primitive: "contour",
     slideLayout: "asymmetric",
-    // Swapped to the clean cocker spaniel portrait — no competing
-    // packshot in the frame, dog centred, wide landscape that holds
-    // the viewport crop well with the subject in the lower third.
-    imageSrc: "/images/work/pedigree/pedigree-johannes-1.jpg",
-    imagePosition: "center 55%",
-    // Video dropped — preview-compressed version too pixelated on this
-    // tight dog portrait. Image reads cleaner.
-    secondaryImageSrc: "/images/work/pedigree/pedigree-ecosystem.png",
+    imageSrc: "/images/work/pedigree/pedigree-spaniel-chew.jpg",
+    imagePosition: "center 40%",
+    secondaryImageSrc: "/images/work/pedigree/pedigree-retriever-dentastix.jpg",
   },
   {
     slug: "declaration-partners",
