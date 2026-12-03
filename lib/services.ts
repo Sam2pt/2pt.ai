@@ -36,7 +36,7 @@ export const SERVICES: Service[] = [
     slug: "strategy",
     index: "01",
     name: "Strategy",
-    tagline: "The operating model, rebuilt around AI.",
+    tagline: "The plan, the priorities, and what ships first.",
     lead: "Where the brand is going, where the function should sit, and what to ship first.",
     intro:
       "A diagnostic of the marketing function and a roadmap the CFO can read. We map the stack, surface the real problems, and decide what to automate, what to augment, and what to leave alone. Strategy is not a 90-slide deck here. It is a prioritised build plan with named owners, deadlines, and the production system each phase ships.",
@@ -46,8 +46,8 @@ export const SERVICES: Service[] = [
         body: "A proper read on who buys, who doesn't, and what the category looks like from the outside.",
       },
       {
-        title: "AI operating model and roadmap",
-        body: "Where AI engineers sit inside the marketing function, what they ship first, and how the team runs alongside.",
+        title: "Operating model and roadmap",
+        body: "Who does what inside the marketing function, what ships first, and how the team runs it.",
       },
       {
         title: "Measurement and growth framework",
@@ -69,7 +69,7 @@ export const SERVICES: Service[] = [
     slug: "creative",
     index: "02",
     name: "Creative",
-    tagline: "Generative pipelines and a craft team.",
+    tagline: "A craft team with a modern production line.",
     lead: "Campaign ideas, content systems and generative variants, scored before they ship.",
     intro:
       "A creative department built for the volume AI makes possible, run by people who still care about the idea. We write the campaign, build the variant engine, and score every output against brand fit and predicted response before it leaves the studio. The team is senior. The pipeline is modern. The craft is the point.",
@@ -135,10 +135,10 @@ export const SERVICES: Service[] = [
     slug: "brand",
     index: "04",
     name: "Brand",
-    tagline: "Voice, compliance, localisation at AI scale.",
+    tagline: "Voice, compliance and localisation at volume.",
     lead: "The brand voice and the guardrails that keep it coherent at generative volume.",
     intro:
-      "The AI stack makes it possible to ship a hundred variants a week. The brand stack has to keep up. We build the voice, the claims library, the legal workflow and the market-by-market localisation pipeline so output stays on-brand without a human eyeballing every file. Brand ops for the generative era, built with people who have run global brand teams.",
+      "The AI stack makes it possible to ship a hundred variants a week. The brand stack has to keep up. We build the voice, the claims library, the legal workflow and the market-by-market localisation pipeline so output stays on-brand without a human eyeballing every file. Brand operations built for that volume, by people who have run global brand teams.",
     capabilities: [
       {
         title: "Brand voice and tone systems",
@@ -146,7 +146,7 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Claims, legal and regulatory review",
-        body: "Automated first pass, human sign-off. Six-figure fines avoided before they happen.",
+        body: "Automated first pass, human sign-off. Problems caught before a file goes live.",
       },
       {
         title: "Market-by-market localisation",
@@ -194,7 +194,7 @@ export const SERVICES: Service[] = [
         body: "A leadership view the exec team actually opens. Boring on purpose. Numbers that move.",
       },
     ],
-    cases: ["lumen", "barker-beds"],
+    cases: ["declaration-partners", "barker-beds"],
     accent: "violet",
   },
   {
@@ -227,7 +227,7 @@ export const SERVICES: Service[] = [
         body: "Claude as the foundation layer. Access, co-engineering, and the partner roadmap.",
       },
     ],
-    cases: ["lumen", "yamaha"],
+    cases: ["declaration-partners", "harken-sweets", "yamaha"],
     accent: "green",
   },
 ]
