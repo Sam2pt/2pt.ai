@@ -3,15 +3,16 @@ import { TONES, type Tone, type ToneName } from "@/lib/palette"
 // One two-tone pair per case and per discipline. Neighbours on the /work
 // grid alternate dark and light so the wall reads like the Insights tiles.
 const CASE_TONE_NAMES: Record<string, ToneName> = {
-  yamaha: "navyOrange",
+  yamaha: "blackViolet",
   "harken-sweets": "pinkTomato",
   "barker-beds": "forestMint",
   dreamies: "aubergineLime",
-  pedigree: "butterCobalt",
+  pedigree: "orangeCocoa",
   "declaration-partners": "cobaltPink",
   yazoo: "chartreusePlum",
   "fortnum-mason": "tealPeach",
   ncr: "blackFlame",
+  this: "skyBrick",
 }
 
 const SERVICE_TONE_NAMES: Record<string, ToneName> = {

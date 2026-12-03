@@ -4,7 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
-import { CASES, getCase } from "@/lib/cases"
+import { CASES, displayYear, getCase } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 
@@ -77,7 +77,7 @@ export default async function CasePage({
                   <span aria-hidden className="w-2 h-2 mr-1" style={{ backgroundColor: tone.bg }} />
                   <span className="text-[var(--2pt-black)]/80">{c.client}</span>
                   {c.brand ? <span>· {c.brand}</span> : null}
-                  <span>· {c.year}</span>
+                  {displayYear(c.year) ? <span>· {displayYear(c.year)}</span> : null}
                 </p>
                 <h1 className="text-[40px] md:text-[56px] lg:text-[72px] min-[1920px]:text-[88px] font-medium tracking-[-0.035em] leading-[1.0] text-[var(--2pt-black)] [text-wrap:balance]">
                   {c.title}

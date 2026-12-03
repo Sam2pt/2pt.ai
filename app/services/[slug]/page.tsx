@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { SERVICES, getService } from "@/lib/services"
-import { getCase, type CaseStudy } from "@/lib/cases"
+import { displayYear, getCase, type CaseStudy } from "@/lib/cases"
 import { serviceTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 
@@ -188,7 +188,7 @@ export default async function ServicePage({
                         />
                         <div className="min-w-0">
                           <p className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/45 mb-1.5">
-                            {c.client} · {c.year}
+                            {c.client}{displayYear(c.year) ? ` · ${displayYear(c.year)}` : ""}
                           </p>
                           <p className="text-[17px] md:text-[20px] font-medium tracking-[-0.015em] leading-[1.25] text-[var(--2pt-black)] group-hover:underline underline-offset-4 decoration-1 [text-wrap:balance]">
                             {c.title}

@@ -20,6 +20,8 @@ Working document. Tweak as we go.
 | **Restraint** | One full-colour moment per page. Everything else: hairlines, small square swatches, thin rules. |
 | **Photography** | Real and cinematic: client shoot photography (never ads with baked-in copy) and moody city photography for place (e.g. the New York cab, the London buses). Images stay framed and small enough that sources stay sharp. |
 | **Voice** | Short sentences. Periods over commas. No em dashes. No AI-speak. No invented facts or numbers. |
+| **Currency** | Always USD. Convert GBP at the rate for the period the figure covers. |
+| **Dates** | Don't show years for case work that started before 2025 (`displayYear` in `lib/cases.ts`); keep them out of copy and metric labels. Studio founding (2017) is fine. |
 
 ---
 

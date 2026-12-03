@@ -96,15 +96,16 @@ function PlaybookSpread() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/2pt-box-white.svg" alt="" className="w-[11%] aspect-square" />
             <span className="font-mono uppercase tracking-[0.2em] text-white/50" style={{ fontSize: "1.25cqw" }}>
-              05 · How we see it
+              Vol I · The 2pt Playbook
             </span>
           </div>
           <p className="mt-[14%] font-semibold tracking-[-0.03em] leading-[1.02]" style={{ fontSize: "4.6cqw" }}>
-            Hard is not the same word as dead.
+            The world&rsquo;s changed.
+            <span className="block text-white/55">Has your marketing?</span>
           </p>
           <div className="mt-auto h-px bg-white/15" />
           <p className="mt-[5%] font-mono uppercase tracking-[0.2em] text-white/45" style={{ fontSize: "1.2cqw" }}>
-            The 2pt Playbook · Vol I
+            How we take brands from brief to in-market
           </p>
         </div>
       </div>

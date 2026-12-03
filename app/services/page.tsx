@@ -39,15 +39,15 @@ export default function ServicesHubPage() {
           <header className="mb-20 md:mb-28 max-w-[1300px]">
             <h1
               className="font-semibold tracking-[-0.045em] leading-[0.95] text-[var(--2pt-black)] [text-wrap:balance]"
-              style={{ fontSize: "clamp(56px, 11vw, 180px)" }}
+              style={{ fontSize: "clamp(44px, 7vw, 124px)" }}
             >
-              <span className="block">What we do,</span>
-              <span className="block text-[var(--2pt-black)]/45">what we don&rsquo;t.</span>
+              <span className="block">Five disciplines.</span>
+              <span className="block text-[var(--2pt-black)]/45">One studio, from brief to in&#8209;market.</span>
             </h1>
-            <p className="mt-10 text-[17px] md:text-[20px] min-[1920px]:text-[22px] leading-[1.5] text-[var(--2pt-black)]/75 max-w-[700px]">
-              Five disciplines, one studio. Pick one or pick all five. Everything
-              we build is owned by the client at the end. Marketing is the whole
-              job, so we do not take work outside it.
+            <p className="mt-10 text-[17px] md:text-[20px] min-[1920px]:text-[22px] leading-[1.5] text-[var(--2pt-black)]/75 max-w-[720px]">
+              Strategy, creative, media and performance, customer intelligence
+              and technology. Pick one or run all five together. Everything we
+              build is owned by the client at the end.
             </p>
           </header>
 

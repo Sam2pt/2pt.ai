@@ -17,6 +17,10 @@ export const TONES = {
   tealPeach: { bg: "#0F5454", ink: "#FFC9A8" },
   cobaltPink: { bg: "#2433E0", ink: "#FFD1E8" },
   pinkForest: { bg: "#FF9ACB", ink: "#0B3D20" },
+  // Pedigree orange with cocoa ink (6.9:1).
+  orangeCocoa: { bg: "#F7941D", ink: "#3A1A00" },
+  // Yamaha black with purple ink (6.5:1).
+  blackViolet: { bg: "#0B0812", ink: "#A47CFF" },
 } satisfies Record<string, Tone>
 
 export type ToneName = keyof typeof TONES

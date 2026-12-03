@@ -283,6 +283,40 @@ const ALL_CASES: CaseStudy[] = [
     secondaryImageSrc: "/images/work/pedigree/pedigree-retriever-dentastix.jpg",
   },
   {
+    slug: "this",
+    client: "THIS",
+    sector: "Plant-based food · Challenger brand",
+    year: "2019-2020",
+    title: "Outranking the dictionary for the word \u201cthis\u201d.",
+    lead:
+      "Film, paid social and search for a plant-based challenger with the hardest name on the internet to rank for.",
+    services: ["Strategy", "Creative", "Media", "SEO"],
+    challenge:
+      "THIS makes plant-based meat that is meant to taste like the real thing. The name is a gift for a brand and a problem for search. \u201cThis\u201d is one of the most common words in English, and the dictionary owns the result. The brand needed reach, a following and a share of search it could not get from its name alone.",
+    approach:
+      "We put the product on camera first. A blind taste test set it against real meat, and a first birthday film told the brand\u2019s first year in one cut. Then we ran paid social with one job per platform: TikTok to send people to the site, Facebook and Instagram to grow the following, reported every month against cost per follower. Search and content worked the name until THIS outranked the dictionary for the word \u201cthis\u201d.",
+    metrics: [
+      { value: "1.9M", label: "Paid social impressions in a month" },
+      { value: "3,246", label: "New followers in two months" },
+      { value: "$1.22", label: "Cost per new follower" },
+    ],
+    deliverables: [
+      "Blind taste test film",
+      "First birthday brand film",
+      "Crowdfunding campaign creative",
+      "Paid social on TikTok, Facebook and Instagram",
+      "Search and content that outranked the dictionary",
+      "Monthly performance reporting",
+    ],
+    tools: ["Strategy", "Creative", "Media", "SEO"],
+    featured: false,
+    accent: "amber",
+    primitive: "orb",
+    imageSrc: "/images/work/this/this-noodles.jpg",
+    imagePosition: "45% center",
+    secondaryImageSrc: "/images/work/this/this-tacos.jpg",
+  },
+  {
     slug: "declaration-partners",
     client: "Declaration Partners",
     sector: "Investment · Digital activation",
@@ -292,11 +326,11 @@ const ALL_CASES: CaseStudy[] = [
       "Five years as the digital partner to a family-office-backed investment platform.",
     services: ["Strategy", "Creative", "Technology"],
     challenge:
-      "Declaration Partners invests across four strategies: growth equity, real estate, platform companies and fund seeding. In 2021 the firm needed a digital presence that matched its standing and explained each strategy clearly to founders, partners and investors.",
+      "Declaration Partners invests across four strategies: growth equity, real estate, platform companies and fund seeding. The firm needed a digital presence that matched its standing and explained each strategy clearly to founders, partners and investors.",
     approach:
       "We designed and built a new website that gives every strategy its own clear space, then stayed on as the firm's digital partner. A strategy workshop, imagery direction, a podcast identity, a digital elevation programme and a steady run of enhancements followed. In 2026 we planned a structured handover so the team runs the platform without us.",
     metrics: [
-      { value: "5 years", label: "Digital partner, 2021 to 2026" },
+      { value: "5 years", label: "As the firm's digital partner" },
       { value: "9", label: "Projects shipped" },
       { value: "4", label: "Strategies on one platform" },
     ],
@@ -330,7 +364,7 @@ const ALL_CASES: CaseStudy[] = [
     approach:
       "Rebuild the social surface around short-form, build a modular shoot system so creative keeps shipping at the pace the algorithms reward, and stand up a shopper layer that reconnects the feed to the fridge. One voice, many formats, year-round.",
     metrics: [
-      { value: "Award-winning", label: "YAZOO Showcase 2022" },
+      { value: "Award-winning", label: "YAZOO Showcase case study" },
       { value: "365", label: "Days a year, always on" },
       { value: "Multi-format", label: "Modular shoot system" },
     ],
@@ -338,7 +372,7 @@ const ALL_CASES: CaseStudy[] = [
       "Always-on social content system",
       "Modular shoot and edit production rig",
       "Shopper-to-social activation",
-      "Case-study film (YAZOO Showcase 2022)",
+      "Case-study film for the YAZOO Showcase",
     ],
     tools: ["Creative"],
     featured: false,
@@ -400,8 +434,8 @@ const ALL_CASES: CaseStudy[] = [
     approach:
       "Treat recruitment like brand media. Build a TikTok content system that shows what working at NCR actually feels like. Pair it with a data and AI design workshop so the hiring work compounds into capability.",
     metrics: [
-      { value: "2021", label: "Shipped before the TikTok-for-HR moment" },
-      { value: "1 workshop", label: "Data and AI for design, Dec 2021" },
+      { value: "3", label: "Education films on data and AI" },
+      { value: "1 workshop", label: "Data and AI for design" },
       { value: "Early", label: "Mover on talent-brand creative on TikTok" },
     ],
     deliverables: [
@@ -426,6 +460,12 @@ const FEATURED_ORDER = ["yamaha", "pedigree", "harken-sweets", "this"]
 export const FEATURED_CASES = FEATURED_ORDER.map((slug) => CASES.find((c) => c.slug === slug)).filter(
   (c): c is CaseStudy => Boolean(c),
 )
+
+// Case work that started before 2025 shows no year anywhere on the site.
+export function displayYear(year: string): string | null {
+  const first = parseInt(year, 10)
+  return Number.isFinite(first) && first >= 2025 ? year : null
+}
 
 export function getCase(slug: string): CaseStudy | undefined {
   return CASES_BY_SLUG.get(slug)
