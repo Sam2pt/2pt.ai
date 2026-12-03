@@ -1,8 +1,25 @@
-# 2PT — Brand & Design Language
+# 2PT. Brand & Design Language
 
 Working document. Tweak as we go.
 
-This is the design system the site operates within. Codified after the hero pivot from dark/bold to light/delicate. The goal: a brand that looks more like a foundation-model lab than a marketing agency. Specific. Confident. Quiet.
+2pt is the integrated innovation studio for the intelligent age. This is our own reading of the identity guidelines we inherited: their discipline (a clean black and white base, one accent, colour used in bursts) with our own type, palette and image treatment. Specific. Confident. Edged, never playful.
+
+---
+
+## 0. Identity at a glance
+
+| Element | 2pt standard |
+|---|---|
+| **Logo** | The official 2pt box mark (square, "2pt" knocked out). Files in `public/brand/`: box mark black, white and colour, plus the full "2pt technologies" logo. Never retype the logo in a font. |
+| **Typeface** | Geist for everything, Geist Mono for labels, eyebrows and data. (Archivo Expanded was trialled and rejected.) |
+| **Base** | Off-white `#F5F5F5`, white and near-black `#0A0A0A`. Black hero canvases may carry a slow palette gradient. |
+| **Accent** | Ruby `#E5233C` (`--2pt-accent`), with soft ruby `#FF9AA5` (`--2pt-accent-soft`) on dark surfaces. Keywords, status squares, hovers, the primary CTA. |
+| **Palette** | The 12 two-tone pairs in `lib/palette.ts`. Each pair belongs to one discipline, case or page (`lib/work-tones.ts`). |
+| **Signature device** | Duotone imagery in a case's pair, arch-framed with an offset shape and a large initial (`components/work/case-visual.tsx`). |
+| **Shapes** | Square and hard-edged: squares, bars, hairlines, crop marks. No pills, blobs or rounded chrome. Arches are reserved for the image device. |
+| **Restraint** | One full-colour moment per page. Everything else: hairlines, small square swatches, thin rules. |
+| **Photography** | Real and cinematic: client shoot photography (never ads with baked-in copy) and moody city photography for place (e.g. the New York cab, the London buses). Images stay framed and small enough that sources stay sharp. |
+| **Voice** | Short sentences. Periods over commas. No em dashes. No AI-speak. No invented facts or numbers. |
 
 ---
 
@@ -27,7 +44,8 @@ Tokens already defined in `app/globals.css`:
 | `--2pt-offwhite` | `#F5F5F5` | Primary canvas. The default background. |
 | `--2pt-white` | `#FAFAFA` | Alternate canvas. Cards. Modals. |
 | `--2pt-black` | `#0A0A0A` | Primary ink. Headlines. |
-| `--2pt-green` | `#4ADE80` | Accent. Used sparingly — see below. |
+| `--2pt-accent` | `#E5233C` | Ruby accent. Used sparingly, see below. |
+| `--2pt-accent-soft` | `#FF9AA5` | Ruby on dark surfaces. |
 | `--2pt-gray` | `#71717A` | Reserved. Prefer `black/65` opacity. |
 | `--2pt-dark-gray` | `#27272A` | Reserved for rare dark-mode moments. |
 
