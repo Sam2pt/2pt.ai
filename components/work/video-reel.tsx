@@ -46,7 +46,16 @@ export function VideoReel({ reel, tone, client }: Props) {
     })
   }, [playing, reduced])
 
-  const strip = reduced ? reel.clips : [...reel.clips, ...reel.clips]
+  // Short reels repeat so one set is wide enough to fill a 2560px screen.
+  const set = Array.from({ length: Math.max(1, Math.ceil(6 / reel.clips.length)) }, () => reel.clips).flat()
+  const strip = reduced ? reel.clips : [...set, ...set]
+  const aspect = reel.aspect ?? "9/16"
+  const tile =
+    aspect === "16/9"
+      ? "w-[clamp(280px,34vw,520px)]"
+      : aspect === "1/1"
+        ? "w-[clamp(220px,24vw,360px)]"
+        : "w-[clamp(168px,17vw,248px)]"
 
   return (
     <section aria-label={`${client} creative reel`} className="bg-[#0A0A0C] text-white overflow-hidden">
@@ -74,8 +83,8 @@ export function VideoReel({ reel, tone, client }: Props) {
           } ${playing ? "is-playing" : ""}`}
         >
           {strip.map((clip, i) => (
-            <figure key={`${clip.src}-${i}`} className="shrink-0 w-[clamp(168px,17vw,248px)]" aria-hidden={i >= reel.clips.length ? true : undefined}>
-              <div className="relative aspect-[9/16] overflow-hidden bg-white/[0.04] border border-white/10">
+            <figure key={`${clip.src}-${i}`} className={`shrink-0 ${tile}`} aria-hidden={i >= reel.clips.length ? true : undefined}>
+              <div className="relative overflow-hidden bg-white/[0.04] border border-white/10" style={{ aspectRatio: aspect }}>
                 <video
                   src={clip.src}
                   poster={clip.poster}

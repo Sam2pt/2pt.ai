@@ -84,6 +84,8 @@ export type CaseStudy = {
   }
   /** Optional reel of vertical films as they ran in feed. */
   reel?: {
+    /** Tile shape. Defaults to 9/16 (feed). */
+    aspect?: "9/16" | "16/9" | "1/1"
     eyebrow: string
     title: string
     caption: string
@@ -194,6 +196,18 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/harken-sweets/harken-bars-fan.jpg",
     imagePosition: "center 40%",
     secondaryImageSrc: "/images/work/harken-sweets/harken-valentines.jpg",
+    // 8s cuts from Box 1857890750208, 1891549684068, 1664649222039 (360p preview).
+    reel: {
+      aspect: "16/9",
+      eyebrow: "In market",
+      title: "Small bar, big shelf.",
+      caption: "Spots from the Walmart push: We Shrunk The Bar, Tastes Just Like The Real Thing and the Halloween candy aisle.",
+      clips: [
+        { src: "/videos/work/harken-sweets/harken-shrunk.mp4", poster: "/videos/work/harken-sweets/harken-shrunk.jpg", label: "We Shrunk The Bar" },
+        { src: "/videos/work/harken-sweets/harken-tastes.mp4", poster: "/videos/work/harken-sweets/harken-tastes.jpg", label: "Tastes just like the real thing" },
+        { src: "/videos/work/harken-sweets/harken-walmart-halloween.mp4", poster: "/videos/work/harken-sweets/harken-walmart-halloween.jpg", label: "Walmart Halloween" },
+      ],
+    },
   },
   {
     slug: "barker-beds",
@@ -293,6 +307,17 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/dreamies/dreamies-kitten.jpg",
     imagePosition: "center 35%",
     secondaryImageSrc: "/images/work/dreamies/dreamies-cat-treat.jpg",
+    // 8s cuts from Box 1490705310118 (C2G hype film) and 1470152543926 (360p preview).
+    reel: {
+      aspect: "16/9",
+      eyebrow: "On screen",
+      title: "Loud, bold, irresistible.",
+      caption: "Cuts from the 2026 hype film and the Chill & Play spot.",
+      clips: [
+        { src: "/videos/work/dreamies/dreamies-double.mp4", poster: "/videos/work/dreamies/dreamies-double.jpg", label: "2026 hype film" },
+        { src: "/videos/work/dreamies/dreamies-chill-play.mp4", poster: "/videos/work/dreamies/dreamies-chill-play.jpg", label: "Chill & Play" },
+      ],
+    },
   },
   {
     slug: "pedigree",
@@ -335,6 +360,18 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/pedigree/pedigree-spaniel-chew.jpg",
     imagePosition: "center 40%",
     secondaryImageSrc: "/images/work/pedigree/pedigree-retriever-dentastix.jpg",
+    // 8s cuts from Box 1821832502135, 1820774221942, 1802267330181 (360p preview). The 15s TV spot is BBDO's, not ours: excluded.
+    reel: {
+      aspect: "16/9",
+      eyebrow: "On screen",
+      title: "One platform, every screen.",
+      caption: "Cuts from the Good Food. Doing Good. platform: the platform film, the ecosystem story and the Amazon edit.",
+      clips: [
+        { src: "/videos/work/pedigree/pedigree-pome.mp4", poster: "/videos/work/pedigree/pedigree-pome.jpg", label: "Platform film" },
+        { src: "/videos/work/pedigree/pedigree-ecosystem.mp4", poster: "/videos/work/pedigree/pedigree-ecosystem.jpg", label: "Ecosystem" },
+        { src: "/videos/work/pedigree/pedigree-amazon.mp4", poster: "/videos/work/pedigree/pedigree-amazon.jpg", label: "Amazon" },
+      ],
+    },
   },
   {
     slug: "this",
@@ -493,6 +530,69 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/kyndryl/kyndryl-ai-assessment-portrait.jpg",
     imagePosition: "center 70%",
     secondaryImageSrc: "/images/work/kyndryl/kyndryl-benchmark-frame.jpg",
+    // 8s cuts from Box 2153776415377, 2153776321750, 2059942943620 (360p preview), all made by 2pt.
+    reel: {
+      aspect: "16/9",
+      eyebrow: "Films",
+      title: "One framework, many markets.",
+      caption: "Assessment films for Modernization, Cyber Resilience and Retail, built on one framework so new versions ship fast.",
+      clips: [
+        { src: "/videos/work/kyndryl/kyndryl-modernization.mp4", poster: "/videos/work/kyndryl/kyndryl-modernization.jpg", label: "Modernization" },
+        { src: "/videos/work/kyndryl/kyndryl-cyber-resilience.mp4", poster: "/videos/work/kyndryl/kyndryl-cyber-resilience.jpg", label: "Cyber Resilience" },
+        { src: "/videos/work/kyndryl/kyndryl-ai-maturity-retail.mp4", poster: "/videos/work/kyndryl/kyndryl-ai-maturity-retail.jpg", label: "AI Maturity, Retail" },
+      ],
+    },
+  },
+  {
+    slug: "accenture",
+    client: "Accenture",
+    brand: "Investment Management Business Insights",
+    sector: "Professional services · Client portal",
+    // Case study deck dated Nov 2018 (Box 710540238998). Hidden by displayYear.
+    year: "2018",
+    title: "Rebuilding an acquired research portal for Accenture.",
+    lead:
+      "A full overhaul of the client research portal behind Accenture's investment management insights.",
+    services: ["Strategy", "Creative", "Technology", "Customer intelligence"],
+    // Acquisition of Investit (Sept 2017), 600+ paid members, low usage
+    // frequency, poor mobile usability, unclear notifications, thin content:
+    // Box 710540238998. Fragmented assets across three properties:
+    // Box 710540464401 (Branding Findings).
+    challenge:
+      "Accenture acquired Investit in 2017, and with it a research portal used by over 600 paid members. The user base was strong but usage was infrequent. Mobile was hard to use. Notifications confused people. There was little content to bring members back. The portal had to meet the bar of the Accenture brand without making regular members relearn it.",
+    // Workshops, stripping non-essentials, discovery/search/taxonomy first,
+    // then visual design to Accenture guidelines, multi-platform delivery:
+    // Box 710540238998. WordPress build: Box 710540464401 ("portal.investit.com
+    // build sits on wordpress") and 710539691976 (WordPress mockups).
+    // Test scripts and user guides: Box 710539210621, 710536926551.
+    approach:
+      "We started with user research workshops to set the technical requirements and member expectations. Then we stripped out non-essential features and rebuilt around discovery, search, taxonomy and usability. The priority was getting members to the content they wanted fast, whether a research paper or an event RSVP. The visual layer followed Accenture brand guidelines. We built on WordPress with a development partner, tested it and handed over user guides.",
+    // Scope facts, verbatim from Box 710540238998. The deck's "Revamped Portal
+    // Results" column is empty, so no outcome metrics are claimed.
+    metrics: [
+      { value: "600+", label: "Paid members on the portal" },
+      { value: "3", label: "Platforms: mobile, desktop and tablet" },
+      { value: "5", label: "Core features rebuilt" },
+    ],
+    // No client quote in Box.
+    // The five features: Box 710540238998 (Solution: Features slide).
+    deliverables: [
+      "User research workshops and portal requirements",
+      "Advanced search, filtering and content taxonomy",
+      "UX and visual redesign to Accenture brand guidelines",
+      "Personalised dashboards, notifications and event insights",
+      "WordPress build, test scripts and user guides for the team",
+    ],
+    tools: ["Strategy", "Creative"],
+    featured: false,
+    accent: "violet",
+    primitive: "mesh",
+    slideLayout: "split",
+    // Hero and secondary: homepage and events pages from the AIMBI WordPress
+    // mockups (Box 710539691976, pages 11 and 13), cropped to the browser.
+    imageSrc: "/images/work/accenture/accenture-portal-home.jpg",
+    imagePosition: "center top",
+    secondaryImageSrc: "/images/work/accenture/accenture-portal-events.jpg",
   },
   {
     slug: "yazoo",
@@ -526,6 +626,20 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/yazoo/yazoo-splatter.png",
     imagePosition: "center",
     secondaryImageSrc: "/images/work/yazoo/yazoo-strawberry.png",
+    // 8s cuts from Box 1139227464079, 1136081165930, 1451118239223, 934337640067, 1258745220358 (360p preview).
+    reel: {
+      aspect: "9/16",
+      eyebrow: "In feed",
+      title: "Short-form, all year.",
+      caption: "Cuts from the always-on social system, from Eurovision to Halloween.",
+      clips: [
+        { src: "/videos/work/yazoo/yazoo-eurovision.mp4", poster: "/videos/work/yazoo/yazoo-eurovision.jpg", label: "Eurovision" },
+        { src: "/videos/work/yazoo/yazoo-halloween.mp4", poster: "/videos/work/yazoo/yazoo-halloween.jpg", label: "Halloween" },
+        { src: "/videos/work/yazoo/yazoo-cravings.mp4", poster: "/videos/work/yazoo/yazoo-cravings.jpg", label: "Cravings" },
+        { src: "/videos/work/yazoo/yazoo-asmr.mp4", poster: "/videos/work/yazoo/yazoo-asmr.jpg", label: "ASMR" },
+        { src: "/videos/work/yazoo/yazoo-flute.mp4", poster: "/videos/work/yazoo/yazoo-flute.jpg", label: "Flute" },
+      ],
+    },
   },
 
   // ───────────────── Mini-cases pulled from the bench ─────────────────
@@ -564,6 +678,18 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/fortnum-mason/fortnum-afternoon-tea.jpg",
     imagePosition: "center",
     secondaryImageSrc: "/images/work/fortnum-mason/fortnum-pastries.jpg",
+    // 8s cuts from Box 1137341813808, 1137347688012, 1137349188906 (360p preview).
+    reel: {
+      aspect: "1/1",
+      eyebrow: "In feed",
+      title: "You, me and Fortnum’s.",
+      caption: "A Valentine’s series for hampers, chocolate and tea, cut square for the feed.",
+      clips: [
+        { src: "/videos/work/fortnum-mason/fortnum-hamper.mp4", poster: "/videos/work/fortnum-mason/fortnum-hamper.jpg", label: "Hamper" },
+        { src: "/videos/work/fortnum-mason/fortnum-chocolate.mp4", poster: "/videos/work/fortnum-mason/fortnum-chocolate.jpg", label: "Chocolate" },
+        { src: "/videos/work/fortnum-mason/fortnum-tea.mp4", poster: "/videos/work/fortnum-mason/fortnum-tea.jpg", label: "Tea" },
+      ],
+    },
   },
   {
     slug: "ncr",

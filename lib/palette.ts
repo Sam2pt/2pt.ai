@@ -25,6 +25,8 @@ export const TONES = {
   blackViolet: { bg: "#0B0812", ink: "#A47CFF" },
   // Kyndryl warm red with near-black ink (5.8:1).
   kyndrylRed: { bg: "#FF462D", ink: "#1C0904" },
+  // Accenture purple with white ink (5.3:1).
+  accentureViolet: { bg: "#A100FF", ink: "#FFFFFF" },
 } satisfies Record<string, Tone>
 
 export type ToneName = keyof typeof TONES
