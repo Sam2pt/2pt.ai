@@ -57,6 +57,10 @@ export type CaseStudy = {
   accent: "green" | "cyan" | "violet" | "amber" | "rose" | "slate"
   /** SVG primitive for the poster placeholder. */
   primitive: "orb" | "arc" | "mesh" | "spire" | "contour" | "wedge"
+  /** Case-stack slide layout. Each case picks the composition that
+      suits its media + metric so we don't ship the same template five
+      times in a row. Defaults to "cinematic". */
+  slideLayout?: "cinematic" | "split" | "oversize-metric" | "takeover" | "asymmetric"
   /** Optional real image path once photography lands. */
   imageSrc?: string
   /** CSS object-position for the hero image. Use to keep the subject
@@ -102,6 +106,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "violet",
     primitive: "mesh",
+    slideLayout: "split",
     imageSrc: "/images/yamaha-genos2-studio.png",
     videoSrc: "/videos/work/yamaha/yamaha-moment.mp4",
     secondaryImageSrc: "/images/work/yamaha/yamaha-mopiano.png",
@@ -134,6 +139,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "amber",
     primitive: "wedge",
+    slideLayout: "oversize-metric",
     imageSrc: "/images/harkenall-1.jpg",
     videoSrc: "/videos/work/harken-sweets/harken-shrunk-the-bar.mp4",
     secondaryImageSrc: "/images/work/harken-sweets/harken-walmart-purple.png",
@@ -170,6 +176,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "green",
     primitive: "arc",
+    slideLayout: "cinematic",
     // All Barker lifestyle shots in Box have baked-in ad copy at the
     // bottom. Using the puppy frame but aligning the crop high so the
     // dog's face is the focal point and the baked-in caption sits below
@@ -208,6 +215,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "rose",
     primitive: "orb",
+    slideLayout: "takeover",
     // Swapped to the cleaner kitten+pack shot — no baked-in ad copy,
     // subject sits centre-right so a bottom overlay reads against the
     // sofa / pack in the frame.
@@ -245,6 +253,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "amber",
     primitive: "contour",
+    slideLayout: "asymmetric",
     // Swapped to the clean cocker spaniel portrait — no competing
     // packshot in the frame, dog centred, wide landscape that holds
     // the viewport crop well with the subject in the lower third.
