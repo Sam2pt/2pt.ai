@@ -108,30 +108,33 @@ const ALL_CASES: CaseStudy[] = [
   {
     slug: "yamaha",
     industry: "Technology & finance",
-    client: "Yamaha Music School Online",
-    sector: "Music education · Global launch",
-    year: "2025",
-    title: "A new kind of launch, discoverable from day one.",
+    client: "Yamaha Music",
+    sector: "Music · Global always-on and launch",
+    year: "2022-2026",
+    title: "Always on for Yamaha Music, across 16 markets.",
     lead:
-      "Search and AI discovery for a legacy brand opening online across US, EU and Japan.",
-    services: ["Strategy", "SEO", "GEO", "SEM", "Measurement"],
+      "Global social, campaigns and the launch of Yamaha Music School Online.",
+    services: ["Strategy", "Creative", "Media", "SEO"],
     challenge:
-      "A trusted in-person learning legacy going digital for the first time, with TrueFire as the platform partner. Early discovery had to translate decades of brand trust into search, protect the Yamaha name on day one, and set the new school up for long-term organic growth across US, Europe and Japan.",
+      "Yamaha Music talks to musicians in dozens of countries from one global account. Content had to travel across languages and cultures. Budget had to work in markets with very different costs. Then a trusted in-person school went online for the first time, in English and Japanese, and needed to be found from day one.",
     approach:
-      "Two-stage delivery. First, the strategy foundation: stakeholder alignment, a combined SEO and GEO plan, keyword architecture, landing-page content guidance, and technical SEO sign-off before launch. Then a lower-funnel SEM proof of concept wired into analytics from the first click. Every post, page and bid feeds one view of discovery. The brand holds across every market.",
+      "One always-on engine. A content calendar built on Yamaha’s own stories, from the factory floor to its artists. Full-funnel boosting run every day, not four days a week, and split by market so India drives scale and Western markets drive intent. Campaign moments on Meta and YouTube, like the International Day of Persons with Disabilities. Then search and AI discovery for Yamaha Music School Online, wired into analytics from the first click.",
     // Hero metric now leads with the real 2.2M monthly organic reach
     // pulled from the Yamaha Always On April 2025 Organic Performance
     // Report (Box file 1881783841455). Asterisk removed — this is real.
+    // Box 1743445527642 (Q3 report: 81.5m impressions, 16 countries), 1729651079100 (608,646 YouTube views vs 429,692 forecast), 1881783841455 (2.2M organic, global account). The 2.2M is the global account, not the online school, hence the broader framing.
     metrics: [
-      { value: "2.2M", label: "Monthly organic reach" },
-      { value: "3", label: "Launch locales (US · EU · JP)" },
-      { value: "2 stages", label: "Strategy to live SEM" },
+      { value: "81.5M", label: "Impressions from one quarter of boosting" },
+      { value: "+42%", label: "YouTube views above forecast" },
+      { value: "2.2M", label: "Monthly organic reach, no paid support" },
     ],
     deliverables: [
-      "SEO + GEO strategy across Google, ChatGPT, Perplexity and Gemini",
-      "Keyword architecture and taxonomy for high-intent learner queries",
-      "Landing-page content and technical SEO sign-off before launch",
-      "SEM setup, tracking and lower-funnel campaigns from week six",
+      "Always-on social content and community for Yamaha Music Global",
+      "Full-funnel boosting across 16 markets",
+      "International Day of Persons with Disabilities campaign on Meta and YouTube",
+      "International Women’s Day campaigns",
+      "SEO, GEO and SEM for Yamaha Music School Online in English and Japanese",
+      "GA4 tracking and event dictionary for the new school",
     ],
     tools: ["Strategy", "SEO", "GEO", "SEM"],
     featured: true,
@@ -165,24 +168,25 @@ const ALL_CASES: CaseStudy[] = [
     industry: "Food & drink",
     client: "Harken Sweets",
     sector: "Vegan confectionery · Walmart",
-    year: "2024",
-    title: "A new brand, winning shelf on Walmart.",
+    year: "2024-2025",
+    title: "Making room on Walmart’s shelf for a new candy bar.",
     lead:
-      "Full-funnel retail-media rebuild for a vegan low-sugar candy challenger.",
-    services: ["Media", "Retail media", "Creative"],
+      "Retail media for a vegan, low-sugar candy brand in 3,555 Walmart stores and on Amazon.",
+    services: ["Strategy", "Media", "Creative"],
     challenge:
-      "A new vegan low-sugar candy brand losing to Grenade, Snickers and the rest of the Walmart shelf. Campaigns were stuck on lower-funnel tactics. No retargeting. Thirty percent of keyword spend wasted on low performers. Third-party resellers eroding brand control. No product-page reviews.",
+      "A new vegan, low-sugar candy bar, up against Grenade, Snickers and the rest of the aisle. Campaigns were stuck at the bottom of the funnel, selling to people who had never heard of the brand. No retargeting. 30% of keyword spend going to low performers. Third-party resellers listing the product. No reviews on the page.",
     approach:
-      "Rebuild the Walmart account from brand up. Launch full-funnel: awareness storytelling for new shoppers, consideration content for the undecided, conversion campaigns with retargeting and dynamic ads for cart recovery. Bid on competitor brand keywords. Prune the thirty percent of waste. Shut down unauthorised resellers. Stand up an official Harken storefront. Run a reviews mechanic. Treat the ad, the shelf and the till as one system.",
+      "Rebuild from brand up. Awareness video for new shoppers, consideration for the undecided, conversion and retargeting to close. Bid on the big brands people already search for. Cut the keyword waste. Take back the listing with an official storefront and a reviews push. Then run the calendar: Halloween, holiday, New Year and Valentine’s, across Walmart and Amazon. Renewed as Harken’s retail growth partner, optimising every day.",
     // Pulled from the Osaka Labs x Harken Sweets Walmart Strategy deck.
     // 72.4% + 30% are real Harken operational numbers. The 150% retargeting
     // lift was previously the hero but had an asterisk (industry projection,
     // not measured on Harken), so bumped it off the hero slot and leading
     // with the real spend-efficiency win instead.
+    // Box 1607821103210 (client store list: 3,555 stores), 1574918684581 (audit: 30% waste; the old 72.4% was a starting split, not a result), seasonal work 1664641842932, 1715876785889, 1746549909032, 1762855173492, SOW renewal 1819796101545.
     metrics: [
-      { value: "72.4%", label: "Spend shifted to top-performing keywords" },
-      { value: "30%", label: "Budget reclaimed from keyword waste" },
-      { value: "0 → Live", label: "Brand storefront, full-funnel campaigns" },
+      { value: "3,555", label: "Walmart stores carrying Harken" },
+      { value: "30%", label: "Of keyword spend found wasted in our audit" },
+      { value: "4", label: "Seasonal pushes across Walmart and Amazon" },
     ],
     // Real quote lifted verbatim from 2pttech.com/work (Harken case
     // study). Attributed to "Katie, Founder—Harken". No asterisk — this
@@ -193,9 +197,11 @@ const ALL_CASES: CaseStudy[] = [
     },
     deliverables: [
       "Full-funnel Walmart campaign architecture",
-      "Dynamic retargeting and cart-recovery flows",
+      "Dynamic retargeting and competitor-keyword bidding",
       "Official Harken Walmart storefront and reviews mechanic",
-      "Competitor-keyword bidding and continuous keyword pruning",
+      "Seasonal campaigns: Halloween, holiday, New Year and Valentine’s",
+      "We Shrunk The Bar and Tastes Just Like The Real Thing spots",
+      "Daily optimisation and weekly reporting across Walmart and Amazon",
     ],
     tools: ["Media", "Retail media", "Creative"],
     featured: true,
@@ -282,31 +288,27 @@ const ALL_CASES: CaseStudy[] = [
     brand: "Mars Petcare",
     sector: "Global petcare · Cat treats",
     year: "2026",
-    title: "From cat treat to irresistible icon.",
+    title: "The Connect to Grow films Mars books back.",
     lead:
-      "A global brand platform across creative, shopper and retail activation.",
-    services: ["Creative", "Media", "Retail media"],
+      "Hype films that sell Dreamies’ plans to markets, sales teams and retailers, year after year.",
+    services: ["Creative"],
     challenge:
-      "Dreamies had momentum but no icon status. The 2026 ambition was to become a ridiculously irresistible brand in treating, speaking to a Gen Z and Millennial pet-parent audience. One connected story across new visual identity, renovated packs, influencer, in-store, kitten and birthday ranges, and the Cats Can't Resist platform.",
+      "Dreamies had real momentum and a bold ambition: become an irresistible icon in treating. Each year that story has to land in a room of markets, sales teams and retail partners in two minutes, with no voiceover. New identity, new packs, influencer wins and in-store plans all had to read fast, feel Gen Z native and stay in the jester tone.",
     approach:
-      "A single brand flow across markets. Open on Cats Will Do Anything to spark Discover. Disrupt shoppers with platinum in-store and new on-pack mechanics. Delight pet parents with kitten, birthday and holiday moments. The jester archetype anchors the tone across every channel. Influencers, retailers and markets get a modular toolkit that keeps the brand loud, bold and consistent at any size.",
-    // Hero is the ambition: becoming the global icon of treating. Secondary
-    // metrics are the real scope of the platform (markets live, lifecycle).
-    // NEEDS: a real Nielsen / BrandBrief / internal uplift number from Sam
-    // to replace the placeholder-feel of "Global icon" if we want parity
-    // with Barker and Harken.
+      "Short, music-led films built from the brand’s own assets. Mars’ influencer results, the new visual identity, renovated packs and the Cats Can’t Resist platform cut to the beat, with supers doing the talking. Double Dreamies set the format. The next brief asked for something bolder and more iconic. Each cycle builds on the last, so the room leaves excited and every market leaves with the same story.",
+    // Box: cycles PET2302 (197815328095), PET2401 (1490705310118), PET2503 brief (1792346594316). Mars' influencer stats (1468942664564) are Mars' results, confidential: never claim.
     metrics: [
-      { value: "Global", label: "Icon of treating across every market" },
-      { value: "3", label: "Moments: Discover · Disrupt · Delight" },
-      { value: "1", label: "Jester tone, one pack to every market" },
+      { value: "3", label: "Connect to Grow cycles briefed" },
+      { value: "2 min", label: "Hype film, music-led, no voiceover" },
+      { value: "1 story", label: "For every market, sales team and retailer" },
     ],
     deliverables: [
-      "2026 C2G hype video and global sales toolkit",
-      "Cats Will Do Anything campaign activation",
-      "Platinum in-store and on-pack shopper mechanics",
-      "Kitten, birthday and holiday pack storytelling",
+      "Double Dreamies Connect to Grow film and two cut-downs",
+      "Dreamies Connect to Grow films for the prior cycle",
+      "2026 hype video concept and production",
+      "Supers, edit and music sync to the brand’s new identity",
     ],
-    tools: ["Creative", "Retail media"],
+    tools: ["Creative"],
     // Demoted from the featured reel: Mars-side uplift data isn't
     // accessible to us so we can't ship a hero metric that matches the
     // credibility bar set by Barker / Yamaha / Harken. Case page still
@@ -318,15 +320,16 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/dreamies/dreamies-kitten.jpg",
     imagePosition: "center 35%",
     secondaryImageSrc: "/images/work/dreamies/dreamies-cat-treat.jpg",
-    // 8s cuts from Box 1490705310118 (C2G hype film) and 1470152543926 (360p preview).
+    // Cuts from our Double Dreamies Connect to Grow film and cut-down (Box 1490705310118, 1490710067128), 360p preview. Mars' Chill & Play ad excluded.
     reel: {
       aspect: "16/9",
-      eyebrow: "On screen",
+      eyebrow: "Films",
       title: "Loud, bold, irresistible.",
-      caption: "Cuts from the 2026 hype film and the Chill & Play spot.",
+      caption: "Cuts from the Double Dreamies Connect to Grow film and its cut-downs.",
       clips: [
-        { src: "/videos/work/dreamies/dreamies-double.mp4", poster: "/videos/work/dreamies/dreamies-double.jpg", label: "2026 hype film" },
-        { src: "/videos/work/dreamies/dreamies-chill-play.mp4", poster: "/videos/work/dreamies/dreamies-chill-play.jpg", label: "Chill & Play" },
+        { src: "/videos/work/dreamies/dreamies-ambition.mp4", poster: "/videos/work/dreamies/dreamies-ambition.jpg", label: "A bold ambition" },
+        { src: "/videos/work/dreamies/dreamies-double.mp4", poster: "/videos/work/dreamies/dreamies-double.jpg", label: "Double Dreamies" },
+        { src: "/videos/work/dreamies/dreamies-loved-by-cats.mp4", poster: "/videos/work/dreamies/dreamies-loved-by-cats.jpg", label: "Loved by cats" },
       ],
     },
   },
@@ -337,34 +340,28 @@ const ALL_CASES: CaseStudy[] = [
     brand: "Mars Petcare",
     sector: "Global petcare · Dog food",
     year: "2026",
-    title: "Love, Pedigree. More good in every bowl.",
+    title: "Three films that sold Pedigree’s year to Europe.",
     lead:
-      "A global brand platform reclaiming the everyday authority of the category OG.",
-    services: ["Creative", "Media", "Partnerships"],
+      "Connect to Grow films taking Pedigree’s 2026 plans to every market, sales team and retailer.",
+    services: ["Strategy", "Creative"],
     challenge:
-      "Pedigree is the OG, but the category had drifted premium and the conversation had drifted gossipy. The brand needed to reclaim its everyday authority, cut through myths about mass-market dog food, and prove the science behind the bowl without losing warmth, Gen Zennial relevance or the trust of long-time pet parents.",
+      "Every year Mars Petcare sells its plans in to markets, sales teams and retail partners at Connect to Grow. For 2026 Pedigree had three stories to land at once: good food that does good, a plan to reignite oral care, and a push to win puppies from day one. Each needed to feel cinematic, European and fresh enough for a Gen Z and Millennial lens.",
     approach:
-      "A single platform: Good Food. Doing Good. The Love at First Sight campaign carries it in creative. Waltham Petcare Science Institute footage carries it in substance. A Superman tie-in carries it in culture. Buy One Feed One carries it in store. One line holds the whole house together, from puppy to senior, from UGC to in-aisle mechanic. The answer to every brief is the same answer.",
-    // Pedigree is a brand-platform project, not a performance campaign,
-    // so "real growth numbers" don't apply the same way. Hero is the
-    // lifecycle reach; secondary metrics show scope. NEEDS: a Mars-side
-    // brand-equity or market-share figure from Sam if we want a sharper
-    // headline.
+      "Three films, one voice. A Love Actually-style brand film answers the myths head on with Waltham science, then shows the good Pedigree does for shelter dogs. An oral care film reframes Dentastix as the simple, proven answer in a crowded aisle. A puppy film builds the full start-of-life ecosystem, from search to influencers to the new pack. Plus an ecosystem explainer for markets to reuse. Rebooked for the next cycle.",
+    // 40M reach is Sam-supplied (not in Box); confirm what it measures. Films: Box 1798837825537 (scripts), 314371593150 (4K finals), rebook 369201633189.
     metrics: [
       { value: "40M", label: "Reach" },
-      { value: "1", label: "Platform, from brief to aisle" },
-      { value: "Buy 1 · Feed 1", label: "In-store mechanic live" },
+      { value: "3", label: "Connect to Grow films for 2026" },
+      { value: "Rebooked", label: "For the 2027 plan" },
     ],
     deliverables: [
-      "Love at First Sight campaign system",
-      "Good Food Doing Good platform architecture",
-      "Buy One Feed One in-store mechanic",
-      "Superman cultural partnership activation",
+      "Megabrand film: good food that does good",
+      "Reigniting Oral Care film for Dentastix",
+      "Start-of-life puppy film and ecosystem explainer",
+      "Scripts, visual flows and edits through client approval",
+      "2027 Oral Care Connect to Grow film, in production",
     ],
     tools: ["Creative"],
-    // Same reason as Dreamies: no accessible Mars-side uplift number to
-    // match the other hero slides' credibility. Case page still lives at
-    // /work/pedigree with brand-platform framing.
     featured: false,
     accent: "amber",
     primitive: "contour",
@@ -372,16 +369,17 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/pedigree/pedigree-spaniel-chew.jpg",
     imagePosition: "center 40%",
     secondaryImageSrc: "/images/work/pedigree/pedigree-retriever-dentastix.jpg",
-    // 8s cuts from Box 1821832502135, 1820774221942, 1802267330181 (360p preview). The 15s TV spot is BBDO's, not ours: excluded.
+    // Cuts from our 2026 Connect to Grow finals (Box 1819679939735, 1819685716215, 1821832502135) and ecosystem explainer (1820774221942), 360p preview. Mars source footage and BBDO's TV spot excluded.
     reel: {
       aspect: "16/9",
-      eyebrow: "On screen",
-      title: "One platform, every screen.",
-      caption: "Cuts from the Good Food. Doing Good. platform: the platform film, the ecosystem story and the Amazon edit.",
+      eyebrow: "Films",
+      title: "Three stories, one voice.",
+      caption: "Cuts from the 2026 Connect to Grow films for brand, oral care and puppies, plus the ecosystem explainer.",
       clips: [
-        { src: "/videos/work/pedigree/pedigree-pome.mp4", poster: "/videos/work/pedigree/pedigree-pome.jpg", label: "Platform film" },
-        { src: "/videos/work/pedigree/pedigree-ecosystem.mp4", poster: "/videos/work/pedigree/pedigree-ecosystem.jpg", label: "Ecosystem" },
-        { src: "/videos/work/pedigree/pedigree-amazon.mp4", poster: "/videos/work/pedigree/pedigree-amazon.jpg", label: "Amazon" },
+        { src: "/videos/work/pedigree/pedigree-megabrand.mp4", poster: "/videos/work/pedigree/pedigree-megabrand.jpg", label: "Megabrand film" },
+        { src: "/videos/work/pedigree/pedigree-oral-care.mp4", poster: "/videos/work/pedigree/pedigree-oral-care.jpg", label: "Oral Care film" },
+        { src: "/videos/work/pedigree/pedigree-pome.mp4", poster: "/videos/work/pedigree/pedigree-pome.jpg", label: "Puppy film" },
+        { src: "/videos/work/pedigree/pedigree-ecosystem.mp4", poster: "/videos/work/pedigree/pedigree-ecosystem.jpg", label: "Ecosystem explainer" },
       ],
     },
   },
@@ -393,12 +391,12 @@ const ALL_CASES: CaseStudy[] = [
     year: "2019-2020",
     title: "Launching what is now Europe\u2019s largest independent vegan food company.",
     lead:
-      "Film, paid social and search for a plant-based challenger. Search work that outranked the dictionary for the word \u201cthis\u201d.",
+      "Film, paid social and search for a plant-based challenger. We outranked the dictionary for “this”.",
     services: ["Strategy", "Creative", "Media", "SEO"],
     challenge:
-      "THIS makes plant-based meat that is meant to taste like the real thing. The name is a gift for a brand and a problem for search. \u201cThis\u201d is one of the most common words in English, and the dictionary owns the result. The brand needed reach, a following and a share of search it could not get from its name alone.",
+      "THIS makes plant-based meat that tastes like the real thing. The name is a gift for a brand and a problem for search. “This” is one of the most common words in English, and the dictionary owns the result. A new brand needed reach, a following and a share of search its name alone could never win.",
     approach:
-      "We put the product on camera first. A blind taste test set it against real meat, and a first birthday film told the brand\u2019s first year in one cut. Then we ran paid social with one job per platform: TikTok to send people to the site, Facebook and Instagram to grow the following, reported every month against cost per follower. Search and content worked the name until THIS outranked the dictionary for the word \u201cthis\u201d.",
+      "Product on camera first. A blind taste test set it against real meat. A first birthday film told year one in a single cut. Then paid social with one job per platform: TikTok to send people to the site, Facebook and Instagram to grow the following, reported every month on cost per follower. Search and content worked the name until THIS outranked the dictionary for the word “this”.",
     metrics: [
       { value: "1.9M", label: "Paid social impressions in a month" },
       { value: "3,246", label: "New followers in two months" },
@@ -617,27 +615,29 @@ const ALL_CASES: CaseStudy[] = [
     slug: "yazoo",
     industry: "Food & drink",
     client: "Yazoo",
-    brand: "Mars",
+    brand: "FrieslandCampina",
     sector: "FMCG · Flavoured milk",
-    year: "2022",
-    title: "A category classic, back in the feed.",
+    year: "2019-2024",
+    title: "Five years keeping a lunchbox icon in the feed.",
     lead:
-      "Always-on social and shopper system for a lunchbox icon.",
-    services: ["Creative", "Media"],
+      "Always-on TikTok, Meta and web for Yazoo, built on trends and tiny budgets.",
+    services: ["Creative", "Media", "Technology"],
     challenge:
-      "Yazoo needed to re-earn relevance with a new generation of drinkers while holding on to the audience that grew up on it. The task was to make a lunchbox staple feel current without losing the icon status built over decades on shelf.",
+      "Yazoo is a lunchbox classic. To stay one, it had to be top of mind for 16 to 24 year olds who live on TikTok, without losing the people who grew up on it. Budgets were small. The content had to win on wit and timing, not spend, and keep shipping every week across TikTok, Meta and the brand site.",
     approach:
-      "Rebuild the social surface around short-form, build a modular shoot system so creative keeps shipping at the pace the algorithms reward, and stand up a shopper layer that reconnects the feed to the fridge. One voice, many formats, year-round.",
+      "An always-on social engine. Trend-led TikToks shot fast, from Eurovision to Halloween to cereal hacks. A TikTok plan of about $1,270 a month that boosts only what organic proves, $317 at a time. Meta for wider culture. The WordPress site kept in step. Monthly reports read what worked and fed the next brief. When the brand moved in-house, we handed over every account, asset and the ad account clean.",
+    // Box 1492886603984 (March 2024 report: 57.8K followers, 727.2K likes, 194.3K views on a £250 boost at £1.31 CPM; USD at ~1.27), 1555844042237 (FrieslandCampina SOW, June 2024 offboarding; work began 2019 as YAZ1901).
     metrics: [
-      { value: "Award-winning", label: "YAZOO Showcase case study" },
-      { value: "365", label: "Days a year, always on" },
-      { value: "Multi-format", label: "Modular shoot system" },
+      { value: "194K", label: "Views from a $317 boost, $1.66 CPM" },
+      { value: "727K", label: "TikTok likes, 57.8K followers" },
+      { value: "5 years", label: "Always-on social, TikTok, Meta and web" },
     ],
     deliverables: [
-      "Always-on social content system",
-      "Modular shoot and edit production rig",
-      "Shopper-to-social activation",
-      "Case-study film for the YAZOO Showcase",
+      "Always-on TikTok and Meta content system",
+      "Trend-led short-form shoot and edit rig",
+      "Spark Ads boosting plan on proven organic posts",
+      "WordPress site updates and monthly performance reporting",
+      "Clean handover of accounts, ad account and asset library",
     ],
     tools: ["Creative"],
     featured: false,
@@ -677,24 +677,27 @@ const ALL_CASES: CaseStudy[] = [
     client: "Fortnum & Mason",
     sector: "Luxury retail · Heritage",
     year: "2021-2023",
-    title: "Coronation to Christmas, in the feed.",
+    title: "A $4.3M Christmas for Fortnum’s, sold in the feed.",
     lead:
-      "Campaign-after-campaign for a 318-year-old brand that still breaks the shelf.",
+      "Full-funnel paid social for a 318-year-old brand, from Valentine’s to Christmas.",
     services: ["Creative", "Media"],
     challenge:
-      "Fortnum & Mason moves through the calendar on moments: Mother's Day, Platinum Pudding, Hong Kong Lunar New Year, Coronation, Christmas. Each one needs modern digital work that respects the heritage and travels across markets.",
+      "Fortnum’s owns Christmas. So does every other brand in December. The brand needed paid social that could stand up to the big festive campaigns, keep a 318-year-old voice intact and still sell hampers, advent calendars and crackers at volume. Every moment in the year, from Valentine’s to Christmas, had to pay its way.",
     approach:
-      "An always-on studio relationship that ships campaign-by-campaign through the Fortnum's year. Brand-safe, modern, format-fluent, and tuned to the moment.",
+      "One full-funnel Meta engine run across the Fortnum’s calendar. For Christmas, an advent calendar lead-gen campaign from August. Then Win Christmas and Makers of Merriment video, a free delivery push, and dynamic prospecting and retargeting through to New Year. Video won the attention. Retargeting closed the sale. For Valentine’s we cut upper-funnel spend by more than two thirds and purchases still rose, from 53 to 94. Reported every week.",
+    // Box 1124899606230 (Christmas 2022 paid social report): £3.6m revenue on £296k spend (= $4.36M at the Dec 2022 rate of ~1.21, shown as $4.3M), retargeting ROAS 22.42, 9.6m reach 20 Oct to 31 Dec. Valentine's: Box 1174868009573.
     metrics: [
-      { value: "318 years", label: "Of brand, held in modern format" },
-      { value: "5+ campaigns", label: "Shipped per year" },
-      { value: "UK → HK", label: "Markets in one calendar" },
+      { value: "$4.3M", label: "Christmas revenue from paid social" },
+      { value: "22.4x", label: "ROAS on Christmas retargeting" },
+      { value: "9.6M", label: "People reached in ten weeks" },
     ],
     deliverables: [
+      "Christmas paid social: Win Christmas, Makers of Merriment and free delivery",
+      "Advent calendar lead generation, 6.1k leads",
+      "Dynamic prospecting and retargeting through peak",
+      "Valentine’s animated video series",
       "Coronation Campaign activation",
-      "Platinum Pudding national competition",
-      "Mother's Day and Christmas campaign systems",
-      "Hong Kong Lunar New Year rollout",
+      "Weekly performance reporting",
     ],
     tools: ["Creative", "Media"],
     featured: false,
