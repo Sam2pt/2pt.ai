@@ -57,10 +57,11 @@ The bold colour comes from the two-tone pairs in `lib/palette.ts` (first used on
 
 1. **One pair per block.** A tile, card, quote canvas or band takes one pair; text and graphics in it use only that pair's `ink`.
 2. **Never mix inks across pairs**, and never put a pair's ink on the off-white canvas.
-3. **Cool, not circus.** Use colour for moments (discipline tiles, insight covers, rule cards, a quote), with off-white and black doing the rest of the work. Alternate light and dark pairs in a row.
-4. **Brand green stays the primary accent** for keywords, status dots and hovers.
-5. **One colour, one meaning.** A pair belongs to one thing: a discipline (`serviceTone`) or a case (`caseTone`) in `lib/work-tones.ts`, or a page in the toolbar. Never reuse pairs decoratively on process steps, lists or numbering, where they would imply a link that isn't there. Neutral ink does that job.
-6. **Colour is for brand and disciplines, not proof.** Case results live in the work, not as colour tiles in the hero.
+3. **Colour as accent, not wallpaper.** One full-colour moment per page (e.g. the homepage discipline tiles, the Studio cover). Duotone case imagery and the Insights tiles are the standing exceptions. Everywhere else: off-white or near-black surfaces, hairlines, and colour reduced to small square swatches or thin rules.
+4. **Cool, not circus.** Use colour for moments (discipline tiles, insight covers, rule cards, a quote), with off-white and black doing the rest of the work. Alternate light and dark pairs in a row.
+5. **The accent is cobalt** (`--2pt-accent`, with `--2pt-accent-soft` pink on dark surfaces) for keywords, status squares and hovers. Brand green is retired.
+6. **One colour, one meaning.** A pair belongs to one thing: a discipline (`serviceTone`) or a case (`caseTone`) in `lib/work-tones.ts`, or a page in the toolbar. Never reuse pairs decoratively on process steps, lists or numbering, where they would imply a link that isn't there. Neutral ink does that job.
+7. **Colour is for brand and disciplines, not proof.** Case results live in the work, not as colour tiles in the hero.
 
 ### Brand pillar: two-tone imagery and shapes
 
