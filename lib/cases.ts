@@ -27,7 +27,7 @@ export type ToolTag =
   | "SEM"
   | "SEO"
 
-export const INDUSTRIES = ["Pet care", "Food & drink", "Technology", "Finance", "Education"] as const
+export const INDUSTRIES = ["Pet care", "Food & drink", "Technology & finance", "Education"] as const
 export type Industry = (typeof INDUSTRIES)[number]
 
 export type CaseStudy = {
@@ -440,7 +440,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "declaration-partners",
-    industry: "Finance",
+    industry: "Technology & finance",
     client: "Declaration Partners",
     sector: "Investment · Digital activation",
     year: "2021-2026",
@@ -492,7 +492,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "kyndryl",
-    industry: "Technology",
+    industry: "Technology & finance",
     client: "Kyndryl",
     sector: "Enterprise technology · Digital origination",
     // Pilot dates from the 10X Programme Impact Summary (Box 2166725473589):
@@ -558,7 +558,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "accenture",
-    industry: "Technology",
+    industry: "Technology & finance",
     client: "Accenture",
     brand: "Investment Management Business Insights",
     sector: "Professional services · Client portal",
@@ -713,7 +713,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "ncr",
-    industry: "Technology",
+    industry: "Technology & finance",
     client: "NCR",
     sector: "Enterprise tech · Talent",
     year: "2021-2022",
