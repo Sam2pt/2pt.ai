@@ -59,7 +59,8 @@ The bold colour comes from the two-tone pairs in `lib/palette.ts` (first used on
 2. **Never mix inks across pairs**, and never put a pair's ink on the off-white canvas.
 3. **Cool, not circus.** Use colour for moments (discipline tiles, insight covers, rule cards, a quote), with off-white and black doing the rest of the work. Alternate light and dark pairs in a row.
 4. **Brand green stays the primary accent** for keywords, status dots and hovers.
-5. **Colour is for brand and disciplines, not proof.** Case results live in the work, not as colour tiles in the hero.
+5. **One colour, one meaning.** A pair belongs to one thing: a discipline (`serviceTone`) or a case (`caseTone`) in `lib/work-tones.ts`, or a page in the toolbar. Never reuse pairs decoratively on process steps, lists or numbering, where they would imply a link that isn't there. Neutral ink does that job.
+6. **Colour is for brand and disciplines, not proof.** Case results live in the work, not as colour tiles in the hero.
 
 ### Brand pillar: two-tone imagery and shapes
 
