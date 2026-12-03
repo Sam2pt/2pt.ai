@@ -26,6 +26,7 @@ const BRANDS = [
   "NCR",
   "Barker Beds",
   "Harken Sweets",
+  "Dead Man's Fingers",
   "Packit",
   "Jolly Pets",
   "Declaration Partners",
@@ -133,7 +134,7 @@ export function TypographicHero() {
           <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-5">
             Clients include
           </p>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-8">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-x-8">
             {BRANDS.map((name) => (
               <li
                 key={name}

@@ -189,18 +189,18 @@ function CasePanel({
         </p>
 
         {heroMetric ? (
-          <div className="mt-5 pt-4 border-t border-[var(--2pt-black)]/10 flex items-baseline justify-between gap-4">
-            <div className="flex items-baseline gap-3">
-              <span className="text-[26px] md:text-[32px] font-semibold tabular-nums tracking-[-0.025em] text-[var(--2pt-green)]">
+          <div className="mt-5 pt-4 border-t border-[var(--2pt-black)]/10 flex items-end justify-between gap-4">
+            <div className="flex flex-col gap-1.5 min-w-0">
+              <span className="text-[26px] md:text-[30px] font-semibold tabular-nums tracking-[-0.025em] leading-none whitespace-nowrap text-[var(--2pt-green)]">
                 {heroMetric.value}
               </span>
-              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/55 max-w-[200px] leading-[1.35]">
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/55 leading-[1.35]">
                 {heroMetric.label}
               </span>
             </div>
             <span
               aria-hidden
-              className="text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/35 group-hover:text-[var(--2pt-black)] transition-colors duration-500"
+              className="shrink-0 whitespace-nowrap text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/35 group-hover:text-[var(--2pt-black)] transition-colors duration-500"
             >
               Open →
             </span>

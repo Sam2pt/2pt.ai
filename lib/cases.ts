@@ -325,7 +325,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "cyan",
     primitive: "mesh",
-    imageSrc: "/images/work/declaration-partners/declaration-mockup.jpg",
+    imageSrc: "/images/work/declaration-partners/declaration-site-mockup.jpg",
     imagePosition: "center",
   },
   {
@@ -395,8 +395,9 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "amber",
     primitive: "contour",
-    imageSrc: "/images/work/fortnum-mason/fortnum-hamper.jpg",
+    imageSrc: "/images/work/fortnum-mason/fortnum-afternoon-tea.jpg",
     imagePosition: "center",
+    secondaryImageSrc: "/images/work/fortnum-mason/fortnum-pastries.jpg",
   },
   {
     slug: "ncr",
@@ -426,7 +427,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "slate",
     primitive: "wedge",
-    imageSrc: "/images/work/ncr/ncr-tiktok-banner.png",
+    imageSrc: "/images/work/ncr/ncr-brand-tile.jpg",
     imagePosition: "center",
   },
 ]
