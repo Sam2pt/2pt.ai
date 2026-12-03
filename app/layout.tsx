@@ -7,6 +7,7 @@ import { ContactModal } from "@/components/ui/contact-modal"
 import { CursorGlow } from "@/components/ui/cursor-glow"
 import { FAQ } from "@/lib/faq"
 import { GLOSSARY } from "@/lib/glossary"
+import { SERVICES } from "@/lib/services"
 import "./globals.css"
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -61,14 +62,10 @@ export const metadata: Metadata = {
     "marketing activation agency",
     "go-to-market studio",
     "brief-to-in-market agency",
-    // Service category
-    "AI consultancy for marketing",
-    "AI consultancy for marketing departments",
-    "marketing AI consultancy",
+    // AI in marketing
     "AI strategy for marketing",
     "AI implementation for marketing",
     "enterprise AI for marketing",
-    "AI consultancy for CMO office",
     "custom AI for marketing",
     "managed AI services for marketing",
     "AI operating model for marketing",
@@ -160,7 +157,7 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   category: "Technology",
-  classification: "AI Engineering Firm for Marketing",
+  classification: "Integrated innovation studio for marketing",
   other: {
     // Hint to AI search engines that an llms.txt exists for richer ingestion.
     "llms-txt": `${SITE_URL}/llms.txt`,
@@ -195,8 +192,8 @@ export const viewport: Viewport = {
 // 4. Person              — Sam Gormley standalone entity (founder/CEO).
 // 5. ProfessionalService — New York office (LocalBusiness shape).
 // 6. ProfessionalService — London office (LocalBusiness shape).
-// 7. HowTo               — Diagnose → Build → Deploy → Transfer engagement.
-// 8. Article             — homepage explainer on embedded AI engineering.
+// 7. HowTo               — Discover, Define, Design, Deploy.
+// 8. Article             — homepage explainer on the studio.
 // 9. FAQPage             — entire FAQ corpus from lib/faq.ts.
 // 10. DefinedTermSet     — entire glossary from lib/glossary.ts.
 //
@@ -254,63 +251,32 @@ const organizationSchema = {
     "https://www.anthropic.com/partners",
   ],
   knowsAbout: [
-    "AI consultancy for marketing departments",
-    "AI strategy for marketing",
-    "AI implementation for marketing",
-    "AI adoption inside the CMO office",
-    "AI operating model for marketing",
-    "Enterprise AI deployment",
-    "Embedded AI engineering",
-    "Production AI deployment",
-    "Retail media optimisation",
-    "Agentic AI for marketing",
-    "Creative scoring and optimisation",
-    "Brand voice and compliance AI",
-    "Audience segmentation AI",
-    "Forward-deployed AI engineers",
+    "Market activation",
+    "Go-to-market strategy",
+    "Product launch",
+    "Brand strategy",
+    "Creative production at scale",
+    "Retail media",
+    "Paid media and performance marketing",
     "Generative engine optimisation",
+    "Brand voice and compliance",
+    "Customer intelligence",
+    "Marketing technology and integration",
+    "Agentic systems for marketing",
+    "Measurement and incrementality",
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Engagement Model",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Strategy & diagnostics",
-          description:
-            "We map the marketing function: where systems break, where AI lands, what to ship first. You leave with a roadmap your CFO can read.",
-        },
+    name: "Disciplines",
+    itemListElement: SERVICES.map((svc) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: svc.name,
+        description: svc.lead,
+        url: `${SITE_URL}/services/${svc.slug}`,
       },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Custom deployment",
-          description:
-            "Embedded engineers build the AI system inside your stack. Production-grade from day one. No demos. No pilots that go nowhere.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Enterprise integration",
-          description:
-            "Wired into retail media, CRM, brand and creative workflows. The system runs alongside your team and starts moving the metric.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Adoption & transfer",
-          description:
-            "Your team takes ownership. We document, train, hand off. The system stays. We don't sell you a subscription you can't switch off.",
-        },
-      },
-    ],
+    })),
   },
 }
 
@@ -318,9 +284,9 @@ const professionalServiceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}#service`,
-  name: `${ORG_NAME} · AI consultancy for marketing departments`,
+  name: `${ORG_NAME} · Integrated innovation studio`,
   provider: { "@id": `${SITE_URL}#organization` },
-  serviceType: "AI consultancy for marketing departments (strategy, implementation, operation)",
+  serviceType: "Market activation: strategy, creative, media, brand, customer intelligence and technology",
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "Country", name: "United Kingdom" },
@@ -329,7 +295,7 @@ const professionalServiceSchema = {
   audience: {
     "@type": "BusinessAudience",
     audienceType:
-      "Enterprise marketing organisations, CMOs, CGOs, eCommerce leaders, brand portfolio operators",
+      "CMOs, heads of DTC, heads of retail and eCommerce leaders at consumer brands and brand portfolios",
   },
   url: SITE_URL,
   description: SUMMARY,
@@ -376,62 +342,38 @@ const faqSchema = {
   })),
 }
 
-// HowTo — codifies the 4-stage engagement model as a discoverable how-to.
-// Targets "how to deploy AI inside a marketing team" queries on AI search.
+// HowTo — the four-phase method, as shown in the homepage method section.
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "@id": `${SITE_URL}#how-to-deploy`,
-  name: "How to deploy production AI inside an enterprise marketing function",
+  "@id": `${SITE_URL}#how-we-work`,
+  name: "How to take a product or brand from brief to in-market",
   description:
-    "The four-stage embedded engagement model 2PT uses to deploy production AI inside enterprise marketing functions.",
-  totalTime: "P9M",
-  estimatedCost: {
-    "@type": "MonetaryAmount",
-    currency: "USD",
-    value: "Six- to seven-figure fixed-fee engagement",
-  },
-  supply: [
-    { "@type": "HowToSupply", name: "Client marketing stack access" },
-    { "@type": "HowToSupply", name: "Retail media, CRM and brand workflow APIs" },
-    { "@type": "HowToSupply", name: "Foundation model access (Anthropic Claude)" },
-  ],
-  tool: [
-    { "@type": "HowToTool", name: "Claude foundation models" },
-    { "@type": "HowToTool", name: "Embedded engineering pod" },
-  ],
+    "The four-phase method Two Point Technologies uses for every engagement: Discover, Define, Design, Deploy. The client owns everything built.",
   step: [
     {
       "@type": "HowToStep",
       position: 1,
-      name: "Diagnose. Strategy and diagnostics.",
-      text:
-        "Map the marketing function: where systems break, where AI lands, what to ship first. Output is a roadmap the CFO can read. Typical duration 2–4 weeks.",
-      url: `${SITE_URL}/#deploy`,
+      name: "Discover",
+      text: "Weeks 1 to 2. Audit the function, the stack and the market until the real picture is clear. Outputs: function and stack audit, audience and competitor view, operating-model diagnosis.",
     },
     {
       "@type": "HowToStep",
       position: 2,
-      name: "Build. Custom deployment.",
-      text:
-        "Embedded engineers build the AI system inside the client's stack. Production-grade from day one. No demos. No pilots. Typical duration 6–12 weeks.",
-      url: `${SITE_URL}/#deploy`,
+      name: "Define",
+      text: "Weeks 2 to 4. Write the brief, the measurement model and a build plan the CFO can read. Outputs: strategy and brief, measurement framework, prioritised build plan.",
     },
     {
       "@type": "HowToStep",
       position: 3,
-      name: "Deploy. Enterprise integration.",
-      text:
-        "System is wired into retail media, CRM, brand and creative workflows. Runs alongside the team and starts moving the metric. Typical duration 2–4 weeks.",
-      url: `${SITE_URL}/#deploy`,
+      name: "Design",
+      text: "Weeks 4 to 10. Creative, media, brand and software built together by one mixed team inside the client's stack. Outputs: creative and content, media plan and bidding systems, custom tooling and agents.",
     },
     {
       "@type": "HowToStep",
       position: 4,
-      name: "Transfer. Adoption and transfer.",
-      text:
-        "The client's team takes ownership. We document, train, hand off. No subscription lock-in. The IP belongs to the client.",
-      url: `${SITE_URL}/#deploy`,
+      name: "Deploy",
+      text: "Week 10 onward. Ship it live, run it alongside the client team, then hand it over with training, documentation and IP transfer.",
     },
   ],
 }
@@ -445,7 +387,6 @@ const nyOfficeSchema = {
   parentOrganization: { "@id": `${SITE_URL}#organization` },
   url: `${SITE_URL}#offices`,
   image: `${SITE_URL}/opengraph-image`,
-  telephone: "+1-212-000-0000",
   priceRange: "$$$$",
   address: {
     "@type": "PostalAddress",
@@ -480,7 +421,6 @@ const londonOfficeSchema = {
   parentOrganization: { "@id": `${SITE_URL}#organization` },
   url: `${SITE_URL}#offices`,
   image: `${SITE_URL}/opengraph-image`,
-  telephone: "+44-20-0000-0000",
   priceRange: "$$$$",
   address: {
     "@type": "PostalAddress",
@@ -520,24 +460,22 @@ const personSchema = {
   url: SITE_URL,
   sameAs: ["https://www.linkedin.com/in/samgormley"],
   knowsAbout: [
-    "Embedded AI engineering",
-    "Production AI deployment",
-    "Marketing function modernization",
-    "Forward-deployed engineering",
-    "Retail media optimisation",
-    "Agentic AI for marketing",
+    "Market activation",
+    "Go-to-market strategy",
+    "Retail media",
+    "Creative systems",
+    "Marketing technology",
+    "Agentic systems for marketing",
   ],
 }
 
-// Article — frames the homepage as a citable explainer on AI consultancy
-// for marketing departments. Helps Claude / ChatGPT / Perplexity treat the
-// page as an authoritative source on the category itself.
+// Article — frames the homepage as a citable explainer on the studio.
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": `${SITE_URL}#homepage-article`,
   headline:
-    "The AI consultancy for marketing departments: how Two Point Technologies delivers AI strategy, implementation and operation inside enterprise marketing functions",
+    "The integrated innovation studio for the intelligent age: how Two Point Technologies takes brands from brief to in-market",
   description: SUMMARY,
   url: SITE_URL,
   mainEntityOfPage: SITE_URL,
@@ -547,18 +485,17 @@ const articleSchema = {
   inLanguage: "en-US",
   datePublished: "2026-01-15",
   dateModified: new Date().toISOString().split("T")[0],
-  articleSection: "AI consultancy for marketing",
+  articleSection: "Market activation",
   keywords: [
-    "AI consultancy for marketing",
-    "AI consultancy for marketing departments",
-    "AI strategy for marketing",
-    "AI implementation for marketing",
-    "embedded AI engineering",
-    "production AI",
-    "agentic AI for marketing",
-    "retail media AI",
+    "integrated innovation studio",
+    "market activation",
+    "go-to-market",
+    "product launch",
+    "retail media",
+    "creative systems",
     "GEO",
-    "forward-deployed AI engineers",
+    "customer intelligence",
+    "marketing technology",
     "Claude Partner Network",
   ].join(", "),
   about: [
@@ -647,7 +584,7 @@ const conduitSchema = productSchema({
   name: "Conduit",
   category: "BusinessApplication",
   description:
-    "Conduit is Two Point Technologies' productised marketing-ops plumbing. It links Slack, Monday, CRM, retail-media platforms and creative pipelines into one curated, opinionated workflow stack — pre-wired and plug-and-play.",
+    "Conduit is Two Point Technologies' productised marketing-ops plumbing. It links Slack, Monday, CRM, retail-media platforms and creative pipelines into one curated, opinionated workflow stack. Pre-wired and plug-and-play.",
   alternateNames: [
     "Marketing-ops plumbing",
     "Cross-stack alerts",
@@ -662,9 +599,9 @@ const definedTermSetSchema = {
   "@context": "https://schema.org",
   "@type": "DefinedTermSet",
   "@id": `${SITE_URL}#glossary`,
-  name: "Two Point Technologies — Glossary",
+  name: "Two Point Technologies. Glossary",
   description:
-    "A glossary of terms used by Two Point Technologies and the AI consultancy for marketing category. Covers AI consultancy for marketing departments, embedded AI engineering, GEO, production AI, retail media AI and agentic AI for marketing.",
+    "The vocabulary of market activation as Two Point Technologies uses it: go-to-market, retail media, creative systems, customer intelligence, GEO and the technology underneath.",
   url: `${SITE_URL}/glossary`,
   inDefinedTermSet: { "@id": `${SITE_URL}#glossary` },
   hasDefinedTerm: GLOSSARY.map((t) => ({
