@@ -87,6 +87,8 @@ export type CaseStudy = {
     caption: string
     pages: [SiteScrollPage, SiteScrollPage]
   }
+  /** Optional client logo, shown in place of the typed name on the homepage. */
+  logo?: { src: string; width: number; height: number }
   /** Optional reel of vertical films as they ran in feed. */
   reel?: {
     /** Tile shape. Defaults to 9/16 (feed). */
@@ -608,6 +610,8 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/accenture/accenture-portal-home.jpg",
     imagePosition: "center top",
     secondaryImageSrc: "/images/work/accenture/accenture-portal-events.jpg",
+    // Official logo from Box (754700441585), recoloured black for light fields.
+    logo: { src: "/brand/clients/accenture-logo-black.png", width: 1760, height: 466 },
   },
   {
     slug: "yazoo",
@@ -725,19 +729,18 @@ const ALL_CASES: CaseStudy[] = [
     challenge:
       "NCR sells data, analytics and AI as a service to retailers, banks and restaurants. The services were powerful but hard to explain. Sales teams needed one clear story they could put in front of buyers, in every format a buyer meets.",
     approach:
-      "We wrote and produced a proposition content system for NCR’s data and AI services. Three education films, each built on a tight script and storyboard. Two brochures that carry the same story into the sales room. Website copy for AI as a Service. And a data and AI for design workshop, so NCR’s own team could keep building on it.",
-    // Box: films 174242081177, brochures 1022587168885 and 1022580195107, web copy 979733840638, workshop deck 895298744498. TikTok work was never delivered (Sam): not claimed.
+      "We wrote and produced a proposition content system for NCR’s data and AI services. Three education films, each built on a tight script and storyboard. Two brochures that carry the same story into the sales room. Website copy for AI as a Service. One story, told the same way in every format a buyer meets.",
+    // Box: films 174242081177, brochures 1022587168885 and 1022580195107, web copy 979733840638. 895298744498 is NCR's own briefing deck, not a workshop we ran. TikTok work was never delivered (Sam): not claimed.
     metrics: [
       { value: "3", label: "Education films on data and AI" },
       { value: "2", label: "Sales brochures for the AI services" },
-      { value: "1", label: "Data and AI for design workshop" },
+      { value: "3", label: "Services explained: data, analytics and AI" },
     ],
     deliverables: [
       "Scaling Data and AI, AI as a Service, and Data and AI as a Service films",
       "Scaling Data and AI and AI as a Service brochures",
       "AI as a Service website copy",
       "Scripts and storyboards for every film",
-      "Data and AI for design workshop",
     ],
     tools: ["Strategy", "Creative"],
     featured: false,
@@ -765,7 +768,7 @@ const ALL_CASES: CaseStudy[] = [
 export const CASES: CaseStudy[] = ALL_CASES.filter((c) => c.enabled !== false)
 export const CASES_BY_SLUG = new Map(CASES.map((c) => [c.slug, c]))
 // Homepage order. Cases not yet in the list are skipped.
-const FEATURED_ORDER = ["yamaha", "pedigree", "harken-sweets", "this"]
+const FEATURED_ORDER = ["yamaha", "pedigree", "harken-sweets", "accenture"]
 export const FEATURED_CASES = FEATURED_ORDER.map((slug) => CASES.find((c) => c.slug === slug)).filter(
   (c): c is CaseStudy => Boolean(c),
 )

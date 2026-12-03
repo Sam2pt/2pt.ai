@@ -127,12 +127,26 @@ function Spread({
           </span>
         </div>
 
-        <h2
-          className="font-semibold tracking-[-0.04em] leading-[0.92] text-[var(--2pt-black)] [text-wrap:balance]"
-          style={{ fontSize: "clamp(44px, 7vw, 120px)" }}
-        >
-          {c.client}.
-        </h2>
+        {c.logo ? (
+          <h2 className="py-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={c.logo.src}
+              alt={c.client}
+              width={c.logo.width}
+              height={c.logo.height}
+              className="w-auto"
+              style={{ height: "clamp(40px, 5.6vw, 96px)" }}
+            />
+          </h2>
+        ) : (
+          <h2
+            className="font-semibold tracking-[-0.04em] leading-[0.92] text-[var(--2pt-black)] [text-wrap:balance]"
+            style={{ fontSize: "clamp(44px, 7vw, 120px)" }}
+          >
+            {c.client}.
+          </h2>
+        )}
 
         <p
           className="mt-6 text-[var(--2pt-black)]/75 max-w-[560px] font-medium [text-wrap:balance]"
