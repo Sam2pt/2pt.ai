@@ -35,7 +35,7 @@ const BRANDS = [
   "Declaration Partners",
 ]
 
-const FIELD = TONES.chartreusePlum
+const FIELD = TONES.tealPeach
 
 function DisciplineTile({ slug, index, name, tagline, className = "" }: { slug: string; index: string; name: string; tagline: string; className?: string }) {
   const t = serviceTone(slug)

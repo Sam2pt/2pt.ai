@@ -58,7 +58,7 @@ const CARD_TONES = [
 const OFFICE_TONES = [TONES.butterCobalt, TONES.navyOrange]
 
 // One palette pair per chapter. Text sits in the chapter's ink.
-const T_COVER = TONES.chartreusePlum
+const T_COVER = TONES.oxbloodLilac
 const T_WHO = TONES.aubergineLime
 const T_RULES = TONES.tealPeach
 const T_CHIP = TONES.pinkTomato
