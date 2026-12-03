@@ -446,23 +446,24 @@ const ALL_CASES: CaseStudy[] = [
     year: "2021-2026",
     title: "The digital front door for a growing investment firm.",
     lead:
-      "Five years as the digital partner to a family-office-backed investment platform.",
+      "Website, podcast and four years of steady upgrades for a family-office-backed investment firm.",
     services: ["Strategy", "Creative", "Technology"],
     challenge:
-      "Declaration Partners invests across four strategies: growth equity, real estate, platform companies and fund seeding. The firm needed a digital presence that matched its standing and explained each strategy clearly to founders, partners and investors.",
+      "Declaration Partners invests across private investments, real estate and GP solutions, anchored by David M. Rubenstein. It needed a digital front door that matched that standing. Founders, partners and investors had to understand each strategy in seconds. And the site had to keep pace as the firm launched funds, deals and a podcast.",
     approach:
-      "We designed and built a new website that gives every strategy its own clear space, then stayed on as the firm's digital partner. A strategy workshop, imagery direction, a podcast identity, a digital elevation programme and a steady run of enhancements followed. In 2026 we planned a structured handover so the team runs the platform without us.",
+      "We designed and built the website, giving every strategy its own clear space. Then we stayed on. A strategy workshop and imagery direction. A digital elevation programme and an SEO and LinkedIn strategy. A podcast identity and a web home for every episode. Monthly support for hosting, security, SEO and analytics, with insights sent every month. In 2026 we planned a structured handover so the team runs the platform without us.",
+    // Box: first SOW Dec 2021 894428351275, DEC2501 SOW 1721918094999, 9 project folders 145637993473, podcast show notes eps 1 to 14 1988555492611 and 1988555250289.
     metrics: [
-      { value: "5 years", label: "As the firm's digital partner" },
+      { value: "4+ years", label: "As the firm’s digital partner" },
+      { value: "14", label: "Podcast episodes launched with show notes" },
       { value: "9", label: "Projects shipped" },
-      { value: "4", label: "Strategies on one platform" },
     ],
     deliverables: [
       "Website design and build",
       "Strategy workshop and imagery direction",
-      "Podcast identity",
-      "Digital elevation programme",
-      "Ongoing enhancements, support and analytics",
+      "Digital elevation programme and SEO and LinkedIn strategy",
+      "Podcast identity, web design and show notes",
+      "Monthly support: hosting, security, SEO and analytics insights",
       "Structured handover and knowledge transfer",
     ],
     tools: ["Strategy", "Creative", "Technology"],
@@ -501,7 +502,7 @@ const ALL_CASES: CaseStudy[] = [
     year: "2025-2026",
     title: "From isolated campaigns to one media engine.",
     lead:
-      "Six-month pilot rebuilding digital origination across UX, paid media and creative.",
+      "Six months to turn channel-by-channel campaigns into one coordinated media model.",
     services: ["Strategy", "Creative", "Media", "SEM", "Measurement"],
     // Scope + objective: Box 2166725473589. "Single-layered" media: Box 2146589572328.
     challenge:
@@ -509,7 +510,7 @@ const ALL_CASES: CaseStudy[] = [
     // Phases: Box 2166725473589. Film rollout, chatbot UX, full-funnel playbook:
     // Box 2146589572328 (10x Progress Update & Operating Model Alignment).
     approach:
-      "Three phases. October to December, creative foundations. Frameworks rebuilt so assets ship faster and react to the data, starting with an AI Assessment film, then versions for financial services, healthcare and retail, then Modernization and Cyber Resilience. December to February, structured message testing across paid search and social. February to March, market activation on YouTube and Display under one coordinated media model. Alongside, a chatbot strategy and UX for the site and a full-funnel growth playbook.",
+      "Three phases. October to December, creative foundations: frameworks rebuilt so assets ship faster, starting with an AI Assessment film, then versions for financial services, healthcare and retail, then Modernization and Cyber Resilience. December to February, structured message testing across search and social. February to March, activation on YouTube and Display, which alone drove 70.6M impressions. Alongside, chatbot UX for the site and a full-funnel growth playbook.",
     // All three verbatim from the 10X Programme Impact Summary (Box 2166725473589):
     // "over 71 million impressions across search, social, display and video",
     // "more than 455,000 clicks across platforms", search "6.7% click-through rate".
@@ -564,9 +565,9 @@ const ALL_CASES: CaseStudy[] = [
     sector: "Professional services · Client portal",
     // Case study deck dated Nov 2018 (Box 710540238998). Hidden by displayYear.
     year: "2018",
-    title: "Rebuilding an acquired research portal for Accenture.",
+    title: "Rebuilding the research portal behind Accenture’s insights business.",
     lead:
-      "A full overhaul of the client research portal behind Accenture's investment management insights.",
+      "Portal overhaul and member launch campaign for a 600-member investment research service.",
     services: ["Strategy", "Creative", "Technology", "Customer intelligence"],
     // Acquisition of Investit (Sept 2017), 600+ paid members, low usage
     // frequency, poor mobile usability, unclear notifications, thin content:
@@ -580,7 +581,7 @@ const ALL_CASES: CaseStudy[] = [
     // build sits on wordpress") and 710539691976 (WordPress mockups).
     // Test scripts and user guides: Box 710539210621, 710536926551.
     approach:
-      "We started with user research workshops to set the technical requirements and member expectations. Then we stripped out non-essential features and rebuilt around discovery, search, taxonomy and usability. The priority was getting members to the content they wanted fast, whether a research paper or an event RSVP. The visual layer followed Accenture brand guidelines. We built on WordPress with a development partner, tested it and handed over user guides.",
+      "We started with user research workshops to set technical requirements and member expectations. Then we stripped out non-essential features and rebuilt around discovery, search, taxonomy and usability, so members reach a paper or an event RSVP fast. The visual layer followed Accenture brand guidelines. We built on WordPress with a development partner, tested it, wrote the user guides, and launched it to members with email, print and social.",
     // Scope facts, verbatim from Box 710540238998. The deck's "Revamped Portal
     // Results" column is empty, so no outcome metrics are claimed.
     metrics: [
@@ -594,8 +595,8 @@ const ALL_CASES: CaseStudy[] = [
       "User research workshops and portal requirements",
       "Advanced search, filtering and content taxonomy",
       "UX and visual redesign to Accenture brand guidelines",
-      "Personalised dashboards, notifications and event insights",
-      "WordPress build, test scripts and user guides for the team",
+      "WordPress build, test scripts and user guides",
+      "Member launch campaign: emails, flyers, sales deck and social cards",
     ],
     tools: ["Strategy", "Creative"],
     featured: false,
@@ -715,28 +716,30 @@ const ALL_CASES: CaseStudy[] = [
     slug: "ncr",
     industry: "Technology & finance",
     client: "NCR",
-    sector: "Enterprise tech · Talent",
+    sector: "Enterprise tech · Data and AI",
     year: "2021-2022",
-    title: "TikTok recruitment, before the HR industry caught on.",
+    title: "Making NCR’s data and AI services easy to buy.",
     lead:
-      "Recruitment creative for a platform most of its target talent had never heard of.",
-    services: ["Strategy", "Creative", "Media"],
+      "Films, brochures and web copy that turn complex enterprise services into a clear story.",
+    services: ["Strategy", "Creative"],
     challenge:
-      "NCR needed to hire engineering and design talent at scale. The brand was not top-of-mind with the audience it needed. The industry was not yet using TikTok for recruitment. Someone had to go first.",
+      "NCR sells data, analytics and AI as a service to retailers, banks and restaurants. The services were powerful but hard to explain. Sales teams needed one clear story they could put in front of buyers, in every format a buyer meets.",
     approach:
-      "Treat recruitment like brand media. Build a TikTok content system that shows what working at NCR actually feels like. Pair it with a data and AI design workshop so the hiring work compounds into capability.",
+      "We wrote and produced a proposition content system for NCR’s data and AI services. Three education films, each built on a tight script and storyboard. Two brochures that carry the same story into the sales room. Website copy for AI as a Service. And a data and AI for design workshop, so NCR’s own team could keep building on it.",
+    // Box: films 174242081177, brochures 1022587168885 and 1022580195107, web copy 979733840638, workshop deck 895298744498. TikTok work was never delivered (Sam): not claimed.
     metrics: [
       { value: "3", label: "Education films on data and AI" },
-      { value: "1 workshop", label: "Data and AI for design" },
-      { value: "Early", label: "Mover on talent-brand creative on TikTok" },
+      { value: "2", label: "Sales brochures for the AI services" },
+      { value: "1", label: "Data and AI for design workshop" },
     ],
     deliverables: [
-      "TikTok recruitment creative system",
-      "NCR proposition content library",
-      "How to use TikTok for recruitment, operator playbook",
+      "Scaling Data and AI, AI as a Service, and Data and AI as a Service films",
+      "Scaling Data and AI and AI as a Service brochures",
+      "AI as a Service website copy",
+      "Scripts and storyboards for every film",
       "Data and AI for design workshop",
     ],
-    tools: ["Strategy", "Creative", "Media"],
+    tools: ["Strategy", "Creative"],
     featured: false,
     accent: "slate",
     primitive: "wedge",
