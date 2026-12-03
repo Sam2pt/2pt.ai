@@ -119,7 +119,7 @@ export function TypographicHero() {
           style={{ fontSize: "clamp(36px, 5vw, 92px)" }}
         >
           The integrated innovation studio for the{" "}
-          <span className="italic font-normal tracking-[-0.01em]" style={{ fontFamily: "var(--font-serif)" }}>intelligent age.</span>
+          intelligent age.
         </h1>
 
         <div className="mt-12 md:mt-16 flex flex-wrap items-center gap-x-8 md:gap-x-10 gap-y-5 text-[11px] md:text-[13px] font-mono tracking-[0.18em] uppercase text-[var(--hero-ink)]/70">
