@@ -320,27 +320,27 @@ function AnimatedMetric({
 
   const fontSize =
     size === "giant"
-      ? "clamp(110px, 20vw, 360px)"
+      ? "clamp(140px, 24vw, 440px)"
       : size === "xl"
-        ? "clamp(72px, 12vw, 200px)"
-        : "clamp(40px, 5.6vw, 88px)"
+        ? "clamp(96px, 15vw, 260px)"
+        : "clamp(64px, 9vw, 148px)"
 
   return (
     <div
       className={`flex ${
         align === "right" ? "flex-col items-end" : "flex-col items-start"
-      } gap-3`}
+      } gap-4`}
     >
       <span
-        className="font-semibold tracking-[-0.045em] text-[var(--2pt-green)] tabular-nums leading-[0.9]"
+        className="font-semibold tracking-[-0.05em] text-[var(--2pt-green)] tabular-nums leading-[0.85]"
         style={{ fontSize }}
       >
         {displayed}
       </span>
       <span
-        className={`text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-white)]/65 ${
+        className={`text-[12px] md:text-[13px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-white)]/75 ${
           align === "right" ? "text-right" : ""
-        } max-w-[260px] leading-[1.4]`}
+        } max-w-[320px] leading-[1.4]`}
       >
         {label}
       </span>
@@ -456,7 +456,7 @@ function CinematicLayout({ c, tilt, videoRef, index, inView }: LayoutProps) {
           </div>
           <div className="flex flex-col items-start md:items-end gap-5">
             {heroMetric ? (
-              <AnimatedMetric value={heroMetric.value} label={heroMetric.label} align="right" inView={inView} />
+              <AnimatedMetric value={heroMetric.value} label={heroMetric.label} align="right" size="xl" inView={inView} />
             ) : null}
             <ReadLink slug={c.slug} />
           </div>
@@ -574,9 +574,9 @@ function TakeoverLayout({ c, tilt, videoRef, index, inView }: LayoutProps) {
           <p className="text-[var(--2pt-white)]/80 max-w-[520px] [text-wrap:balance]" style={{ fontSize: "clamp(15px, 1.2vw, 19px)", lineHeight: 1.4 }}>
             {c.title}
           </p>
-          <div className="flex items-center gap-6 pt-2">
+          <div className="flex items-end gap-8 pt-2 flex-wrap">
             {heroMetric ? (
-              <AnimatedMetric value={heroMetric.value} label={heroMetric.label} size="lg" inView={inView} />
+              <AnimatedMetric value={heroMetric.value} label={heroMetric.label} size="xl" inView={inView} />
             ) : null}
             <ReadLink slug={c.slug} />
           </div>
@@ -622,7 +622,7 @@ function AsymmetricLayout({ c, tilt, videoRef, index, inView }: LayoutProps) {
         </div>
         <div className="mt-10 space-y-5">
           {heroMetric ? (
-            <AnimatedMetric value={heroMetric.value} label={heroMetric.label} size="lg" inView={inView} />
+            <AnimatedMetric value={heroMetric.value} label={heroMetric.label} size="xl" inView={inView} />
           ) : null}
           <ReadLink slug={c.slug} />
         </div>
