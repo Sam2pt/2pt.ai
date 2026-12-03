@@ -3,10 +3,7 @@ import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { CASES } from "@/lib/cases"
-import { caseTone } from "@/lib/work-tones"
-import { CaseVisual } from "@/components/work/case-visual"
-
-// Each case carries its own two-tone pair (lib/work-tones) on the metric band.
+import { WorkGrid } from "@/components/work/work-grid"
 
 const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/work`
@@ -56,13 +53,7 @@ export default function WorkIndexPage() {
             </p>
           </header>
 
-          {/* One grid, every case named. */}
-          {/* With an odd count, the last card spans both tablet columns so no row is ragged. */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 min-[1920px]:gap-8">
-            {cases.map((c, i) => (
-              <CasePanel key={c.slug} case={c} feature={i === cases.length - 1 && cases.length % 2 === 1} />
-            ))}
-          </div>
+          <WorkGrid cases={cases} />
 
           {/* CTA band */}
           <section className="mt-28 md:mt-36 border-t border-[var(--2pt-black)]/12 pt-16 md:pt-20">
@@ -102,75 +93,5 @@ export default function WorkIndexPage() {
         </div>
       </main>
     </>
-  )
-}
-
-function CasePanel({
-  case: c,
-  feature = false,
-}: {
-  case: (typeof CASES)[number]
-  feature?: boolean
-}) {
-  const heroMetric = c.metrics[0]
-  const tone = caseTone(c.slug)
-  return (
-    <Link
-      href={`/work/${c.slug}`}
-      aria-label={`Open the ${c.client} case study`}
-      className={`group flex flex-col h-full overflow-hidden transition-transform duration-500 hover:-translate-y-1 ${
-        feature ? "md:col-span-2 lg:col-span-1" : ""
-      }`}
-    >
-      <CaseVisual
-        src={c.imageSrc}
-        alt={c.client}
-        slug={c.slug}
-        variant="card"
-        position={c.imagePosition}
-        sizes={feature ? "(max-width: 1024px) 100vw, 33vw" : "(max-width: 768px) 100vw, 33vw"}
-        aspectClassName={feature ? "aspect-[4/5] md:aspect-[16/9] lg:aspect-[4/5]" : undefined}
-        frameClassName={
-          feature
-            ? "top-[12%] right-[12%] bottom-0 left-[12%] md:top-[10%] md:right-[8%] md:left-[46%] lg:top-[12%] lg:right-[12%] lg:left-[12%]"
-            : undefined
-        }
-      />
-
-      <div className="flex-1 flex flex-col bg-[var(--2pt-white)] border border-t-0 border-[var(--2pt-black)]/10">
-      <div className="flex-1 px-5 md:px-6 pt-5 md:pt-6 pb-4">
-        <h3 className="flex items-center gap-2.5 text-[22px] md:text-[26px] min-[1920px]:text-[30px] font-medium tracking-[-0.025em] leading-[1.1] text-[var(--2pt-black)] [text-wrap:balance]">
-          <span aria-hidden className="w-2 h-2 shrink-0" style={{ backgroundColor: tone.bg }} />
-          {c.client}
-        </h3>
-        <p className="mt-2 text-[14px] md:text-[15px] leading-[1.45] text-[var(--2pt-black)]/60 [text-wrap:balance]">
-          {c.title}
-        </p>
-      </div>
-
-      <div className="mx-5 md:mx-6 py-4 md:py-5 flex items-end justify-between gap-4 border-t border-[var(--2pt-black)]/10">
-        {heroMetric ? (
-          <div className="flex flex-col gap-1.5 min-w-0">
-            <span className="text-[22px] md:text-[26px] font-medium tabular-nums tracking-[-0.025em] leading-none whitespace-nowrap text-[var(--2pt-black)]">
-              {heroMetric.value}
-            </span>
-            <span className="text-[10px] font-mono tracking-[0.2em] uppercase leading-[1.35] text-[var(--2pt-black)]/50">
-              {heroMetric.label}
-            </span>
-          </div>
-        ) : (
-          <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/50">
-            {c.sector}
-          </span>
-        )}
-        <span
-          aria-hidden
-          className="shrink-0 whitespace-nowrap text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/40 group-hover:text-[var(--2pt-black)] transition-[color,transform] duration-500 group-hover:translate-x-1"
-        >
-          Open →
-        </span>
-      </div>
-      </div>
-    </Link>
   )
 }

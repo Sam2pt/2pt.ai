@@ -27,9 +27,14 @@ export type ToolTag =
   | "SEM"
   | "SEO"
 
+export const INDUSTRIES = ["Pet care", "Food & drink", "Technology", "Finance", "Education"] as const
+export type Industry = (typeof INDUSTRIES)[number]
+
 export type CaseStudy = {
   slug: string
   client: string
+  /** Filter group on /work. */
+  industry: Industry
   brand?: string
   sector: string
   year: string
@@ -100,6 +105,7 @@ export type SiteScrollPage = { src: string; path: string; alt: string }
 const ALL_CASES: CaseStudy[] = [
   {
     slug: "yamaha",
+    industry: "Education",
     client: "Yamaha Music School Online",
     sector: "Music education · Global launch",
     year: "2025",
@@ -154,6 +160,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "harken-sweets",
+    industry: "Food & drink",
     client: "Harken Sweets",
     sector: "Vegan confectionery · Walmart",
     year: "2024",
@@ -211,6 +218,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "barker-beds",
+    industry: "Pet care",
     client: "Barker Beds",
     sector: "DTC pet · Orthopedic dog beds",
     year: "2026",
@@ -267,6 +275,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "dreamies",
+    industry: "Pet care",
     client: "Dreamies",
     brand: "Mars Petcare",
     sector: "Global petcare · Cat treats",
@@ -321,6 +330,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "pedigree",
+    industry: "Pet care",
     client: "Pedigree",
     brand: "Mars Petcare",
     sector: "Global petcare · Dog food",
@@ -375,6 +385,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "this",
+    industry: "Food & drink",
     client: "THIS",
     sector: "Plant-based food · Challenger brand",
     year: "2019-2020",
@@ -429,6 +440,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "declaration-partners",
+    industry: "Finance",
     client: "Declaration Partners",
     sector: "Investment · Digital activation",
     year: "2021-2026",
@@ -480,6 +492,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "kyndryl",
+    industry: "Technology",
     client: "Kyndryl",
     sector: "Enterprise technology · Digital origination",
     // Pilot dates from the 10X Programme Impact Summary (Box 2166725473589):
@@ -545,6 +558,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "accenture",
+    industry: "Technology",
     client: "Accenture",
     brand: "Investment Management Business Insights",
     sector: "Professional services · Client portal",
@@ -596,6 +610,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "yazoo",
+    industry: "Food & drink",
     client: "Yazoo",
     brand: "Mars",
     sector: "FMCG · Flavoured milk",
@@ -653,6 +668,7 @@ const ALL_CASES: CaseStudy[] = [
 
   {
     slug: "fortnum-mason",
+    industry: "Food & drink",
     client: "Fortnum & Mason",
     sector: "Luxury retail · Heritage",
     year: "2021-2023",
@@ -697,6 +713,7 @@ const ALL_CASES: CaseStudy[] = [
   },
   {
     slug: "ncr",
+    industry: "Technology",
     client: "NCR",
     sector: "Enterprise tech · Talent",
     year: "2021-2022",
