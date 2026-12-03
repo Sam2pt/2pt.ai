@@ -13,14 +13,21 @@ import { useEffect, useState } from "react"
 
 const BRANDS = [
   "Mars",
-  "Yamaha",
-  "Fortnum & Mason",
-  "Barker Beds",
-  "Harken",
-  "NCR",
   "Pedigree",
   "Dreamies",
+  "Cesar",
+  "Whiskas",
   "Yazoo",
+  "Perfect Fit",
+  "Yamaha",
+  "Walmart",
+  "Marriott",
+  "Instacart",
+  "Sprouts",
+  "Fortnum & Mason",
+  "Barker Beds",
+  "Harken Sweets",
+  "NCR",
   "Declaration Partners",
 ]
 
@@ -137,23 +144,17 @@ export function TypographicHero() {
           and the software underneath. Owned by you.
         </p>
 
-        {/* Brand roster — fixed formatting */}
+        {/* Brand roster — grid, no count */}
         <div className="mt-12 md:mt-16 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">
-          <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-5">
-            Work for · {BRANDS.length.toString().padStart(2, "0")} brands
+          <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-6">
+            Clients include
           </p>
           <ul
-            className="flex flex-wrap items-baseline font-medium text-[var(--2pt-white)]/85 tracking-[-0.025em] leading-[1.2]"
-            style={{
-              fontSize: "clamp(18px, 2vw, 32px)",
-              columnGap: "clamp(18px, 2.4vw, 36px)",
-              rowGap: "clamp(6px, 0.8vw, 12px)",
-            }}
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-3 font-medium text-[var(--2pt-white)]/85 tracking-[-0.025em] leading-[1.15]"
+            style={{ fontSize: "clamp(18px, 1.8vw, 28px)" }}
           >
             {BRANDS.map((b) => (
-              <li key={b} className="inline-flex items-baseline">
-                <span>{b}.</span>
-              </li>
+              <li key={b}>{b}.</li>
             ))}
           </ul>
         </div>

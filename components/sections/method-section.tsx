@@ -100,27 +100,28 @@ export function MethodSection() {
           ))}
         </div>
 
-        {/* Flexibility statement */}
-        <div className="mt-24 md:mt-32 max-w-[1100px]">
+        {/* Plan + tech statement */}
+        <div className="mt-24 md:mt-32 max-w-[1200px]">
           <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/55 mb-5">
-            Flexibility
+            Solid plans, flexible tech
           </p>
           <p
             className="font-medium tracking-[-0.02em] leading-[1.15] text-[var(--2pt-white)]/90 [text-wrap:balance]"
             style={{ fontSize: "clamp(28px, 3.6vw, 52px)" }}
           >
-            The method is stable.{" "}
+            Solid plans the leadership can commit to.{" "}
             <span className="text-[var(--2pt-white)]/55">
-              The tools we use are not.
+              Flexible tech that adapts underneath.
             </span>{" "}
             <span className="text-[var(--2pt-green)]">
               That is the point.
             </span>
           </p>
-          <p className="mt-6 text-[15px] md:text-[17px] leading-[1.55] text-[var(--2pt-white)]/60 max-w-[640px]">
-            The AI stack changes every quarter. The studio is built so we can
-            swap what we build on without changing how we work. The system
-            you own still runs when the model does not.
+          <p className="mt-6 text-[15px] md:text-[17px] leading-[1.55] text-[var(--2pt-white)]/60 max-w-[700px]">
+            The plan is the thing a CMO signs off and briefs the board on.
+            The tech is what the studio swaps out when a better tool lands.
+            The method stays stable, the stack bends to meet it. The work
+            keeps shipping.
           </p>
         </div>
       </div>
