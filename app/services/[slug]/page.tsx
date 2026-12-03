@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { SERVICES, getService } from "@/lib/services"
 import { getCase, type CaseStudy } from "@/lib/cases"
+import { serviceTone } from "@/lib/work-tones"
+import { CaseVisual } from "@/components/work/case-visual"
 
 const SITE_URL = "https://2pt.ai"
 
@@ -58,6 +59,7 @@ export default async function ServicePage({
     .filter((c): c is CaseStudy => Boolean(c))
     .slice(0, 3)
 
+  const tone = serviceTone(s.slug)
   const eyebrow =
     "text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45"
 
@@ -65,34 +67,36 @@ export default async function ServicePage({
     <>
       <FloatingNav />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-          <header className="pt-32 md:pt-40 pb-16 md:pb-24 border-b border-[var(--2pt-black)]/10">
+        <header style={{ backgroundColor: tone.bg, color: tone.ink }}>
+          <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-16 md:pb-24">
             <Link
               href="/services"
-              className="inline-block mb-12 md:mb-16 text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/50 hover:text-[var(--2pt-black)] transition-colors duration-500"
+              className="inline-block mb-12 md:mb-16 text-[10px] font-mono tracking-[0.25em] uppercase opacity-80 hover:opacity-100 transition-opacity duration-500"
             >
               ← All services
             </Link>
-            <p className={`${eyebrow} mb-6 flex items-center gap-3`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-              {s.index} · Service
+            <p className="mb-6 text-[10px] font-mono tracking-[0.3em] uppercase tabular-nums">
+              {s.index} / {SERVICES.length.toString().padStart(2, "0")} · Discipline
             </p>
-            <h1 className="text-[48px] md:text-[80px] lg:text-[96px] font-medium tracking-[-0.035em] leading-[0.98] text-[var(--2pt-black)]">
+            <h1 className="text-[48px] md:text-[80px] lg:text-[96px] min-[1920px]:text-[120px] font-medium tracking-[-0.035em] leading-[0.98]">
               {s.name}.
             </h1>
-            <p className="mt-6 text-[22px] md:text-[32px] font-medium tracking-[-0.02em] leading-[1.2] text-[var(--2pt-black)]/55 max-w-[820px] [text-wrap:balance]">
+            <p className="mt-6 text-[22px] md:text-[32px] min-[1920px]:text-[38px] font-medium tracking-[-0.02em] leading-[1.2] max-w-[820px] [text-wrap:balance]">
               {s.tagline}
             </p>
-          </header>
+          </div>
+        </header>
+
+        <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
 
           <section className="py-20 md:py-28 border-b border-[var(--2pt-black)]/10">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16">
               <p className={`md:col-span-4 ${eyebrow}`}>What it is</p>
               <div className="md:col-span-8">
-                <p className="text-[20px] md:text-[24px] leading-[1.45] text-[var(--2pt-black)]/85 [text-wrap:pretty]">
+                <p className="text-[20px] md:text-[24px] min-[1920px]:text-[26px] leading-[1.45] text-[var(--2pt-black)]/85 [text-wrap:pretty]">
                   {s.lead}
                 </p>
-                <p className="mt-8 text-[16px] md:text-[18px] leading-[1.65] text-[var(--2pt-black)]/65 [text-wrap:pretty]">
+                <p className="mt-8 text-[16px] md:text-[18px] min-[1920px]:text-[19px] leading-[1.65] text-[var(--2pt-black)]/65 max-w-[720px] [text-wrap:pretty]">
                   {s.intro}
                 </p>
               </div>
@@ -135,7 +139,10 @@ export default async function ServicePage({
                   <li key={st.name} className="py-6 md:py-7 border-b border-[var(--2pt-black)]/10 last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0 md:[&:nth-last-child(2)]:border-b lg:[&:nth-last-child(2)]:border-b-0">
                     <div className="flex items-baseline justify-between gap-4">
                       <span className="text-[18px] md:text-[20px] font-medium tracking-[-0.015em] text-[var(--2pt-black)]">
-                        <span className="text-[var(--2pt-green)] tabular-nums mr-3">
+                        <span
+                          className="inline-flex items-center justify-center w-7 h-7 mr-3 align-middle text-[10px] font-mono tabular-nums"
+                          style={{ backgroundColor: tone.bg, color: tone.ink }}
+                        >
                           {(i + 1).toString().padStart(2, "0")}
                         </span>
                         {st.name}
@@ -172,26 +179,19 @@ export default async function ServicePage({
                         href={`/work/${c.slug}`}
                         className="group grid grid-cols-[64px_1fr_auto] md:grid-cols-[80px_1fr_auto] gap-5 md:gap-8 items-center py-5"
                       >
-                        <div
-                          className="relative w-full overflow-hidden border border-[var(--2pt-black)]/10 bg-[var(--2pt-white)]"
-                          style={{ aspectRatio: "4/5" }}
-                        >
-                          {c.imageSrc ? (
-                            <Image
-                              src={c.imageSrc}
-                              alt={c.client}
-                              fill
-                              sizes="80px"
-                              className="object-cover"
-                              style={{ objectPosition: c.imagePosition ?? "center" }}
-                            />
-                          ) : null}
-                        </div>
+                        <CaseVisual
+                          src={c.imageSrc}
+                          alt={c.client}
+                          slug={c.slug}
+                          variant="thumb"
+                          position={c.imagePosition}
+                          sizes="80px"
+                        />
                         <div className="min-w-0">
                           <p className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/45 mb-1.5">
                             {c.client} · {c.year}
                           </p>
-                          <p className="text-[17px] md:text-[20px] font-medium tracking-[-0.015em] leading-[1.25] text-[var(--2pt-black)] group-hover:text-[var(--2pt-green)] transition-colors duration-500 [text-wrap:balance]">
+                          <p className="text-[17px] md:text-[20px] font-medium tracking-[-0.015em] leading-[1.25] text-[var(--2pt-black)] group-hover:underline underline-offset-4 decoration-1 [text-wrap:balance]">
                             {c.title}
                           </p>
                         </div>
@@ -219,11 +219,15 @@ export default async function ServicePage({
                       href={`/services/${o.slug}`}
                       className="group flex items-baseline justify-between gap-6 py-4 md:py-5"
                     >
-                      <span className="text-[18px] md:text-[22px] font-medium tracking-[-0.02em] text-[var(--2pt-black)] group-hover:text-[var(--2pt-green)] transition-colors duration-500">
-                        <span className="text-[10px] font-mono tabular-nums text-[var(--2pt-black)]/35 mr-4 align-middle">
+                      <span className="flex items-center gap-4 text-[18px] md:text-[22px] font-medium tracking-[-0.02em] text-[var(--2pt-black)]">
+                        <span
+                          aria-hidden
+                          className="flex items-center justify-center w-8 h-8 shrink-0 text-[10px] font-mono tabular-nums transition-transform duration-500 group-hover:-translate-y-0.5"
+                          style={{ backgroundColor: serviceTone(o.slug).bg, color: serviceTone(o.slug).ink }}
+                        >
                           {o.index}
                         </span>
-                        {o.name}
+                        <span className="group-hover:underline underline-offset-4 decoration-1">{o.name}</span>
                       </span>
                       <span className="hidden sm:block text-[14px] text-[var(--2pt-black)]/50 text-right">
                         {o.tagline}

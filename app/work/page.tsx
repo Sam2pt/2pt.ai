@@ -1,19 +1,13 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
-import { PanelLabel } from "@/components/ui/panel"
 import { CASES } from "@/lib/cases"
+import { caseTone } from "@/lib/work-tones"
+import { CaseVisual } from "@/components/work/case-visual"
+import { TONES } from "@/lib/palette"
 
-/**
- * /work — case archive.
- *
- * Refined to match the systems-aesthetic brand direction: panel-framed
- * tiles with mono title bars (case/XX · slug) and footer bars
- * (sector · year), sharp edges, flat colour. Bolder typography on the
- * hero to carry the brand voice.
- */
+// Each case carries its own two-tone pair (lib/work-tones) on the metric band.
 
 const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/work`
@@ -21,55 +15,53 @@ const PAGE_URL = `${SITE_URL}/work`
 export const metadata: Metadata = {
   title: "Work. Case studies from 2pt.",
   description:
-    "Selected engagements from Two Point Technologies: strategy, creative, media, brand, customer intelligence and technology for enterprise marketing departments.",
+    "Selected work from Two Point Technologies, the integrated innovation studio. Brands taken from brief to in-market across strategy, creative, media and performance, customer intelligence and technology.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "website",
     url: PAGE_URL,
     title: "Work. Case studies from 2pt.",
     description:
-      "Selected 2pt engagements across marketing strategy, creative, media and production AI.",
+      "Brands taken from brief to in-market by Two Point Technologies.",
     images: ["/opengraph-image"],
   },
 }
 
 export default function WorkIndexPage() {
-  // On /work we show the full bench — no featured/archive split.
-  // The homepage CaseStack still filters by `featured` for the three
-  // hero-grade slides, but here the work speaks for itself end to end.
   const cases = CASES
 
   return (
     <>
       <FloatingNav />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
-        <div className="max-w-[1500px] mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-24 md:pb-36">
+        <div className="max-w-[1500px] min-[1920px]:max-w-[1760px] mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-24 md:pb-36">
           {/* Clean eyebrow */}
           <div className="mb-10 md:mb-14 flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+            <span className="w-2 h-2" style={{ backgroundColor: TONES.aubergineLime.bg, boxShadow: `inset 0 0 0 2px ${TONES.aubergineLime.ink}` }} />
             <span>Work</span>
           </div>
 
           {/* Bold hero */}
           <header className="mb-20 md:mb-28 max-w-[1300px]">
             <h1
-              className="font-semibold tracking-[-0.045em] leading-[0.9] text-[var(--2pt-black)] [text-wrap:balance]"
+              className="font-semibold tracking-[-0.045em] leading-[0.95] text-[var(--2pt-black)] [text-wrap:balance]"
               style={{ fontSize: "clamp(56px, 11vw, 180px)" }}
             >
               <span className="block">The work</span>
-              <span className="block text-[var(--2pt-green)]">the brands own.</span>
+              <span className="block mt-[0.16em]"><span className="[box-decoration-break:clone] [-webkit-box-decoration-break:clone] px-[0.08em] leading-[1.04]" style={{ backgroundColor: TONES.aubergineLime.bg, color: TONES.aubergineLime.ink }}>the brands own.</span></span>
             </h1>
-            <p className="mt-10 text-[17px] md:text-[20px] leading-[1.5] text-[var(--2pt-black)]/75 max-w-[700px]">
-              Selected engagements from the studio. Strategy, creative, media
-              and the software that runs underneath. Every system ships to
-              the client at the end.
+            <p className="mt-10 text-[17px] md:text-[20px] min-[1920px]:text-[22px] leading-[1.5] text-[var(--2pt-black)]/75 max-w-[700px]">
+              Selected work from the studio. Strategy, creative, media and the
+              software underneath, taken from brief to in-market. Everything we
+              build stays with the brand.
             </p>
           </header>
 
           {/* One grid, every case named. */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          {/* With an odd count, the last card spans both tablet columns so no row is ragged. */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 min-[1920px]:gap-8">
             {cases.map((c, i) => (
-              <CasePanel key={c.slug} case={c} n={i + 1} />
+              <CasePanel key={c.slug} case={c} feature={i === cases.length - 1 && cases.length % 2 === 1} />
             ))}
           </div>
 
@@ -78,34 +70,33 @@ export default function WorkIndexPage() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
               <div className="md:col-span-8">
                 <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45 mb-5">
-                  A brief in mind?
+                  Start a project
                 </p>
                 <h2
                   className="font-semibold tracking-[-0.03em] leading-[0.95] text-[var(--2pt-black)]"
                   style={{ fontSize: "clamp(40px, 5.6vw, 88px)" }}
                 >
-                  Bring the problem.
-                  <br />
-                  <span className="text-[var(--2pt-black)]/55">
-                    We&rsquo;ll bring the system.
+                  <span className="block">Bring us the brief.</span>
+                  <span className="block text-[var(--2pt-black)]/55">
+                    We&rsquo;ll take it to market.
                   </span>
                 </h2>
               </div>
               <div className="md:col-span-4 flex md:justify-end">
                 <ContactCTA variant="dark" arrow="right">
-                  Book a call
+                  Send us a message
                 </ContactCTA>
               </div>
             </div>
             <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/45">
               <Link href="/services" className="hover:text-[var(--2pt-black)] transition-colors duration-500">
-                → Services
+                Services →
               </Link>
               <Link href="/studio" className="hover:text-[var(--2pt-black)] transition-colors duration-500">
-                → Studio
+                Studio →
               </Link>
               <Link href="/insights" className="hover:text-[var(--2pt-black)] transition-colors duration-500">
-                → Insights
+                Insights →
               </Link>
             </div>
           </section>
@@ -115,109 +106,73 @@ export default function WorkIndexPage() {
   )
 }
 
-function TypographicPanel({ client, index }: { client: string; index: string }) {
-  // Clean fallback for cases without photography. Reads as intentional
-  // typography, not placeholder illustration.
-  return (
-    <div className="absolute inset-0 flex flex-col justify-between p-5 md:p-7 bg-[var(--2pt-offwhite)]">
-      <span className="text-[10px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40">
-        {index}
-      </span>
-      <span
-        className="font-semibold tracking-[-0.03em] leading-[0.9] text-[var(--2pt-black)]/85 [text-wrap:balance]"
-        style={{ fontSize: "clamp(32px, 4vw, 56px)" }}
-      >
-        {client}.
-      </span>
-      <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/35">
-        Image to follow
-      </span>
-    </div>
-  )
-}
-
 function CasePanel({
   case: c,
-  n,
-  small = false,
+  feature = false,
 }: {
   case: (typeof CASES)[number]
-  n: number
-  small?: boolean
+  feature?: boolean
 }) {
-  const index = n.toString().padStart(2, "0")
   const heroMetric = c.metrics[0]
-  const aspect = small ? "5/4" : "4/5"
+  const tone = caseTone(c.slug)
   return (
     <Link
       href={`/work/${c.slug}`}
       aria-label={`Open the ${c.client} case study`}
-      className="group block bg-[var(--2pt-white)] border border-[var(--2pt-black)]/12 hover:border-[var(--2pt-green)] transition-colors duration-500"
+      className={`group flex flex-col h-full overflow-hidden transition-transform duration-500 hover:-translate-y-1 ${
+        feature ? "md:col-span-2 lg:col-span-1" : ""
+      }`}
     >
+      <CaseVisual
+        src={c.imageSrc}
+        alt={c.client}
+        slug={c.slug}
+        variant="card"
+        position={c.imagePosition}
+        sizes={feature ? "(max-width: 1024px) 100vw, 33vw" : "(max-width: 768px) 100vw, 33vw"}
+        aspectClassName={feature ? "aspect-[4/5] md:aspect-[16/9] lg:aspect-[4/5]" : undefined}
+        frameClassName={
+          feature
+            ? "top-[12%] right-[12%] bottom-0 left-[12%] md:top-[10%] md:right-[8%] md:left-[46%] lg:top-[12%] lg:right-[12%] lg:left-[12%]"
+            : undefined
+        }
+      />
 
-      {/* Image area */}
-      <div
-        className="relative w-full overflow-hidden"
-        style={{ aspectRatio: aspect }}
-      >
-        {c.imageSrc ? (
-          <Image
-            src={c.imageSrc}
-            alt={c.client}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            quality={92}
-            className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.04]"
-            style={{ objectPosition: c.imagePosition ?? "center" }}
-          />
-        ) : (
-          <TypographicPanel client={c.client} index={index} />
-        )}
-      </div>
-
-      {/* Body */}
-      <div className="p-5 md:p-6 border-t border-[var(--2pt-black)]/10">
-        <h3
-          className={`${
-            small ? "text-[22px] md:text-[26px]" : "text-[24px] md:text-[32px]"
-          } font-medium tracking-[-0.025em] leading-[1.05] text-[var(--2pt-black)] group-hover:text-[var(--2pt-green)] transition-colors duration-500 [text-wrap:balance]`}
-        >
+      <div className="flex-1 flex flex-col" style={{ backgroundColor: tone.bg, color: tone.ink }}>
+      <div className="flex-1 p-5 md:p-6">
+        <h3 className="text-[24px] md:text-[30px] min-[1920px]:text-[34px] font-medium tracking-[-0.025em] leading-[1.05] [text-wrap:balance]">
           {c.client}
         </h3>
-        <p className="mt-2 text-[14px] md:text-[15px] leading-[1.4] text-[var(--2pt-black)]/65 [text-wrap:balance]">
+        <p className="mt-2 text-[14px] md:text-[15px] leading-[1.4] [text-wrap:balance]">
           {c.title}
         </p>
+      </div>
 
+      <div
+        className="mx-5 md:mx-6 py-4 md:py-5 flex items-end justify-between gap-4 border-t"
+        style={{ borderColor: `color-mix(in srgb, ${tone.ink} 35%, transparent)` }}
+      >
         {heroMetric ? (
-          <div className="mt-5 pt-4 border-t border-[var(--2pt-black)]/10 flex items-end justify-between gap-4">
-            <div className="flex flex-col gap-1.5 min-w-0">
-              <span className="text-[26px] md:text-[30px] font-semibold tabular-nums tracking-[-0.025em] leading-none whitespace-nowrap text-[var(--2pt-green)]">
-                {heroMetric.value}
-              </span>
-              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/55 leading-[1.35]">
-                {heroMetric.label}
-              </span>
-            </div>
-            <span
-              aria-hidden
-              className="shrink-0 whitespace-nowrap text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/35 group-hover:text-[var(--2pt-black)] transition-colors duration-500"
-            >
-              Open →
+          <div className="flex flex-col gap-1.5 min-w-0">
+            <span className="text-[26px] md:text-[30px] font-semibold tabular-nums tracking-[-0.025em] leading-none whitespace-nowrap">
+              {heroMetric.value}
+            </span>
+            <span className="text-[10px] font-mono tracking-[0.2em] uppercase leading-[1.35]">
+              {heroMetric.label}
             </span>
           </div>
         ) : (
-          <div className="mt-5 pt-4 border-t border-[var(--2pt-black)]/10 flex items-center justify-between">
-            <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/55">
-              {c.sector}
-            </span>
-            <span
-              aria-hidden
-              className="text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/35 group-hover:text-[var(--2pt-black)] transition-colors duration-500"
-            >
-              Open →
-            </span>
-          </div>
+          <span className="text-[10px] font-mono tracking-[0.25em] uppercase">
+            {c.sector}
+          </span>
         )}
+        <span
+          aria-hidden
+          className="shrink-0 whitespace-nowrap text-[11px] font-mono tracking-[0.2em] uppercase transition-transform duration-500 group-hover:translate-x-1"
+        >
+          Open →
+        </span>
+      </div>
       </div>
     </Link>
   )

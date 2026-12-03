@@ -18,8 +18,7 @@ const SERVICE_TONE_NAMES: Record<string, ToneName> = {
   strategy: "forestMint",
   creative: "pinkTomato",
   media: "navyOrange",
-  brand: "butterCobalt",
-  "customer-intelligence": "aubergineLime",
+  "customer-intelligence": "butterCobalt",
   technology: "cobaltPink",
 }
 
