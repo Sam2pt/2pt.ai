@@ -137,6 +137,13 @@ const ALL_CASES: CaseStudy[] = [
       { value: "30%", label: "Budget reclaimed from keyword waste" },
       { value: "0 → Live", label: "Brand storefront, full-funnel campaigns" },
     ],
+    // Real quote lifted verbatim from 2pttech.com/work (Harken case
+    // study). Attributed to "Katie, Founder—Harken". No asterisk — this
+    // is the real client testimonial.
+    quote: {
+      body: "We engineered a different type of campaign by combining the right targeting with the right creative. We proved that even the busiest shelf can make room for something new.",
+      attribution: "Katie, Founder, Harken Sweets",
+    },
     deliverables: [
       "Full-funnel Walmart campaign architecture",
       "Dynamic retargeting and cart-recovery flows",
@@ -172,10 +179,9 @@ const ALL_CASES: CaseStudy[] = [
       { value: "5x", label: "Meta monthly reach, Oct → Feb" },
       { value: "1.42%", label: "Conversion rate vs 1% benchmark" },
     ],
-    quote: {
-      body: "The reporting changed how the leadership team looks at the business. We stopped arguing about last click and started acting on it.",
-      attribution: "Founder, Barker Beds*",
-    },
+    // No real on-the-record Barker quote yet. Previous draft removed
+    // (had an asterisk marking it as unverified). Follow-up: source a
+    // named quote from the Barker Beds founder.
     deliverables: [
       "Digital buyer journey and acquisition strategy",
       "Campaign rebuild across Google, Meta and Amazon",

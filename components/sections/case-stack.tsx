@@ -31,7 +31,12 @@ const INTRO = {
   line2: "One studio.",
 }
 
-const IMAGE_FILTER = "brightness(0.82) contrast(1.08) saturate(0.88)"
+// Softer grade so the shoots don't feel processed. Earlier passes
+// combined brightness reduction + contrast punch + saturation cut
+// which, on top of Box's preview compression, read as "muddy and
+// pixelated" rather than "editorial." Keep the grade light, let the
+// readability overlay carry the darkening where type lives.
+const IMAGE_FILTER = "contrast(1.04) saturate(0.98)"
 
 export function CaseStack() {
   const cases = FEATURED_CASES.slice(0, 6)
@@ -188,6 +193,7 @@ function FullBleedMedia({
           fill
           priority={priority}
           sizes="100vw"
+          quality={92}
           className="object-cover"
           style={{
             objectPosition: c.imagePosition ?? "center",
@@ -217,24 +223,10 @@ function FullBleedMedia({
           }}
         />
       ) : null}
-      {/* Unified wash */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none mix-blend-color"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(10,30,20,0.18) 0%, rgba(74,222,128,0.05) 50%, rgba(10,30,20,0.28) 100%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none opacity-[0.1] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1.2px)",
-          backgroundSize: "3px 3px",
-        }}
-      />
+      {/* Removed: film-grain overlay + green mix-blend wash. Together they
+          were adding visible noise that read as compression on top of the
+          Box preview images. Keeping only the readability gradient (added
+          by the layouts themselves). */}
     </div>
   )
 }

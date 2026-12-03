@@ -1,5 +1,6 @@
 import { CaseStack } from "@/components/sections/case-stack"
 import { MethodSection } from "@/components/sections/method-section"
+import { PullQuote } from "@/components/sections/pull-quote"
 import { ServicesSection } from "@/components/sections/services-section"
 import { TeamStrip } from "@/components/sections/team-strip"
 import { ContactSection } from "@/components/sections/contact-section"
@@ -16,6 +17,7 @@ export default function Home() {
         <div className="hidden md:contents">
           <CaseStack />
           <ServicesSection />
+          <PullQuote />
           <MethodSection />
           <TeamStrip />
           <ContactSection />
