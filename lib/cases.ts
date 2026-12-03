@@ -156,6 +156,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "green",
     primitive: "arc",
+    imageSrc: "/images/work/barker-beds/barker-puppy.jpg",
   },
   {
     slug: "dreamies",
@@ -217,6 +218,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "amber",
     primitive: "contour",
+    imageSrc: "/images/work/pedigree/pedigree-aleksandra-1.jpg",
   },
   {
     slug: "vc-portfolio-intelligence",
@@ -276,6 +278,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "slate",
     primitive: "spire",
+    imageSrc: "/images/work/yazoo/yazoo-strawberry.png",
   },
 ]
 
