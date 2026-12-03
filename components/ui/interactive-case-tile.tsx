@@ -47,11 +47,18 @@ export function InteractiveCaseTile({
     }
     const el = wrapRef.current
     if (!el) return
+    // Reveal immediately if the tile is already within the viewport on mount
+    // (e.g. above-the-fold on first paint). Otherwise, wait for it to scroll in.
+    const rect = el.getBoundingClientRect()
+    if (rect.top < window.innerHeight) {
+      setVisible(true)
+      return
+    }
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setVisible(true)
       },
-      { threshold: 0.15, rootMargin: "0px 0px -80px 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
     )
     io.observe(el)
     return () => io.disconnect()
