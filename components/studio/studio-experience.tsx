@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { useInView, useReducedMotion, useSectionProgress } from "./hooks"
 
@@ -44,6 +44,12 @@ const PRINCIPLES = [
   },
 ]
 
+const CARD_TONES = [
+  { bg: "var(--2pt-offwhite)", ink: "var(--2pt-black)", num: "var(--2pt-black)", sub: "rgba(5,5,5,0.65)" },
+  { bg: "#161616", ink: "var(--2pt-white)", num: "var(--2pt-green)", sub: "rgba(255,255,255,0.65)" },
+  { bg: "var(--2pt-green)", ink: "var(--2pt-black)", num: "var(--2pt-black)", sub: "rgba(5,5,5,0.7)" },
+]
+
 const OFFICES = [
   { city: "New York", short: "NYC", tz: "America/New_York", address: "447 Broadway, NY 10013", area: "SoHo" },
   { city: "London", short: "LDN", tz: "Europe/London", address: "45 Fitzroy Street, W1D 3BW", area: "Fitzrovia" },
@@ -76,14 +82,26 @@ const RECORD_CELL = [
   "border-l border-t md:border-t-0 pl-4 md:pl-8",
 ]
 
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
+const span = (p: number, a: number, b: number) => clamp01((p - a) / (b - a))
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
+
 export function StudioExperience() {
   return (
     <>
       <ProgressRail />
-      <Cover />
-      <Manifesto />
+      {/* The cover pins while the manifesto slides up over it. */}
+      <div className="relative">
+        <Cover />
+        <Manifesto />
+      </div>
       <Principles />
       <Offices />
+      <Hours />
       <Record />
       <Next />
     </>
@@ -160,14 +178,15 @@ function ProgressRail() {
   )
 }
 
-function Eyebrow({ index, label, dark }: { index: string; label: string; dark?: boolean }) {
+function Eyebrow({ index, label, tone }: { index: string; label: string; tone: "dark" | "light" }) {
+  const dark = tone === "dark"
   return (
     <p
       className={`flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase ${
         dark ? "text-[var(--2pt-white)]/55" : "text-[var(--2pt-black)]/55"
       }`}
     >
-      <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+      <span className={`w-1.5 h-1.5 rounded-full ${dark ? "bg-[var(--2pt-green)]" : "bg-[var(--2pt-black)]"}`} />
       <span className="tabular-nums">{index}</span>
       <span className={dark ? "text-[var(--2pt-white)]/25" : "text-[var(--2pt-black)]/25"}>/</span>
       <span>{label}</span>
@@ -178,72 +197,81 @@ function Eyebrow({ index, label, dark }: { index: string; label: string; dark?: 
 /* ───────────────────────── 01 Cover ───────────────────────── */
 
 function Cover() {
+  const reduced = useReducedMotion()
   const [mounted, setMounted] = useState(false)
+  const [lift, setLift] = useState(0)
+
   useEffect(() => {
-    const id = requestAnimationFrame(() => setMounted(true))
-    return () => cancelAnimationFrame(id)
+    const id = window.setTimeout(() => setMounted(true), 30)
+    return () => window.clearTimeout(id)
   }, [])
+
+  // As the manifesto slides over, the cover recedes slightly.
+  useEffect(() => {
+    if (reduced) return
+    let raf = 0
+    const measure = () => {
+      raf = 0
+      setLift(clamp01(window.scrollY / window.innerHeight))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure)
+    }
+    measure()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [reduced])
 
   const rise = (delay: number) => ({
     opacity: mounted ? 1 : 0,
-    transform: mounted ? "translateY(0)" : "translateY(20px)",
+    transform: mounted ? "translateY(0)" : "translateY(24px)",
     transition: `opacity 1100ms cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 1100ms cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
   })
 
   return (
     <section
       id="cover"
-      className="relative min-h-[100svh] bg-[var(--2pt-black)] text-[var(--2pt-white)] flex flex-col justify-end px-6 md:px-12 lg:px-20 pt-32 pb-14 md:pb-20"
+      className={`${reduced ? "relative" : "sticky top-0"} z-0 h-[100svh] min-h-[560px] overflow-hidden bg-[var(--2pt-green)] text-[var(--2pt-black)]`}
     >
-      {/* Measured grid. Quiet structure behind the type. */}
       <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none opacity-[0.07]"
+        className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-          backgroundSize: "calc(100% / 12) 120px",
+          transform: `scale(${1 - lift * 0.06})`,
+          opacity: 1 - lift * 0.5,
         }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 45% at 85% 85%, rgba(74,222,128,0.16) 0%, transparent 65%)",
-        }}
-      />
-
-      <div className="relative max-w-[1500px] w-full mx-auto">
-        <div style={rise(0)}>
-          <Eyebrow index="01" label="Studio" dark />
-        </div>
+      >
+        <p style={rise(0)} className="text-[10px] md:text-[11px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/70">
+          The studio · New York + London · Since 2017
+        </p>
         <h1
-          className="mt-8 md:mt-10 font-semibold tracking-[-0.035em] leading-[0.92] [text-wrap:balance] max-w-[1300px]"
-          style={{ fontSize: "clamp(44px, 8vw, 148px)", ...rise(120) }}
+          className="mt-8 md:mt-10 font-semibold tracking-[-0.045em] leading-[0.9] [text-wrap:balance] max-w-[1400px]"
+          style={{ fontSize: "clamp(46px, 9vw, 168px)", ...rise(120) }}
         >
-          Marketing should be{" "}
-          <span className="text-[var(--2pt-green)]">an&nbsp;asset.</span>{" "}
-          <span className="block text-[var(--2pt-white)]/45">Not an&nbsp;expense.</span>
+          Marketing should be an&nbsp;asset.
+          <span className="block text-[var(--2pt-black)]/45">Not an&nbsp;expense.</span>
         </h1>
-        <div
-          className="mt-10 md:mt-14 flex flex-col md:flex-row md:items-end md:justify-between gap-8"
+        <p
+          className="mt-8 md:mt-12 text-[16px] md:text-[20px] leading-[1.45] text-[var(--2pt-black)]/75 max-w-[560px] font-medium [text-wrap:balance]"
           style={rise(320)}
         >
-          <p className="text-[17px] md:text-[22px] leading-[1.45] text-[var(--2pt-white)]/75 max-w-[560px] font-medium [text-wrap:balance]">
-            So we build it like one. Strategy, creative, media and the software underneath, owned by the brands we work for. New&nbsp;York and London since 2017.
-          </p>
-          <a
-            href="#who"
-            className="group inline-flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/60 hover:text-[var(--2pt-white)] transition-colors duration-500 whitespace-nowrap self-start md:self-auto"
-          >
-            Scroll to meet us
-            <span className="relative block w-px h-10 bg-[var(--2pt-white)]/20 overflow-hidden">
-              <span className="absolute inset-x-0 top-0 h-1/2 bg-[var(--2pt-green)] studio-scroll-cue" />
-            </span>
-          </a>
-        </div>
+          So we build it like one. Strategy, creative, media and the software underneath, owned by the brands we work for.
+        </p>
       </div>
+
+      <a
+        href="#who"
+        aria-label="Scroll to the next chapter"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60"
+        style={{ ...rise(600), opacity: mounted ? 1 - lift * 2 : 0 }}
+      >
+        Scroll
+        <span className="relative block w-px h-10 bg-[var(--2pt-black)]/20 overflow-hidden">
+          <span className="absolute inset-x-0 top-0 h-1/2 bg-[var(--2pt-black)] studio-scroll-cue" />
+        </span>
+      </a>
       <style>{`
         @keyframes studio-scroll-cue { 0% { transform: translateY(-100%) } 100% { transform: translateY(200%) } }
         .studio-scroll-cue { animation: studio-scroll-cue 1.8s cubic-bezier(0.16,1,0.3,1) infinite; }
@@ -258,44 +286,61 @@ function Cover() {
 function Manifesto() {
   const [ref, progress] = useSectionProgress<HTMLElement>()
   const reduced = useReducedMotion()
+  const total = MANIFESTO.length
+  // Letters light up across most of the pin, then hold before release.
+  const lit = reduced ? total : Math.floor(span(progress, 0.05, 0.8) * total)
+  const done = lit >= total
+
+  let cursor = 0
   const words = MANIFESTO.split(" ")
-  // Finish revealing a little before the section releases.
-  const lit = reduced ? words.length : Math.floor(Math.min(1, progress / 0.8) * words.length)
 
   return (
     <section
       id="who"
       ref={ref}
-      className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]"
-      style={{ height: reduced ? "auto" : "260vh" }}
+      className="relative z-10 bg-[var(--2pt-black)] text-[var(--2pt-white)]"
+      style={{ height: reduced ? "auto" : "240vh" }}
     >
-      <div className={`${reduced ? "" : "sticky top-0 h-[100svh]"} flex flex-col justify-center px-6 md:px-12 lg:px-20 py-28`}>
-        <div className="max-w-[1400px] w-full mx-auto">
-          <Eyebrow index="02" label="Who we are" />
-          <p
-            className="mt-10 md:mt-14 font-semibold tracking-[-0.03em] leading-[1.05] [text-wrap:balance]"
-            style={{ fontSize: "clamp(32px, 5.4vw, 96px)" }}
-          >
-            {words.map((w, i) => (
-              <span
-                key={i}
-                className="transition-colors duration-500"
-                style={{
-                  color: i < lit ? "var(--2pt-black)" : "rgba(5,5,5,0.12)",
-                }}
-              >
-                {w}
-                {i < words.length - 1 ? " " : ""}
-              </span>
-            ))}
-          </p>
-          <p
-            className="mt-10 md:mt-14 text-[10px] md:text-[11px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-black)]/50 transition-opacity duration-1000"
-            style={{ opacity: lit >= words.length ? 1 : 0 }}
-          >
-            Thirty-odd people. Senior at every level.
-          </p>
-        </div>
+      <div
+        className={`${reduced ? "py-28" : "sticky top-0 h-[100svh]"} flex flex-col items-center justify-center text-center px-6 md:px-12`}
+      >
+        <Eyebrow index="02" label="Who we are" tone="dark" />
+        <p
+          aria-label={MANIFESTO}
+          className="mt-10 md:mt-14 max-w-[1250px] font-semibold tracking-[-0.03em] leading-[1.08] [text-wrap:balance]"
+          style={{ fontSize: "clamp(30px, 4.8vw, 84px)" }}
+        >
+          <span aria-hidden>
+            {words.map((word, wi) => {
+              const start = cursor
+              cursor += word.length + 1
+              return (
+                <span key={wi}>
+                  <span className="inline-block whitespace-nowrap">
+                    {Array.from(word).map((ch, ci) => (
+                      <span
+                        key={ci}
+                        style={{
+                          color: start + ci < lit ? "var(--2pt-white)" : "rgba(255,255,255,0.14)",
+                          transition: "color 180ms linear",
+                        }}
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                  {wi < words.length - 1 ? " " : null}
+                </span>
+              )
+            })}
+          </span>
+        </p>
+        <p
+          className="mt-10 md:mt-14 text-[10px] md:text-[11px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-green)] transition-opacity duration-700"
+          style={{ opacity: done ? 1 : 0 }}
+        >
+          Thirty-odd people. Senior at every level.
+        </p>
       </div>
     </section>
   )
@@ -306,24 +351,36 @@ function Manifesto() {
 function Principles() {
   const [ref, progress] = useSectionProgress<HTMLElement>()
   const reduced = useReducedMotion()
-  const n = PRINCIPLES.length
-  const active = Math.min(n - 1, Math.floor(progress * n))
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [travel, setTravel] = useState(0)
+
+  useIsoLayoutEffect(() => {
+    if (reduced) return
+    const measure = () => {
+      const vp = viewportRef.current
+      const track = trackRef.current
+      if (!vp || !track) return
+      const cs = getComputedStyle(vp)
+      const inner = vp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      setTravel(Math.max(0, track.scrollWidth - inner))
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    if (viewportRef.current) ro.observe(viewportRef.current)
+    if (trackRef.current) ro.observe(trackRef.current)
+    return () => ro.disconnect()
+  }, [reduced])
 
   if (reduced) {
     return (
       <section id="rules" className="bg-[var(--2pt-black)] text-[var(--2pt-white)] px-6 md:px-12 lg:px-20 py-28 md:py-40">
         <div className="max-w-[1400px] mx-auto">
-          <Eyebrow index="03" label="Six rules we don't break" dark />
-          <ol className="mt-14 space-y-16">
+          <Eyebrow index="03" label="Six rules we don't break" tone="dark" />
+          <ol className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {PRINCIPLES.map((p, i) => (
-              <li key={p.title} className="border-t border-[var(--2pt-white)]/12 pt-8">
-                <span className="text-[11px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-green)]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-4 font-semibold tracking-[-0.03em] leading-[1.0]" style={{ fontSize: "clamp(30px, 4.4vw, 72px)" }}>
-                  {p.title}
-                </h3>
-                <p className="mt-5 text-[17px] md:text-[20px] leading-[1.5] text-[var(--2pt-white)]/70 max-w-[620px]">{p.body}</p>
+              <li key={p.title}>
+                <RuleCard index={i} title={p.title} body={p.body} />
               </li>
             ))}
           </ol>
@@ -332,73 +389,123 @@ function Principles() {
     )
   }
 
+  // Phases: title rises to centre, lifts away; cards swing in flat; track pans.
+  const tIn = easeOut(span(progress, 0, 0.14))
+  const tOut = easeInOut(span(progress, 0.16, 0.3))
+  const cardsIn = easeOut(span(progress, 0.18, 0.4))
+  const pan = easeInOut(span(progress, 0.42, 0.97))
+
+  const titleY = lerp(38, 0, tIn) + lerp(0, -34, tOut)
+  const titleScale = lerp(1, 0.42, tOut)
+  const titleOpacity = lerp(0.2, 1, tIn) * lerp(1, 0, span(progress, 0.24, 0.32))
+
+  const cardsY = lerp(70, 6, cardsIn)
+  const rotX = lerp(28, 0, cardsIn)
+  const rotZ = lerp(-9, 0, cardsIn)
+  const scale = lerp(0.86, 1, cardsIn)
+
+  const active = Math.min(PRINCIPLES.length - 1, Math.round(pan * (PRINCIPLES.length - 1)))
+
   return (
     <section
       id="rules"
       ref={ref}
-      className="relative bg-[var(--2pt-black)] text-[var(--2pt-white)]"
-      style={{ height: `${n * 85 + 40}vh` }}
+      className="relative z-10 bg-[var(--2pt-black)] text-[var(--2pt-white)]"
+      style={{ height: "620vh" }}
     >
-      <div className="sticky top-0 h-[100svh] flex flex-col px-6 md:px-12 lg:px-20 pt-24 md:pt-28 pb-10 md:pb-14">
-        <div className="max-w-[1400px] w-full mx-auto flex-1 flex flex-col">
-          <Eyebrow index="03" label="Six rules we don't break" dark />
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {/* Rising title */}
+        <div
+          className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none"
+          style={{
+            transform: `translate3d(0, ${titleY}vh, 0) scale(${titleScale})`,
+            opacity: titleOpacity,
+          }}
+        >
+          <Eyebrow index="03" label="The rules" tone="dark" />
+          <h2
+            className="mt-6 font-semibold tracking-[-0.045em] leading-[0.9] [text-wrap:balance] max-w-[1200px]"
+            style={{ fontSize: "clamp(48px, 9vw, 168px)" }}
+          >
+            Six rules we don&rsquo;t&nbsp;break.
+          </h2>
+        </div>
 
-          <div className="relative flex-1 mt-8">
-            {PRINCIPLES.map((p, i) => {
-              const state = i === active ? "on" : i < active ? "past" : "next"
-              return (
-                <article
-                  key={p.title}
-                  aria-hidden={state !== "on"}
-                  className="absolute inset-0 flex flex-col justify-center"
-                  style={{
-                    opacity: state === "on" ? 1 : 0,
-                    transform:
-                      state === "on" ? "translateY(0)" : state === "past" ? "translateY(-24px)" : "translateY(24px)",
-                    transition:
-                      "opacity 800ms cubic-bezier(0.16,1,0.3,1), transform 800ms cubic-bezier(0.16,1,0.3,1)",
-                  }}
-                >
-                  <span
-                    aria-hidden
-                    className="font-semibold tabular-nums tracking-[-0.04em] leading-[0.8] text-[var(--2pt-green)]"
-                    style={{ fontSize: "clamp(72px, 14vw, 240px)" }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3
-                    className="mt-6 md:mt-10 font-semibold tracking-[-0.035em] leading-[0.98] [text-wrap:balance] max-w-[1200px]"
-                    style={{ fontSize: "clamp(34px, 6vw, 104px)" }}
-                  >
-                    {p.title}
-                  </h3>
-                  <p className="mt-6 md:mt-8 text-[17px] md:text-[22px] leading-[1.45] text-[var(--2pt-white)]/70 max-w-[640px] [text-wrap:pretty]">
-                    {p.body}
-                  </p>
-                </article>
-              )
-            })}
-          </div>
+        {/* Small persistent label once the cards take over */}
+        <div
+          className="absolute top-24 md:top-28 inset-x-0 px-6 md:px-12 lg:px-20 flex items-center justify-between transition-opacity duration-500"
+          style={{ opacity: cardsIn > 0.6 ? 1 : 0 }}
+        >
+          <Eyebrow index="03" label="The rules" tone="dark" />
+          <span className="whitespace-nowrap text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/45 tabular-nums">
+            {String(active + 1).padStart(2, "0")} / 06
+          </span>
+        </div>
 
-          {/* Segment progress */}
-          <div className="mt-6 grid grid-cols-6 gap-2" aria-hidden>
+        {/* Card track */}
+        <div
+          ref={viewportRef}
+          className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 md:px-12 lg:px-20"
+          style={{ perspective: "1600px" }}
+        >
+          <div
+            ref={trackRef}
+            className="flex gap-4 md:gap-6 w-max"
+            style={{
+              transform: `translate3d(${-pan * travel}px, ${cardsY}vh, 0) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${scale})`,
+              transformOrigin: "20% 50%",
+              opacity: lerp(0, 1, span(progress, 0.18, 0.26)),
+              willChange: "transform",
+            }}
+          >
             {PRINCIPLES.map((p, i) => (
-              <div key={p.title} className="h-[2px] bg-[var(--2pt-white)]/12 overflow-hidden">
-                <div
-                  className="h-full bg-[var(--2pt-green)] origin-left transition-transform duration-500"
-                  style={{
-                    transform: `scaleX(${i < active ? 1 : i === active ? Math.min(1, progress * n - i) : 0})`,
-                  }}
-                />
+              <div key={p.title} className="w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] max-w-[440px] shrink-0">
+                <RuleCard index={i} title={p.title} body={p.body} tall />
               </div>
             ))}
           </div>
-          <p className="mt-4 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/40 tabular-nums">
-            Rule {String(active + 1).padStart(2, "0")} of 06
-          </p>
+        </div>
+
+        {/* Pan progress */}
+        <div
+          aria-hidden
+          className="absolute bottom-8 md:bottom-10 inset-x-0 px-6 md:px-12 lg:px-20 transition-opacity duration-500"
+          style={{ opacity: cardsIn > 0.6 ? 1 : 0 }}
+        >
+          <div className="h-[2px] bg-[var(--2pt-white)]/12">
+            <div className="h-full bg-[var(--2pt-green)] origin-left" style={{ transform: `scaleX(${pan})` }} />
+          </div>
         </div>
       </div>
     </section>
+  )
+}
+
+function RuleCard({ index, title, body, tall }: { index: number; title: string; body: string; tall?: boolean }) {
+  const t = CARD_TONES[index % CARD_TONES.length]
+  return (
+    <article
+      className={`flex flex-col justify-between p-6 md:p-8 ${tall ? "h-[min(62svh,560px)] min-h-[380px]" : "min-h-[320px]"}`}
+      style={{ backgroundColor: t.bg, color: t.ink }}
+    >
+      <span
+        className="font-semibold tabular-nums tracking-[-0.05em] leading-[0.8]"
+        style={{ fontSize: "clamp(64px, 7vw, 120px)", color: t.num }}
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <div>
+        <h3
+          className="font-semibold tracking-[-0.03em] leading-[1.0] [text-wrap:balance]"
+          style={{ fontSize: "clamp(26px, 2.4vw, 40px)" }}
+        >
+          {title}
+        </h3>
+        <p className="mt-4 text-[15px] md:text-[16px] leading-[1.5] [text-wrap:pretty]" style={{ color: t.sub }}>
+          {body}
+        </p>
+      </div>
+    </article>
   )
 }
 
@@ -431,129 +538,177 @@ function useNow(intervalMs = 1000) {
 }
 
 function Offices() {
+  const [ref, progress] = useSectionProgress<HTMLElement>()
+  const reduced = useReducedMotion()
   const now = useNow()
-  const [ref, seen] = useInView<HTMLDivElement>(0.3)
 
   const fmt = (tz: string) =>
     now
       ? now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz })
       : "··:··"
 
+  const tiles = (
+    <div className="grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 h-full">
+      {OFFICES.map((o, i) => {
+        const dark = i === 1
+        return (
+          <article
+            key={o.city}
+            className={`flex flex-col justify-between px-6 pb-8 pt-24 md:px-12 md:pb-12 md:pt-28 lg:px-16 lg:pb-16 ${
+              dark ? "bg-[var(--2pt-black)] text-[var(--2pt-white)]" : "bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]"
+            }`}
+          >
+            <div className={`flex items-center justify-between text-[10px] font-mono tracking-[0.3em] uppercase ${dark ? "text-[var(--2pt-white)]/55" : "text-[var(--2pt-black)]/55"}`}>
+              <span>{o.area}</span>
+              <span>Local time</span>
+            </div>
+            <div>
+              <h2
+                className="font-semibold tracking-[-0.045em] leading-[0.88] whitespace-nowrap"
+                style={{ fontSize: "clamp(52px, 8vw, 150px)" }}
+              >
+                {o.city}.
+              </h2>
+              <p
+                className={`mt-3 font-medium tabular-nums tracking-[-0.03em] ${dark ? "text-[var(--2pt-white)]/40" : "text-[var(--2pt-black)]/35"}`}
+                style={{ fontSize: "clamp(36px, 4.6vw, 84px)" }}
+              >
+                {fmt(o.tz)}
+              </p>
+              <p className={`mt-4 text-[14px] md:text-[17px] ${dark ? "text-[var(--2pt-white)]/65" : "text-[var(--2pt-black)]/65"}`}>
+                {o.address}
+              </p>
+            </div>
+          </article>
+        )
+      })}
+    </div>
+  )
+
+  if (reduced) {
+    return (
+      <section id="offices" className="bg-[var(--2pt-black)]">
+        <div className="px-6 md:px-12 lg:px-20 pt-28 pb-10 bg-[var(--2pt-black)]">
+          <Eyebrow index="04" label="Two offices" tone="dark" />
+        </div>
+        <div className="h-[100svh] min-h-[600px]">{tiles}</div>
+      </section>
+    )
+  }
+
+  // Phases: full green panel shrinks to a chip; the two cities open out from it.
+  const shrink = easeInOut(span(progress, 0.04, 0.34))
+  const open = easeInOut(span(progress, 0.42, 0.82))
+  const panelInsetY = lerp(0, 45.5, shrink)
+  const panelInsetX = lerp(0, 41, shrink)
+  const labelScale = lerp(1, 0.2, shrink)
+  const tileInsetY = lerp(50, 0, open)
+  const tileInsetX = lerp(50, 0, open)
+  const chipOpacity = 1 - easeOut(span(progress, 0.8, 0.92))
+
+  return (
+    <section
+      id="offices"
+      ref={ref}
+      className="relative z-10 bg-[var(--2pt-black)]"
+      style={{ height: "320vh" }}
+    >
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {/* Cities, opening from the centre */}
+        <div
+          className="absolute inset-0"
+          style={{ clipPath: `inset(${tileInsetY}% ${tileInsetX}% ${tileInsetY}% ${tileInsetX}%)` }}
+        >
+          {tiles}
+        </div>
+
+        {/* Title panel, shrinking to a chip that stays on top */}
+        <div
+          className="absolute inset-0 bg-[var(--2pt-green)] text-[var(--2pt-black)] flex items-center justify-center"
+          style={{
+            clipPath: `inset(${panelInsetY}% ${panelInsetX}% ${panelInsetY}% ${panelInsetX}%)`,
+            opacity: chipOpacity,
+          }}
+        >
+          <h2
+            className="font-semibold tracking-[-0.045em] leading-[0.9] whitespace-nowrap"
+            style={{ fontSize: "clamp(56px, 11vw, 200px)", transform: `scale(${labelScale})` }}
+          >
+            Two offices.
+          </h2>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ───────────────────────── 04b Hours ───────────────────────── */
+
+function Hours() {
+  const now = useNow(30000)
+  const [ref, seen] = useInView<HTMLDivElement>(0.3)
+
   // Studio hours 09:00–18:00 local in each office, plotted on a UTC day.
   const windows = OFFICES.map((o) => {
     const off = now ? tzOffsetHours(o.tz, now) : o.short === "NYC" ? -5 : 0
     return { ...o, start: 9 - off, end: 18 - off }
   })
-  const overlap = Math.max(0, Math.min(...windows.map((w) => w.end)) - Math.max(...windows.map((w) => w.start)))
-  const coverage = Math.max(...windows.map((w) => w.end)) - Math.min(...windows.map((w) => w.start))
   const nowUTC = now ? now.getUTCHours() + now.getUTCMinutes() / 60 : null
   const pct = (h: number) => `${(Math.min(24, Math.max(0, h)) / 24) * 100}%`
 
   return (
-    <section
-      id="offices"
-      className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] px-6 md:px-12 lg:px-20 py-28 md:py-40"
-    >
-      <div className="max-w-[1400px] mx-auto">
-        <Eyebrow index="04" label="Two offices" />
+    <section className="relative z-10 bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] px-6 md:px-12 lg:px-20 py-24 md:py-36">
+      <div ref={ref} className="max-w-[1400px] mx-auto">
+        <h3
+          className="font-semibold tracking-[-0.035em] leading-[1.0] [text-wrap:balance] max-w-[900px] mb-12 md:mb-16"
+          style={{ fontSize: "clamp(32px, 4.4vw, 72px)" }}
+        >
+          14 hours of studio time.{" "}
+          <span className="text-[var(--2pt-black)]/40">Every working day.</span>
+        </h3>
 
-        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 border-t border-[var(--2pt-black)]/12">
-          {OFFICES.map((o, i) => (
-            <article
-              key={o.city}
-              className={`py-10 md:py-14 ${i === 0 ? "md:pr-12 md:border-r border-[var(--2pt-black)]/12" : "md:pl-12 border-t md:border-t-0 border-[var(--2pt-black)]/12"}`}
-            >
-              <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/50">
-                <span>{o.area}</span>
-                <span className="flex items-center gap-2 text-[var(--2pt-black)]/70">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-                  Local time
+        <div className="relative">
+          {windows.map((w, i) => (
+            <div key={w.short} className="flex items-center gap-4 py-2.5">
+              <span className="w-10 shrink-0 text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/55">
+                {w.short}
+              </span>
+              <div className="relative flex-1 h-8 md:h-10 bg-[var(--2pt-black)]/[0.05]">
+                <div
+                  className="absolute inset-y-0 bg-[var(--2pt-black)] origin-left"
+                  style={{
+                    left: pct(w.start),
+                    width: `calc(${pct(w.end)} - ${pct(w.start)})`,
+                    transform: seen ? "scaleX(1)" : "scaleX(0)",
+                    transition: `transform 1200ms cubic-bezier(0.16,1,0.3,1) ${i * 150}ms`,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+
+          {nowUTC !== null ? (
+            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-14 right-0">
+              <div className="absolute -top-3 -bottom-3 w-px bg-[var(--2pt-black)]/50" style={{ left: pct(nowUTC) }}>
+                <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/60 whitespace-nowrap">
+                  Now
                 </span>
               </div>
-              <h2
-                className="mt-6 font-semibold tracking-[-0.035em] leading-[0.9] whitespace-nowrap"
-                style={{ fontSize: "clamp(48px, 7.4vw, 140px)" }}
-              >
-                {o.city}.
-              </h2>
-              <p
-                className="mt-4 font-medium tabular-nums tracking-[-0.03em] text-[var(--2pt-black)]/35"
-                style={{ fontSize: "clamp(40px, 5vw, 88px)" }}
-              >
-                {fmt(o.tz)}
-              </p>
-              <p className="mt-6 text-[15px] md:text-[17px] leading-[1.5] text-[var(--2pt-black)]/70">{o.address}</p>
-            </article>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="mt-3 ml-14 flex justify-between text-[9px] md:text-[10px] font-mono tabular-nums tracking-[0.2em] text-[var(--2pt-black)]/40">
+          {[0, 6, 12, 18, 24].map((h) => (
+            <span key={h}>
+              {String(h).padStart(2, "0")}
+              <span className="hidden sm:inline">:00</span>
+            </span>
           ))}
         </div>
-
-        {/* One working day, two cities */}
-        <div ref={ref} className="mt-16 md:mt-24">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
-            <h3
-              className="font-semibold tracking-[-0.03em] leading-[1.0] [text-wrap:balance] max-w-[760px]"
-              style={{ fontSize: "clamp(28px, 3.6vw, 56px)" }}
-            >
-              {coverage} hours of studio time.{" "}
-              <span className="text-[var(--2pt-black)]/40">Every working day.</span>
-            </h3>
-            <p className="text-[10px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-black)]/50">
-              {overlap}h where both offices are in
-            </p>
-          </div>
-
-          <div className="relative">
-            {windows.map((w) => (
-              <div key={w.short} className="flex items-center gap-4 py-2.5">
-                <span className="w-10 shrink-0 text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/55">
-                  {w.short}
-                </span>
-                <div className="relative flex-1 h-8 md:h-10 bg-[var(--2pt-black)]/[0.04]">
-                  <div
-                    className="absolute inset-y-0 bg-[var(--2pt-black)] origin-left"
-                    style={{
-                      left: pct(w.start),
-                      width: `calc(${pct(w.end)} - ${pct(w.start)})`,
-                      transform: seen ? "scaleX(1)" : "scaleX(0)",
-                      transition: "transform 1200ms cubic-bezier(0.16,1,0.3,1)",
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-
-            {/* Overlap band + now marker share the track area */}
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-14 right-0">
-              <div
-                className="absolute top-2.5 bottom-2.5 bg-[var(--2pt-green)] transition-opacity duration-1000 delay-700"
-                style={{
-                  left: pct(Math.max(...windows.map((w) => w.start))),
-                  width: `${(overlap / 24) * 100}%`,
-                  opacity: seen ? 1 : 0,
-                }}
-              />
-              {nowUTC !== null ? (
-                <div className="absolute -top-3 -bottom-3 w-px bg-[var(--2pt-green)]" style={{ left: pct(nowUTC) }}>
-                  <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/60 whitespace-nowrap">
-                    Now
-                  </span>
-                </div>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="mt-3 ml-14 flex justify-between text-[9px] md:text-[10px] font-mono tabular-nums tracking-[0.2em] text-[var(--2pt-black)]/40">
-            {[0, 6, 12, 18, 24].map((h) => (
-              <span key={h}>
-                {String(h).padStart(2, "0")}
-                <span className="hidden sm:inline">:00</span>
-              </span>
-            ))}
-          </div>
-          <p className="mt-2 ml-14 text-[9px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/35">
-            UTC. Studio hours 09:00 to 18:00 local.
-          </p>
-        </div>
+        <p className="mt-2 ml-14 text-[9px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/35">
+          UTC. Studio hours 09:00 to 18:00 local.
+        </p>
       </div>
     </section>
   )
@@ -572,10 +727,10 @@ function Record() {
   return (
     <section
       id="record"
-      className="relative bg-[var(--2pt-black)] text-[var(--2pt-white)] px-6 md:px-12 lg:px-20 py-28 md:py-40"
+      className="relative z-10 bg-[var(--2pt-black)] text-[var(--2pt-white)] px-6 md:px-12 lg:px-20 py-28 md:py-40"
     >
       <div ref={ref} className="max-w-[1400px] mx-auto">
-        <Eyebrow index="05" label="The record" dark />
+        <Eyebrow index="05" label="The record" tone="dark" />
 
         <dl className="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 border-t border-[var(--2pt-white)]/12">
           {RECORD.map((r, i) => (
@@ -652,34 +807,34 @@ function Next() {
   return (
     <section
       id="next"
-      className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] px-6 md:px-12 lg:px-20 py-28 md:py-44"
+      className="relative z-10 min-h-[100svh] flex items-center justify-center text-center bg-[var(--2pt-green)] text-[var(--2pt-black)] px-6 md:px-12 py-28"
     >
       <div
         ref={ref}
-        className="max-w-[1400px] mx-auto"
+        className="max-w-[1300px] mx-auto flex flex-col items-center"
         style={{
           opacity: seen ? 1 : 0,
-          transform: seen ? "translateY(0)" : "translateY(20px)",
+          transform: seen ? "translateY(0)" : "translateY(24px)",
           transition: "opacity 1100ms cubic-bezier(0.16,1,0.3,1), transform 1100ms cubic-bezier(0.16,1,0.3,1)",
         }}
       >
-        <Eyebrow index="06" label="Next" />
+        <Eyebrow index="06" label="Next" tone="light" />
         <h2
-          className="mt-10 md:mt-14 font-semibold tracking-[-0.035em] leading-[0.92] [text-wrap:balance]"
-          style={{ fontSize: "clamp(48px, 9vw, 160px)" }}
+          className="mt-8 md:mt-10 font-semibold tracking-[-0.045em] leading-[0.9] [text-wrap:balance]"
+          style={{ fontSize: "clamp(52px, 10vw, 184px)" }}
         >
-          Bring us the <span className="text-[var(--2pt-green)]">brief.</span>
+          Bring us the brief.
         </h2>
-        <p className="mt-8 text-[17px] md:text-[22px] leading-[1.45] text-[var(--2pt-black)]/65 max-w-[560px] font-medium">
+        <p className="mt-8 text-[17px] md:text-[22px] leading-[1.45] text-[var(--2pt-black)]/70 max-w-[560px] font-medium [text-wrap:balance]">
           Tell us what you are trying to get to market. We will tell you how we would do it.
         </p>
-        <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6">
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
           <ContactCTA variant="dark" arrow="right">
             Start a conversation
           </ContactCTA>
           <Link
             href="/work"
-            className="group inline-flex items-baseline gap-3 text-[11px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/70 hover:text-[var(--2pt-black)] border-b border-[var(--2pt-black)]/20 hover:border-[var(--2pt-black)] pb-1 transition-colors duration-500"
+            className="group inline-flex items-baseline gap-3 text-[11px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/75 hover:text-[var(--2pt-black)] border-b border-[var(--2pt-black)]/25 hover:border-[var(--2pt-black)] pb-1 transition-colors duration-500"
           >
             See the work
             <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">→</span>
