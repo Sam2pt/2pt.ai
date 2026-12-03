@@ -8,6 +8,7 @@ import { CASES, displayYear, getCase } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 import { SiteScroll } from "@/components/work/site-scroll"
+import { VideoReel } from "@/components/work/video-reel"
 
 /**
  * /work/[slug] — individual case page.
@@ -176,9 +177,10 @@ export default async function CasePage({
         </div>
 
         {/* Optional recorded pass through the client's live site */}
-        {c.siteScroll ? (
+        {c.siteScroll || c.reel ? (
           <div className="mb-20 md:mb-28">
-            <SiteScroll site={c.siteScroll} tone={tone} client={c.client} />
+            {c.siteScroll ? <SiteScroll site={c.siteScroll} tone={tone} client={c.client} /> : null}
+            {c.reel ? <VideoReel reel={c.reel} tone={tone} client={c.client} /> : null}
           </div>
         ) : null}
 

@@ -256,6 +256,22 @@ html {
   .site-scroll-url-b { opacity: 0; }
 }
 
+/* Video reel: a doubled strip drifting left. Padding on the track equals
+   the gap, so -50% lands exactly on the start of the second copy. */
+.video-reel-track {
+  animation: video-reel 70s linear infinite;
+  animation-play-state: paused;
+}
+.video-reel-track.is-playing { animation-play-state: running; }
+.group:hover .video-reel-track { animation-play-state: paused; }
+@keyframes video-reel {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-reel-track { animation: none !important; }
+}
+
 /* Focus-visible ring — modern focus that doesn't fire on mouse */
 :focus-visible {
   outline: 2px solid var(--2pt-green);

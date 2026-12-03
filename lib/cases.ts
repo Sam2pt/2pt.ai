@@ -82,6 +82,13 @@ export type CaseStudy = {
     caption: string
     pages: [SiteScrollPage, SiteScrollPage]
   }
+  /** Optional reel of vertical films as they ran in feed. */
+  reel?: {
+    eyebrow: string
+    title: string
+    caption: string
+    clips: { src: string; poster: string; label: string }[]
+  }
   /** Soft-delete switch. Defaults to true. */
   enabled?: boolean
 }
@@ -227,6 +234,22 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/barker-beds/barker-owner-travel.jpg",
     imagePosition: "center 45%",
     secondaryImageSrc: "/images/work/barker-beds/barker-lakeside.jpg",
+    // 8s cuts of our Meta films (Box: Relaunch Aug 2025 1950243534595,
+    // 1950238720279, 1950241741276; You Gave Me Oct 2025 2042062708648;
+    // Holiday Gifting Dec 2025 2068719256619). Recorded from Box's 360p
+    // preview; swap for cuts of the masters when they land.
+    reel: {
+      eyebrow: "In feed",
+      title: "One film per audience.",
+      caption: "Persona-led Meta films for Golden Year Guardians, First Time Pet Parents and Dog Devotees, refreshed with every seasonal theme.",
+      clips: [
+        { src: "/videos/work/barker-beds/barker-devotees.mp4", poster: "/videos/work/barker-beds/barker-devotees.jpg", label: "Dog Devotees" },
+        { src: "/videos/work/barker-beds/barker-golden-years.mp4", poster: "/videos/work/barker-beds/barker-golden-years.jpg", label: "Golden Year Guardians" },
+        { src: "/videos/work/barker-beds/barker-first-time.mp4", poster: "/videos/work/barker-beds/barker-first-time.jpg", label: "First Time Pet Parents" },
+        { src: "/videos/work/barker-beds/barker-you-gave-me.mp4", poster: "/videos/work/barker-beds/barker-you-gave-me.jpg", label: "You Gave Me" },
+        { src: "/videos/work/barker-beds/barker-holiday-puppy.mp4", poster: "/videos/work/barker-beds/barker-holiday-puppy.jpg", label: "Holiday gifting" },
+      ],
+    },
   },
   {
     slug: "dreamies",
