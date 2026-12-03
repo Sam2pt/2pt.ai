@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { FAQ, FAQ_CATEGORIES, type FAQItem } from "@/lib/faq"
 import { FloatingNav } from "@/components/ui/floating-nav"
+import { TONES, type Tone } from "@/lib/palette"
 import { ContactCTA } from "@/components/ui/contact-cta"
 
 // Each answer is quoted alone by search and AI assistants, so it must stand alone.
@@ -63,11 +64,22 @@ const breadcrumbSchema = {
   ],
 }
 
+const SECTION_TONES: Tone[] = [
+  TONES.aubergineLime,
+  TONES.butterCobalt,
+  TONES.forestMint,
+  TONES.pinkTomato,
+  TONES.navyOrange,
+  TONES.tealPeach,
+]
+
 function groupByCategory(items: FAQItem[]) {
   return FAQ_CATEGORIES.map((cat) => ({
     label: cat.label,
     items: items.filter((i) => i.category === cat.id),
-  })).filter((s) => s.items.length > 0)
+  }))
+    .filter((s) => s.items.length > 0)
+    .map((s, i) => ({ ...s, index: i, tone: SECTION_TONES[i % SECTION_TONES.length] }))
 }
 
 export default function FAQPage() {
@@ -123,6 +135,11 @@ export default function FAQPage() {
                     href={`#${slugify(s.label)}`}
                     className="hover:text-[var(--2pt-black)] transition-colors duration-500"
                   >
+                    <span
+                      aria-hidden
+                      className="inline-block w-2 h-2 mr-2.5 align-[1px]"
+                      style={{ backgroundColor: s.tone.bg, boxShadow: `inset 0 0 0 2px ${s.tone.ink}` }}
+                    />
                     {s.label}
                     <span className="ml-2 text-[var(--2pt-black)]/30 tabular-nums">
                       {s.items.length.toString().padStart(2, "0")}
@@ -141,16 +158,22 @@ export default function FAQPage() {
                 id={slugify(s.label)}
                 aria-labelledby={`heading-${slugify(s.label)}`}
               >
-                <div className="mb-8 md:mb-12">
+                <div
+                  className="mb-2 flex items-end justify-between gap-6 px-6 md:px-8 py-7 md:py-9"
+                  style={{ backgroundColor: s.tone.bg, color: s.tone.ink }}
+                >
                   <h2
                     id={`heading-${slugify(s.label)}`}
-                    className="text-[26px] md:text-[34px] font-medium tracking-[-0.025em] leading-[1.05] text-[var(--2pt-black)]"
+                    className="text-[28px] md:text-[40px] font-medium tracking-[-0.03em] leading-[1.0] [text-wrap:balance]"
                   >
                     {s.label}
                   </h2>
+                  <span className="shrink-0 text-[10px] md:text-[11px] font-mono tabular-nums tracking-[0.25em] uppercase">
+                    {String(s.index + 1).padStart(2, "0")} · {s.items.length} questions
+                  </span>
                 </div>
 
-                <dl className="divide-y divide-[var(--2pt-black)]/10 border-t border-[var(--2pt-black)]/10">
+                <dl className="divide-y divide-[var(--2pt-black)]/10">
                   {s.items.map((item) => (
                     <div
                       key={item.id}

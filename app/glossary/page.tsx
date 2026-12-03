@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { GLOSSARY, GLOSSARY_GROUPS } from "@/lib/glossary"
 import { FloatingNav } from "@/components/ui/floating-nav"
+import { TONES, type Tone } from "@/lib/palette"
 import { ContactCTA } from "@/components/ui/contact-cta"
 
 /**
@@ -59,6 +60,8 @@ const breadcrumbSchema = {
 }
 
 const pad = (n: number) => n.toString().padStart(2, "0")
+const GROUP_TONES: Tone[] = [TONES.cobaltPink, TONES.chartreusePlum, TONES.forestMint, TONES.oxbloodLilac]
+const toneFor = (g: string) => GROUP_TONES[Math.max(0, GLOSSARY_GROUPS.indexOf(g as (typeof GLOSSARY_GROUPS)[number])) % GROUP_TONES.length]
 const indexOf = new Map(GLOSSARY.map((t, i) => [t.id, i + 1]))
 
 export default function GlossaryPage() {
@@ -99,7 +102,10 @@ export default function GlossaryPage() {
           >
             {GLOSSARY_GROUPS.map((g) => (
               <div key={g}>
-                <p className="mb-3 text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/40">
+                <p
+                  className="mb-4 inline-block px-2.5 py-1.5 text-[10px] font-mono tracking-[0.25em] uppercase"
+                  style={{ backgroundColor: toneFor(g).bg, color: toneFor(g).ink }}
+                >
                   {g}
                 </p>
                 <ul className="space-y-1.5">
@@ -124,9 +130,17 @@ export default function GlossaryPage() {
           {/* Terms, grouped */}
           {GLOSSARY_GROUPS.map((g) => (
             <section key={g} aria-label={g} className="mb-16 md:mb-24 last:mb-0">
-              <h2 className="pb-5 border-b border-[var(--2pt-black)]/15 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/50">
-                {g}
-              </h2>
+              <div
+                className="flex items-end justify-between gap-6 px-6 md:px-8 py-7 md:py-9"
+                style={{ backgroundColor: toneFor(g).bg, color: toneFor(g).ink }}
+              >
+                <h2 className="text-[28px] md:text-[40px] font-medium tracking-[-0.03em] leading-[1.0]">
+                  {g}
+                </h2>
+                <span className="shrink-0 text-[10px] md:text-[11px] font-mono tabular-nums tracking-[0.25em] uppercase">
+                  {GLOSSARY.filter((t) => t.group === g).length} terms
+                </span>
+              </div>
               <div className="divide-y divide-[var(--2pt-black)]/10">
                 {GLOSSARY.filter((t) => t.group === g).map((t) => (
                   <article

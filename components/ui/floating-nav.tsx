@@ -47,14 +47,14 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
       <div
         aria-label="Primary"
         role="navigation"
-        className="hidden md:block pointer-events-none fixed inset-x-0 top-0 z-50"
+        className="hidden lg:block pointer-events-none fixed inset-x-0 top-0 z-50"
       >
         <div className="relative max-w-[1600px] mx-auto px-6 md:px-8 pt-5">
           {/* Logo — top left */}
           <Link
             href="/"
             className="pointer-events-auto absolute left-6 md:left-8 top-5 inline-flex items-center justify-center gap-0.5 w-10 h-10 bg-[var(--2pt-white)] border border-[var(--2pt-black)]/10 text-[16px] font-semibold italic tracking-tight text-[var(--2pt-black)] hover:text-[var(--2pt-green)] transition-colors duration-500"
-            aria-label="Two Point Technologies — home"
+            aria-label="Two Point Technologies home"
           >
             2pt
             <span className="inline-block w-1 h-1 rounded-full bg-[var(--2pt-green)] translate-y-[-6px]" />
@@ -115,14 +115,16 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
         </div>
       </div>
 
-      {/* Mobile — single floating burger */}
+      {/* Phone and tablet: logo and burger */}
         <>
-          <div className="md:hidden fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 pt-4">
+          <div className="lg:hidden fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 md:px-8 pt-4 md:pt-5">
             <Link
               href="/"
-              className="inline-flex items-center justify-center w-10 h-10 bg-[var(--2pt-white)] border border-[var(--2pt-black)]/10 text-[16px] font-semibold italic tracking-tight text-[var(--2pt-black)]"
+              aria-label="Two Point Technologies home"
+              className="inline-flex items-center justify-center gap-0.5 w-10 h-10 bg-[var(--2pt-white)] border border-[var(--2pt-black)]/10 text-[16px] font-semibold italic tracking-tight text-[var(--2pt-black)]"
             >
               2pt
+              <span className="inline-block w-1 h-1 rounded-full bg-[var(--2pt-green)] translate-y-[-6px]" />
             </Link>
             <button
               type="button"
@@ -136,14 +138,14 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
           </div>
 
           <div
-            className={`md:hidden fixed inset-x-0 top-16 z-40 origin-top transition-[opacity,transform] duration-300 ease-out ${
+            className={`lg:hidden fixed inset-x-0 top-16 md:top-[72px] z-40 origin-top transition-[opacity,transform] duration-300 ease-out ${
               menuOpen
                 ? "opacity-100 scale-y-100 pointer-events-auto"
                 : "opacity-0 scale-y-95 pointer-events-none"
             }`}
             aria-hidden={!menuOpen}
           >
-            <div className="mx-5 bg-[var(--2pt-white)] border border-[var(--2pt-black)]/10 rounded-2xl shadow-lg">
+            <div className="mx-5 md:mx-8 md:ml-auto md:w-[360px] bg-[var(--2pt-white)] border border-[var(--2pt-black)]/10 rounded-2xl shadow-lg">
               <div className="p-5 flex flex-col gap-1">
                 {NAV_ITEMS.map((item) => (
                   <Link

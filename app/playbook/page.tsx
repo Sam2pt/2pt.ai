@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
-import { TechGrid, GreenWash } from "@/components/ui/tech-grid"
+import { TONES } from "@/lib/palette"
 
 /**
  * /playbook: private-link doc surfacing how the studio works.
@@ -61,9 +61,7 @@ export default function PlaybookPage() {
     <>
       <FloatingNav />
 
-      <main className="relative min-h-screen bg-[var(--2pt-white)] text-[var(--2pt-black)]">
-        <TechGrid opacity={0.35} />
-        <GreenWash at="88% 12%" size="45% 40%" intensity={0.06} />
+      <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-12 pt-28 md:pt-40 pb-32 md:pb-48">
           {/* Masthead */}
@@ -759,6 +757,8 @@ function Disciplines() {
   )
 }
 
+const SECTION_TONES = Object.values(TONES)
+
 function Section({
   id,
   number,
@@ -776,11 +776,12 @@ function Section({
       aria-labelledby={`${id}-title`}
       className="scroll-mt-24 mb-14 md:mb-20"
     >
-      <div className="flex items-baseline gap-3 mb-4">
-        <span className="text-[10px] font-mono tracking-[0.28em] tabular-nums text-[var(--2pt-green)]">
-          {number}
-        </span>
-      </div>
+      <span
+        className="inline-flex items-center justify-center w-9 h-9 mb-5 text-[11px] font-mono font-semibold tabular-nums tracking-[0.05em]"
+        style={{ backgroundColor: SECTION_TONES[(Number(number) - 1) % SECTION_TONES.length].bg, color: SECTION_TONES[(Number(number) - 1) % SECTION_TONES.length].ink }}
+      >
+        {number}
+      </span>
       <h2
         id={`${id}-title`}
         className="text-[24px] md:text-[30px] font-semibold tracking-[-0.02em] leading-[1.15] text-[var(--2pt-black)] mb-5 md:mb-6"

@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ContactCTA } from "@/components/ui/contact-cta"
+import { TONES } from "@/lib/palette"
 import { useInView, useReducedMotion, useSectionProgress } from "./hooks"
 
 const CHAPTERS = [
@@ -44,11 +45,27 @@ const PRINCIPLES = [
   },
 ]
 
+// One Insights pairing per rule. Ink stays on its own background (WCAG AA).
 const CARD_TONES = [
-  { bg: "var(--2pt-offwhite)", ink: "var(--2pt-black)", num: "var(--2pt-black)", sub: "rgba(5,5,5,0.65)" },
-  { bg: "#161616", ink: "var(--2pt-white)", num: "var(--2pt-green)", sub: "rgba(255,255,255,0.65)" },
-  { bg: "var(--2pt-green)", ink: "var(--2pt-black)", num: "var(--2pt-black)", sub: "rgba(5,5,5,0.7)" },
+  TONES.aubergineLime,
+  TONES.butterCobalt,
+  TONES.skyBrick,
+  TONES.pinkTomato,
+  TONES.navyOrange,
+  TONES.chartreusePlum,
 ]
+
+const OFFICE_TONES = [TONES.butterCobalt, TONES.navyOrange]
+
+// One palette pair per chapter. Text sits in the chapter's ink.
+const T_COVER = TONES.chartreusePlum
+const T_WHO = TONES.aubergineLime
+const T_RULES = TONES.tealPeach
+const T_CHIP = TONES.pinkTomato
+const T_RECORD = TONES.oxbloodLilac
+const T_NEXT = TONES.cobaltPink
+const alpha = (hex: string, a: number) =>
+  `${hex}${Math.round(a * 255).toString(16).padStart(2, "0")}`
 
 const OFFICES = [
   { city: "New York", short: "NYC", tz: "America/New_York", address: "447 Broadway, NY 10013", area: "SoHo" },
@@ -145,8 +162,8 @@ function ProgressRail() {
     <>
       <div aria-hidden className="fixed top-0 inset-x-0 h-[2px] z-[60] pointer-events-none">
         <div
-          className="h-full bg-[var(--2pt-green)] origin-left"
-          style={{ transform: `scaleX(${progress})` }}
+          className="h-full origin-left"
+          style={{ transform: `scaleX(${progress})`, backgroundColor: "#FF5A36" }}
         />
       </div>
       <nav
@@ -178,17 +195,15 @@ function ProgressRail() {
   )
 }
 
-function Eyebrow({ index, label, tone }: { index: string; label: string; tone: "dark" | "light" }) {
-  const dark = tone === "dark"
+function Eyebrow({ index, label, ink }: { index: string; label: string; ink: string }) {
   return (
     <p
-      className={`flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase ${
-        dark ? "text-[var(--2pt-white)]/55" : "text-[var(--2pt-black)]/55"
-      }`}
+      className="flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase"
+      style={{ color: alpha(ink, 0.92) }}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${dark ? "bg-[var(--2pt-green)]" : "bg-[var(--2pt-black)]"}`} />
+      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: ink }} />
       <span className="tabular-nums">{index}</span>
-      <span className={dark ? "text-[var(--2pt-white)]/25" : "text-[var(--2pt-black)]/25"}>/</span>
+      <span style={{ color: alpha(ink, 0.4) }}>/</span>
       <span>{label}</span>
     </p>
   )
@@ -196,10 +211,71 @@ function Eyebrow({ index, label, tone }: { index: string; label: string; tone: "
 
 /* ───────────────────────── 01 Cover ───────────────────────── */
 
+// Two-tone shapes that drift around the cover type. Positions keep them to
+// the edges so the headline always sits on clean green.
+const COVER_SHAPES = [
+  { tone: TONES.aubergineLime, kind: "square", size: "clamp(120px, 20vw, 360px)", top: "8%", left: "-5%", rot: -10, depth: 26, dur: 19 },
+  { tone: TONES.pinkTomato, kind: "circle", size: "clamp(96px, 15vw, 280px)", top: "-7%", left: "60%", rot: 0, depth: -18, dur: 23 },
+  { tone: TONES.skyBrick, kind: "slab", size: "clamp(140px, 24vw, 440px)", top: "74%", left: "-7%", rot: 6, depth: 14, dur: 21 },
+  { tone: TONES.navyOrange, kind: "square", size: "clamp(110px, 17vw, 320px)", top: "66%", left: "86%", rot: 12, depth: -24, dur: 25 },
+  { tone: TONES.cobaltPink, kind: "pill", size: "clamp(70px, 9vw, 170px)", top: "15%", left: "90%", rot: -16, depth: 34, dur: 17 },
+] as const
+
+const DISCIPLINES = [
+  { name: "Strategy", tone: TONES.aubergineLime },
+  { name: "Creative", tone: TONES.butterCobalt },
+  { name: "Media & Performance", tone: TONES.navyOrange },
+  { name: "Brand", tone: TONES.pinkTomato },
+  { name: "Customer intelligence", tone: TONES.forestMint },
+  { name: "Technology", tone: TONES.cobaltPink },
+]
+
+function CoverShape({ shape, lift, reduced }: { shape: (typeof COVER_SHAPES)[number]; lift: number; reduced: boolean }) {
+  const { tone, kind, size, top, left, rot, depth, dur } = shape
+  const w = kind === "slab" ? size : kind === "pill" ? `calc(${size} * 0.55)` : size
+  const h = kind === "slab" ? `calc(${size} * 0.5)` : kind === "pill" ? size : size
+  const radius = kind === "circle" ? "9999px" : kind === "pill" ? "9999px" : "0px"
+  // Spread outward as the manifesto slides over.
+  const spreadX = (parseFloat(left) < 50 ? -1 : 1) * lift * 12
+  const spreadY = (parseFloat(top) < 50 ? -1 : 1) * lift * 10
+  return (
+    <div
+      aria-hidden
+      className="absolute pointer-events-none"
+      style={{
+        top,
+        left,
+        transform: reduced
+          ? `rotate(${rot}deg)`
+          : `translate3d(calc(var(--px, 0) * ${depth}px + ${spreadX}vw), calc(var(--py, 0) * ${depth}px + ${spreadY}vh), 0) rotate(${rot}deg)`,
+        transition: "transform 900ms cubic-bezier(0.16,1,0.3,1)",
+      }}
+    >
+      <div
+        className={reduced ? "" : "studio-drift"}
+        style={{ width: w, height: h, backgroundColor: tone.bg, borderRadius: radius, animationDuration: `${dur}s`, position: "relative", overflow: "hidden" }}
+      >
+        <span
+          className="absolute"
+          style={{
+            backgroundColor: tone.ink,
+            borderRadius: kind === "square" ? "9999px" : "0px",
+            width: kind === "slab" ? "30%" : "38%",
+            height: kind === "slab" ? "60%" : kind === "pill" ? "22%" : "38%",
+            right: kind === "slab" ? "10%" : "14%",
+            bottom: kind === "pill" ? "18%" : "14%",
+          }}
+        />
+      </div>
+    </div>
+  )
+}
+
 function Cover() {
   const reduced = useReducedMotion()
   const [mounted, setMounted] = useState(false)
   const [lift, setLift] = useState(0)
+  const coverRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const id = window.setTimeout(() => setMounted(true), 30)
@@ -225,25 +301,68 @@ function Cover() {
     }
   }, [reduced])
 
+  // Pointer parallax for the shapes. Written to CSS vars, no re-render.
+  useEffect(() => {
+    if (reduced) return
+    const el = coverRef.current
+    if (!el || !window.matchMedia("(pointer: fine)").matches) return
+    let raf = 0
+    let x = 0
+    let y = 0
+    const onMove = (e: PointerEvent) => {
+      x = (e.clientX / window.innerWidth) * 2 - 1
+      y = (e.clientY / window.innerHeight) * 2 - 1
+      if (!raf)
+        raf = requestAnimationFrame(() => {
+          raf = 0
+          el.style.setProperty("--px", x.toFixed(3))
+          el.style.setProperty("--py", y.toFixed(3))
+        })
+    }
+    window.addEventListener("pointermove", onMove, { passive: true })
+    return () => {
+      window.removeEventListener("pointermove", onMove)
+      cancelAnimationFrame(raf)
+    }
+  }, [reduced])
+
   const rise = (delay: number) => ({
     opacity: mounted ? 1 : 0,
     transform: mounted ? "translateY(0)" : "translateY(24px)",
     transition: `opacity 1100ms cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 1100ms cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
   })
 
+  const chips = DISCIPLINES.map((d) => (
+    <li
+      key={d.name}
+      className="shrink-0 px-4 md:px-5 py-2.5 md:py-3 text-[11px] md:text-[12px] font-mono tracking-[0.2em] uppercase whitespace-nowrap"
+      style={{ backgroundColor: d.tone.bg, color: d.tone.ink }}
+    >
+      {d.name}
+    </li>
+  ))
+
   return (
     <section
       id="cover"
-      className={`${reduced ? "relative" : "sticky top-0"} z-0 h-[100svh] min-h-[560px] overflow-hidden bg-[var(--2pt-green)] text-[var(--2pt-black)]`}
+      ref={coverRef}
+      className={`${reduced ? "relative" : "sticky top-0"} z-0 h-[100svh] min-h-[600px] overflow-hidden`}
+      style={{ backgroundColor: T_COVER.bg, color: T_COVER.ink }}
     >
+      <div className="absolute inset-0" style={{ opacity: mounted ? 1 - lift * 0.4 : 0, transition: "opacity 1400ms ease-out" }}>
+        {COVER_SHAPES.map((shape, i) => (
+          <CoverShape key={i} shape={shape} lift={lift} reduced={reduced} />
+        ))}
+      </div>
+
       <div
-        className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12"
+        className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 pb-16"
         style={{
           transform: `scale(${1 - lift * 0.06})`,
           opacity: 1 - lift * 0.5,
         }}
       >
-        <p style={rise(0)} className="text-[10px] md:text-[11px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/70">
+        <p style={{ ...rise(0), color: alpha(T_COVER.ink, 0.75) }} className="text-[10px] md:text-[11px] font-mono tracking-[0.3em] uppercase">
           The studio · New York + London · Since 2017
         </p>
         <h1
@@ -251,31 +370,38 @@ function Cover() {
           style={{ fontSize: "clamp(46px, 9vw, 168px)", ...rise(120) }}
         >
           Marketing should be an&nbsp;asset.
-          <span className="block text-[var(--2pt-black)]/45">Not an&nbsp;expense.</span>
+          <span className="block" style={{ color: alpha(T_COVER.ink, 0.66) }}>Not an&nbsp;expense.</span>
         </h1>
         <p
-          className="mt-8 md:mt-12 text-[16px] md:text-[20px] leading-[1.45] text-[var(--2pt-black)]/75 max-w-[560px] font-medium [text-wrap:balance]"
-          style={rise(320)}
+          className="mt-8 md:mt-12 text-[16px] md:text-[20px] leading-[1.45] max-w-[560px] font-medium [text-wrap:balance]"
+          style={{ ...rise(320), color: alpha(T_COVER.ink, 0.85) }}
         >
           So we build it like one. Strategy, creative, media and the software underneath, owned by the brands we work for.
         </p>
       </div>
 
-      <a
-        href="#who"
-        aria-label="Scroll to the next chapter"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60"
-        style={{ ...rise(600), opacity: mounted ? 1 - lift * 2 : 0 }}
+      {/* Discipline marquee */}
+      <div
+        className="absolute inset-x-0 bottom-0 overflow-hidden py-4 md:py-6"
+        style={{ ...rise(600), opacity: mounted ? 1 - lift * 1.5 : 0 }}
+        aria-label="Six disciplines"
       >
-        Scroll
-        <span className="relative block w-px h-10 bg-[var(--2pt-black)]/20 overflow-hidden">
-          <span className="absolute inset-x-0 top-0 h-1/2 bg-[var(--2pt-black)] studio-scroll-cue" />
-        </span>
-      </a>
+        {reduced ? (
+          <ul className="flex flex-wrap justify-center gap-2 px-6">{chips}</ul>
+        ) : (
+          <div className="studio-marquee flex w-max">
+            <ul className="flex gap-2 md:gap-3 pr-2 md:pr-3">{chips}</ul>
+            <ul aria-hidden className="flex gap-2 md:gap-3 pr-2 md:pr-3">{chips}</ul>
+          </div>
+        )}
+      </div>
+
       <style>{`
-        @keyframes studio-scroll-cue { 0% { transform: translateY(-100%) } 100% { transform: translateY(200%) } }
-        .studio-scroll-cue { animation: studio-scroll-cue 1.8s cubic-bezier(0.16,1,0.3,1) infinite; }
-        @media (prefers-reduced-motion: reduce) { .studio-scroll-cue { animation: none; } }
+        @keyframes studio-drift { 0%, 100% { transform: translate3d(0,0,0) rotate(0deg) } 50% { transform: translate3d(0,-14px,0) rotate(3deg) } }
+        .studio-drift { animation: studio-drift ease-in-out infinite; }
+        @keyframes studio-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+        .studio-marquee { animation: studio-marquee 38s linear infinite; }
+        @media (prefers-reduced-motion: reduce) { .studio-drift, .studio-marquee { animation: none; } }
       `}</style>
     </section>
   )
@@ -298,13 +424,13 @@ function Manifesto() {
     <section
       id="who"
       ref={ref}
-      className="relative z-10 bg-[var(--2pt-black)] text-[var(--2pt-white)]"
-      style={{ height: reduced ? "auto" : "240vh" }}
+      className="relative z-10"
+      style={{ height: reduced ? "auto" : "210vh", backgroundColor: T_WHO.bg, color: T_WHO.ink }}
     >
       <div
         className={`${reduced ? "py-28" : "sticky top-0 h-[100svh]"} flex flex-col items-center justify-center text-center px-6 md:px-12`}
       >
-        <Eyebrow index="02" label="Who we are" tone="dark" />
+        <Eyebrow index="02" label="Who we are" ink={T_WHO.ink} />
         <p
           aria-label={MANIFESTO}
           className="mt-10 md:mt-14 max-w-[1250px] font-semibold tracking-[-0.03em] leading-[1.08] [text-wrap:balance]"
@@ -321,7 +447,7 @@ function Manifesto() {
                       <span
                         key={ci}
                         style={{
-                          color: start + ci < lit ? "var(--2pt-white)" : "rgba(255,255,255,0.14)",
+                          color: start + ci < lit ? T_WHO.ink : alpha(T_WHO.ink, 0.16),
                           transition: "color 180ms linear",
                         }}
                       >
@@ -336,10 +462,10 @@ function Manifesto() {
           </span>
         </p>
         <p
-          className="mt-10 md:mt-14 text-[10px] md:text-[11px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-green)] transition-opacity duration-700"
-          style={{ opacity: done ? 1 : 0 }}
+          className="mt-10 md:mt-14 text-[10px] md:text-[11px] font-mono tracking-[0.28em] uppercase transition-opacity duration-700"
+          style={{ opacity: done ? 1 : 0, color: T_WHO.ink }}
         >
-          Thirty-odd people. Senior at every level.
+          Thirty people. Senior at every level.
         </p>
       </div>
     </section>
@@ -374,9 +500,9 @@ function Principles() {
 
   if (reduced) {
     return (
-      <section id="rules" className="bg-[var(--2pt-black)] text-[var(--2pt-white)] px-6 md:px-12 lg:px-20 py-28 md:py-40">
+      <section id="rules" className="px-6 md:px-12 lg:px-20 py-28 md:py-40" style={{ backgroundColor: T_RULES.bg, color: T_RULES.ink }}>
         <div className="max-w-[1400px] mx-auto">
-          <Eyebrow index="03" label="Six rules we don't break" tone="dark" />
+          <Eyebrow index="03" label="Six rules we don't break" ink={T_RULES.ink} />
           <ol className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {PRINCIPLES.map((p, i) => (
               <li key={p.title}>
@@ -395,9 +521,9 @@ function Principles() {
   const cardsIn = easeOut(span(progress, 0.18, 0.4))
   const pan = easeInOut(span(progress, 0.42, 0.97))
 
-  const titleY = lerp(38, 0, tIn) + lerp(0, -34, tOut)
+  const titleY = lerp(12, 0, tIn) + lerp(0, -34, tOut)
   const titleScale = lerp(1, 0.42, tOut)
-  const titleOpacity = lerp(0.2, 1, tIn) * lerp(1, 0, span(progress, 0.24, 0.32))
+  const titleOpacity = lerp(1, 0, span(progress, 0.24, 0.32))
 
   const cardsY = lerp(70, 6, cardsIn)
   const rotX = lerp(28, 0, cardsIn)
@@ -410,8 +536,8 @@ function Principles() {
     <section
       id="rules"
       ref={ref}
-      className="relative z-10 bg-[var(--2pt-black)] text-[var(--2pt-white)]"
-      style={{ height: "620vh" }}
+      className="relative z-10"
+      style={{ height: "540vh", backgroundColor: T_RULES.bg, color: T_RULES.ink }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Rising title */}
@@ -422,7 +548,7 @@ function Principles() {
             opacity: titleOpacity,
           }}
         >
-          <Eyebrow index="03" label="The rules" tone="dark" />
+          <Eyebrow index="03" label="The rules" ink={T_RULES.ink} />
           <h2
             className="mt-6 font-semibold tracking-[-0.045em] leading-[0.9] [text-wrap:balance] max-w-[1200px]"
             style={{ fontSize: "clamp(48px, 9vw, 168px)" }}
@@ -436,8 +562,8 @@ function Principles() {
           className="absolute top-24 md:top-28 inset-x-0 px-6 md:px-12 lg:px-20 flex items-center justify-between transition-opacity duration-500"
           style={{ opacity: cardsIn > 0.6 ? 1 : 0 }}
         >
-          <Eyebrow index="03" label="The rules" tone="dark" />
-          <span className="whitespace-nowrap text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/45 tabular-nums">
+          <Eyebrow index="03" label="The rules" ink={T_RULES.ink} />
+          <span className="whitespace-nowrap text-[10px] font-mono tracking-[0.3em] uppercase tabular-nums" style={{ color: alpha(T_RULES.ink, 0.92) }}>
             {String(active + 1).padStart(2, "0")} / 06
           </span>
         </div>
@@ -472,8 +598,8 @@ function Principles() {
           className="absolute bottom-8 md:bottom-10 inset-x-0 px-6 md:px-12 lg:px-20 transition-opacity duration-500"
           style={{ opacity: cardsIn > 0.6 ? 1 : 0 }}
         >
-          <div className="h-[2px] bg-[var(--2pt-white)]/12">
-            <div className="h-full bg-[var(--2pt-green)] origin-left" style={{ transform: `scaleX(${pan})` }} />
+          <div className="h-[2px]" style={{ backgroundColor: alpha(T_RULES.ink, 0.18) }}>
+            <div className="h-full origin-left" style={{ transform: `scaleX(${pan})`, backgroundColor: T_RULES.ink }} />
           </div>
         </div>
       </div>
@@ -490,7 +616,7 @@ function RuleCard({ index, title, body, tall }: { index: number; title: string; 
     >
       <span
         className="font-semibold tabular-nums tracking-[-0.05em] leading-[0.8]"
-        style={{ fontSize: "clamp(64px, 7vw, 120px)", color: t.num }}
+        style={{ fontSize: "clamp(64px, 7vw, 120px)" }}
       >
         {String(index + 1).padStart(2, "0")}
       </span>
@@ -501,7 +627,7 @@ function RuleCard({ index, title, body, tall }: { index: number; title: string; 
         >
           {title}
         </h3>
-        <p className="mt-4 text-[15px] md:text-[16px] leading-[1.5] [text-wrap:pretty]" style={{ color: t.sub }}>
+        <p className="mt-4 text-[15px] md:text-[16px] leading-[1.5] [text-wrap:pretty]">
           {body}
         </p>
       </div>
@@ -550,15 +676,14 @@ function Offices() {
   const tiles = (
     <div className="grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 h-full">
       {OFFICES.map((o, i) => {
-        const dark = i === 1
+        const tone = OFFICE_TONES[i]
         return (
           <article
             key={o.city}
-            className={`flex flex-col justify-between px-6 pb-8 pt-24 md:px-12 md:pb-12 md:pt-28 lg:px-16 lg:pb-16 ${
-              dark ? "bg-[var(--2pt-black)] text-[var(--2pt-white)]" : "bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]"
-            }`}
+            className="flex flex-col justify-between px-6 pb-8 pt-24 md:px-12 md:pb-12 md:pt-28 lg:px-16 lg:pb-16"
+            style={{ backgroundColor: tone.bg, color: tone.ink }}
           >
-            <div className={`flex items-center justify-between text-[10px] font-mono tracking-[0.3em] uppercase ${dark ? "text-[var(--2pt-white)]/55" : "text-[var(--2pt-black)]/55"}`}>
+            <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.3em] uppercase">
               <span>{o.area}</span>
               <span>Local time</span>
             </div>
@@ -570,12 +695,12 @@ function Offices() {
                 {o.city}.
               </h2>
               <p
-                className={`mt-3 font-medium tabular-nums tracking-[-0.03em] ${dark ? "text-[var(--2pt-white)]/40" : "text-[var(--2pt-black)]/35"}`}
+                className="mt-3 font-medium tabular-nums tracking-[-0.03em] opacity-70"
                 style={{ fontSize: "clamp(36px, 4.6vw, 84px)" }}
               >
                 {fmt(o.tz)}
               </p>
-              <p className={`mt-4 text-[14px] md:text-[17px] ${dark ? "text-[var(--2pt-white)]/65" : "text-[var(--2pt-black)]/65"}`}>
+              <p className="mt-4 text-[14px] md:text-[17px]">
                 {o.address}
               </p>
             </div>
@@ -587,9 +712,9 @@ function Offices() {
 
   if (reduced) {
     return (
-      <section id="offices" className="bg-[var(--2pt-black)]">
-        <div className="px-6 md:px-12 lg:px-20 pt-28 pb-10 bg-[var(--2pt-black)]">
-          <Eyebrow index="04" label="Two offices" tone="dark" />
+      <section id="offices" style={{ backgroundColor: T_CHIP.bg }}>
+        <div className="px-6 md:px-12 lg:px-20 pt-28 pb-10">
+          <Eyebrow index="04" label="Two offices" ink={T_CHIP.ink} />
         </div>
         <div className="h-[100svh] min-h-[600px]">{tiles}</div>
       </section>
@@ -610,8 +735,8 @@ function Offices() {
     <section
       id="offices"
       ref={ref}
-      className="relative z-10 bg-[var(--2pt-black)]"
-      style={{ height: "320vh" }}
+      className="relative z-10"
+      style={{ height: "320vh", backgroundColor: T_RULES.bg }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* Cities, opening from the centre */}
@@ -624,8 +749,10 @@ function Offices() {
 
         {/* Title panel, shrinking to a chip that stays on top */}
         <div
-          className="absolute inset-0 bg-[var(--2pt-green)] text-[var(--2pt-black)] flex items-center justify-center"
+          className="absolute inset-0 flex items-center justify-center"
           style={{
+            backgroundColor: T_CHIP.bg,
+            color: T_CHIP.ink,
             clipPath: `inset(${panelInsetY}% ${panelInsetX}% ${panelInsetY}% ${panelInsetX}%)`,
             opacity: chipOpacity,
           }}
@@ -727,16 +854,17 @@ function Record() {
   return (
     <section
       id="record"
-      className="relative z-10 bg-[var(--2pt-black)] text-[var(--2pt-white)] px-6 md:px-12 lg:px-20 py-28 md:py-40"
+      className="relative z-10 px-6 md:px-12 lg:px-20 py-28 md:py-40"
+      style={{ backgroundColor: T_RECORD.bg, color: T_RECORD.ink, ["--rule" as string]: alpha(T_RECORD.ink, 0.2) }}
     >
       <div ref={ref} className="max-w-[1400px] mx-auto">
-        <Eyebrow index="05" label="The record" tone="dark" />
+        <Eyebrow index="05" label="The record" ink={T_RECORD.ink} />
 
-        <dl className="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 border-t border-[var(--2pt-white)]/12">
+        <dl className="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 border-t border-[var(--rule)]">
           {RECORD.map((r, i) => (
             <div
               key={r.label}
-              className={`py-8 md:py-12 pr-4 border-[var(--2pt-white)]/12 ${RECORD_CELL[i]}`}
+              className={`py-8 md:py-12 pr-4 border-[var(--rule)] ${RECORD_CELL[i]}`}
               style={reveal(i)}
             >
               <dd
@@ -745,14 +873,14 @@ function Record() {
               >
                 {r.value}
               </dd>
-              <dt className="mt-4 text-[10px] md:text-[11px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-white)]/50">
+              <dt className="mt-4 text-[10px] md:text-[11px] font-mono tracking-[0.28em] uppercase opacity-75">
                 {r.label}
               </dt>
             </div>
           ))}
         </dl>
 
-        <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 border-t border-[var(--2pt-white)]/12 pt-12 md:pt-16">
+        <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 border-t border-[var(--rule)] pt-12 md:pt-16">
           <div className="md:col-span-5" style={reveal(4)}>
             <a
               href="https://www.anthropic.com/partners"
@@ -762,7 +890,7 @@ function Record() {
             >
               <span
                 aria-hidden
-                className="mt-1 inline-flex items-center justify-center w-9 h-9 shrink-0 border border-[var(--2pt-white)]/40 text-[16px] font-semibold"
+                className="mt-1 inline-flex items-center justify-center w-9 h-9 shrink-0 border border-current text-[16px] font-semibold"
               >
                 A
               </span>
@@ -773,7 +901,7 @@ function Record() {
                 >
                   Member of the Anthropic Claude Partner Network.
                 </span>
-                <span className="mt-3 inline-flex items-baseline gap-2 text-[10px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-white)]/50 group-hover:text-[var(--2pt-white)] transition-colors duration-500">
+                <span className="mt-3 inline-flex items-baseline gap-2 text-[10px] font-mono tracking-[0.28em] uppercase opacity-75 group-hover:opacity-100 transition-opacity duration-500">
                   anthropic.com/partners
                   <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">→</span>
                 </span>
@@ -782,14 +910,14 @@ function Record() {
           </div>
 
           <div className="md:col-span-7" style={reveal(5)}>
-            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-6">
+            <p className="text-[10px] font-mono tracking-[0.3em] uppercase opacity-75 mb-6">
               Shipped for
             </p>
             <ul className="flex flex-wrap gap-x-2 gap-y-1 font-medium tracking-[-0.02em] leading-[1.25]" style={{ fontSize: "clamp(22px, 2.4vw, 36px)" }}>
               {SHIPPED_FOR.map((c, i) => (
-                <li key={c} className="text-[var(--2pt-white)]/85">
+                <li key={c}>
                   {c}
-                  {i < SHIPPED_FOR.length - 1 ? <span className="text-[var(--2pt-white)]/25">.</span> : <span className="text-[var(--2pt-green)]">.</span>}
+                  <span className={i < SHIPPED_FOR.length - 1 ? "opacity-40" : ""}>.</span>
                 </li>
               ))}
             </ul>
@@ -807,7 +935,8 @@ function Next() {
   return (
     <section
       id="next"
-      className="relative z-10 min-h-[100svh] flex items-center justify-center text-center bg-[var(--2pt-green)] text-[var(--2pt-black)] px-6 md:px-12 py-28"
+      className="relative z-10 min-h-[100svh] flex items-center justify-center text-center px-6 md:px-12 py-28"
+      style={{ backgroundColor: T_NEXT.bg, color: T_NEXT.ink }}
     >
       <div
         ref={ref}
@@ -818,23 +947,23 @@ function Next() {
           transition: "opacity 1100ms cubic-bezier(0.16,1,0.3,1), transform 1100ms cubic-bezier(0.16,1,0.3,1)",
         }}
       >
-        <Eyebrow index="06" label="Next" tone="light" />
+        <Eyebrow index="06" label="Next" ink={T_NEXT.ink} />
         <h2
           className="mt-8 md:mt-10 font-semibold tracking-[-0.045em] leading-[0.9] [text-wrap:balance]"
           style={{ fontSize: "clamp(52px, 10vw, 184px)" }}
         >
           Bring us the brief.
         </h2>
-        <p className="mt-8 text-[17px] md:text-[22px] leading-[1.45] text-[var(--2pt-black)]/70 max-w-[560px] font-medium [text-wrap:balance]">
+        <p className="mt-8 text-[17px] md:text-[22px] leading-[1.45] max-w-[560px] font-medium [text-wrap:balance]">
           Tell us what you are trying to get to market. We will tell you how we would do it.
         </p>
         <div className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-          <ContactCTA variant="dark" arrow="right">
+          <ContactCTA variant="light" arrow="right">
             Start a conversation
           </ContactCTA>
           <Link
             href="/work"
-            className="group inline-flex items-baseline gap-3 text-[11px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/75 hover:text-[var(--2pt-black)] border-b border-[var(--2pt-black)]/25 hover:border-[var(--2pt-black)] pb-1 transition-colors duration-500"
+            className="group inline-flex items-baseline gap-3 text-[11px] font-mono tracking-[0.22em] uppercase border-b border-current pb-1"
           >
             See the work
             <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">→</span>
