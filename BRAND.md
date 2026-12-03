@@ -61,6 +61,10 @@ The bold colour comes from the two-tone pairs in `lib/palette.ts` (first used on
 4. **Brand green stays the primary accent** for keywords, status dots and hovers.
 5. **Colour is for brand and disciplines, not proof.** Case results live in the work, not as colour tiles in the hero.
 
+### Brand pillar: two-tone imagery and shapes
+
+How we present work: photography is never dropped into a plain rectangle (that reads as a template). Every image is rendered as a duotone in its case's palette pair and composed with flat geometric shapes in the same pair (offset frames, tilts, arches, pills, circles, a large numeral or initial). Full colour can be revealed on hover. Use the shared `CaseVisual` component (`components/work/case-visual.tsx`) wherever case imagery appears, and keep it small enough that preview-quality sources stay crisp.
+
 ---
 
 ## 3. Typography

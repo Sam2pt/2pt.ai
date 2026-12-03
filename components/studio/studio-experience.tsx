@@ -211,15 +211,74 @@ function Eyebrow({ index, label, ink }: { index: string; label: string; ink: str
 
 /* ───────────────────────── 01 Cover ───────────────────────── */
 
-// Two-tone shapes that drift around the cover type. Positions keep them to
-// the edges so the headline always sits on clean green.
-const COVER_SHAPES = [
-  { tone: TONES.aubergineLime, kind: "square", size: "clamp(120px, 20vw, 360px)", top: "8%", left: "-5%", rot: -10, depth: 26, dur: 19 },
-  { tone: TONES.pinkTomato, kind: "circle", size: "clamp(96px, 15vw, 280px)", top: "-7%", left: "60%", rot: 0, depth: -18, dur: 23 },
-  { tone: TONES.skyBrick, kind: "slab", size: "clamp(140px, 24vw, 440px)", top: "74%", left: "-7%", rot: 6, depth: 14, dur: 21 },
-  { tone: TONES.navyOrange, kind: "square", size: "clamp(110px, 17vw, 320px)", top: "66%", left: "86%", rot: 12, depth: -24, dur: 25 },
-  { tone: TONES.cobaltPink, kind: "pill", size: "clamp(70px, 9vw, 170px)", top: "15%", left: "90%", rot: -16, depth: 34, dur: 17 },
+// Hard-edged composition around the cover type: bars cropped by the frame,
+// a hairline grid, crop marks and the two office coordinates. No drift.
+const COVER_BARS = [
+  { tone: TONES.aubergineLime, style: { top: 0, left: 0, width: "clamp(12px, calc(9vw - 22px), 168px)", height: "44%" }, depth: 10, dir: [-1, -1] },
+  { tone: TONES.cobaltPink, style: { top: "44%", left: 0, width: "clamp(6px, calc(3vw - 8px), 56px)", height: "18%" }, depth: 16, dir: [-1, 0] },
+  { tone: TONES.navyOrange, style: { bottom: 0, right: 0, width: "clamp(14px, calc(12vw - 30px), 220px)", height: "38%" }, depth: -12, dir: [1, 1] },
+  { tone: TONES.pinkTomato, style: { top: 0, right: "clamp(14px, calc(12vw - 30px), 220px)", width: "clamp(6px, calc(3vw - 8px), 56px)", height: "26%" }, depth: -18, dir: [1, -1] },
 ] as const
+
+function CoverComposition({ ink, lift, reduced }: { ink: string; lift: number; reduced: boolean }) {
+  const hair = alpha(ink, 0.14)
+  const mark = alpha(ink, 0.55)
+  return (
+    <div aria-hidden className="absolute inset-0 pointer-events-none">
+      {/* 12-column hairline grid */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `linear-gradient(to right, ${hair} 1px, transparent 1px)`,
+          backgroundSize: "calc(100% / 12) 100%",
+        }}
+      />
+      <div className="absolute inset-x-0 top-[22%] h-px" style={{ backgroundColor: hair }} />
+      <div className="absolute inset-x-0 bottom-[22%] h-px" style={{ backgroundColor: hair }} />
+
+      {COVER_BARS.map((b, i) => (
+        <div
+          key={i}
+          className="absolute"
+          style={{
+            ...b.style,
+            backgroundColor: b.tone.bg,
+            transform: reduced
+              ? undefined
+              : `translate3d(calc(var(--px, 0) * ${b.depth}px + ${b.dir[0] * lift * 6}vw), calc(var(--py, 0) * ${b.depth}px + ${b.dir[1] * lift * 6}vh), 0)`,
+            transition: "transform 900ms cubic-bezier(0.16,1,0.3,1)",
+          }}
+        >
+          <span className="absolute left-0 right-0 bottom-0 h-[3px]" style={{ backgroundColor: b.tone.ink }} />
+        </div>
+      ))}
+
+      {/* Crop marks framing the type */}
+      {[
+        "top-[22%] left-[8.33%] border-t border-l",
+        "top-[22%] right-[8.33%] border-t border-r",
+        "bottom-[22%] left-[8.33%] border-b border-l",
+        "bottom-[22%] right-[8.33%] border-b border-r",
+      ].map((c) => (
+        <span key={c} className={`absolute w-5 h-5 md:w-7 md:h-7 -m-px ${c}`} style={{ borderColor: mark }} />
+      ))}
+
+      {/* Office coordinates */}
+      <span
+        className="hidden md:block absolute left-[8.33%] bottom-[calc(22%-28px)] text-[10px] font-mono tracking-[0.2em] uppercase"
+        style={{ color: mark }}
+      >
+        NYC 40.7211° N 74.0009° W
+      </span>
+      <span
+        className="hidden md:block absolute right-[8.33%] bottom-[calc(22%-28px)] text-[10px] font-mono tracking-[0.2em] uppercase"
+        style={{ color: mark }}
+      >
+        LDN 51.5223° N 0.1399° W
+      </span>
+    </div>
+  )
+}
 
 const DISCIPLINES = [
   { name: "Strategy", tone: TONES.aubergineLime },
@@ -229,47 +288,6 @@ const DISCIPLINES = [
   { name: "Customer intelligence", tone: TONES.forestMint },
   { name: "Technology", tone: TONES.cobaltPink },
 ]
-
-function CoverShape({ shape, lift, reduced }: { shape: (typeof COVER_SHAPES)[number]; lift: number; reduced: boolean }) {
-  const { tone, kind, size, top, left, rot, depth, dur } = shape
-  const w = kind === "slab" ? size : kind === "pill" ? `calc(${size} * 0.55)` : size
-  const h = kind === "slab" ? `calc(${size} * 0.5)` : kind === "pill" ? size : size
-  const radius = kind === "circle" ? "9999px" : kind === "pill" ? "9999px" : "0px"
-  // Spread outward as the manifesto slides over.
-  const spreadX = (parseFloat(left) < 50 ? -1 : 1) * lift * 12
-  const spreadY = (parseFloat(top) < 50 ? -1 : 1) * lift * 10
-  return (
-    <div
-      aria-hidden
-      className="absolute pointer-events-none"
-      style={{
-        top,
-        left,
-        transform: reduced
-          ? `rotate(${rot}deg)`
-          : `translate3d(calc(var(--px, 0) * ${depth}px + ${spreadX}vw), calc(var(--py, 0) * ${depth}px + ${spreadY}vh), 0) rotate(${rot}deg)`,
-        transition: "transform 900ms cubic-bezier(0.16,1,0.3,1)",
-      }}
-    >
-      <div
-        className={reduced ? "" : "studio-drift"}
-        style={{ width: w, height: h, backgroundColor: tone.bg, borderRadius: radius, animationDuration: `${dur}s`, position: "relative", overflow: "hidden" }}
-      >
-        <span
-          className="absolute"
-          style={{
-            backgroundColor: tone.ink,
-            borderRadius: kind === "square" ? "9999px" : "0px",
-            width: kind === "slab" ? "30%" : "38%",
-            height: kind === "slab" ? "60%" : kind === "pill" ? "22%" : "38%",
-            right: kind === "slab" ? "10%" : "14%",
-            bottom: kind === "pill" ? "18%" : "14%",
-          }}
-        />
-      </div>
-    </div>
-  )
-}
 
 function Cover() {
   const reduced = useReducedMotion()
@@ -301,7 +319,7 @@ function Cover() {
     }
   }, [reduced])
 
-  // Pointer parallax for the shapes. Written to CSS vars, no re-render.
+  // Pointer parallax for the bars. Written to CSS vars, no re-render.
   useEffect(() => {
     if (reduced) return
     const el = coverRef.current
@@ -350,9 +368,7 @@ function Cover() {
       style={{ backgroundColor: T_COVER.bg, color: T_COVER.ink }}
     >
       <div className="absolute inset-0" style={{ opacity: mounted ? 1 - lift * 0.4 : 0, transition: "opacity 1400ms ease-out" }}>
-        {COVER_SHAPES.map((shape, i) => (
-          <CoverShape key={i} shape={shape} lift={lift} reduced={reduced} />
-        ))}
+        <CoverComposition ink={T_COVER.ink} lift={lift} reduced={reduced} />
       </div>
 
       <div
@@ -397,11 +413,9 @@ function Cover() {
       </div>
 
       <style>{`
-        @keyframes studio-drift { 0%, 100% { transform: translate3d(0,0,0) rotate(0deg) } 50% { transform: translate3d(0,-14px,0) rotate(3deg) } }
-        .studio-drift { animation: studio-drift ease-in-out infinite; }
         @keyframes studio-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
         .studio-marquee { animation: studio-marquee 38s linear infinite; }
-        @media (prefers-reduced-motion: reduce) { .studio-drift, .studio-marquee { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .studio-marquee { animation: none; } }
       `}</style>
     </section>
   )
