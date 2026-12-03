@@ -4,7 +4,7 @@ import { FloatingNav } from "@/components/ui/floating-nav"
 import { TechGrid, GreenWash } from "@/components/ui/tech-grid"
 
 /**
- * /playbook — private-link doc surfacing the 2pt operating model.
+ * /playbook: private-link doc surfacing how the studio works.
  *
  * Sam shares the URL directly (talks, emails, DMs). Not linked from
  * the site nav, excluded from the sitemap, robots noindex so it does
@@ -18,8 +18,16 @@ const PAGE_URL = `${SITE_URL}/playbook`
 export const metadata: Metadata = {
   title: "The 2pt Playbook",
   description:
-    "How Two Point Technologies builds and deploys production AI inside marketing functions. Private document.",
+    "How Two Point Technologies, the integrated innovation studio for the intelligent age, takes brands from brief to in-market. Private document.",
   alternates: { canonical: PAGE_URL },
+  openGraph: {
+    type: "article",
+    url: PAGE_URL,
+    title: "The 2pt Playbook",
+    description:
+      "How the studio takes brands from brief to in-market. Six disciplines, four phases, and everything we build owned by the client.",
+    images: ["/opengraph-image"],
+  },
   robots: {
     index: false,
     follow: false,
@@ -35,9 +43,9 @@ export const metadata: Metadata = {
 // Section index for the sticky rail + in-text anchors. Keep IDs short
 // so the fragment URLs Sam might screenshot in a talk stay readable.
 const SECTIONS: { id: string; label: string }[] = [
-  { id: "what", label: "What we build" },
+  { id: "what", label: "What we do" },
   { id: "how", label: "How we work" },
-  { id: "stages", label: "Four stages" },
+  { id: "stages", label: "The Critical Four" },
   { id: "different", label: "What is different" },
   { id: "seeing", label: "How we see it" },
   { id: "usable", label: "Made usable" },
@@ -67,18 +75,19 @@ export default function PlaybookPage() {
               </span>
             </div>
             <h1 className="text-[36px] md:text-[56px] lg:text-[64px] font-semibold tracking-[-0.025em] leading-[1.02] text-[var(--2pt-black)] max-w-[920px]">
-              AI strategy, implementation and operation for marketing departments.
+              How we take brands from brief to{" "}
+              <span className="text-[var(--2pt-green)]">in-market.</span>
             </h1>
             <p className="mt-6 md:mt-8 text-[15px] md:text-[17px] leading-[1.65] text-[var(--2pt-black)]/70 max-w-[720px]">
-              Two Point Technologies is an AI consultancy for marketing
-              departments. We work alongside the CMO office on strategy,
-              implementation and operation of AI inside enterprise marketing
-              functions. The way we do the work is forward-deployed and
-              hands-on, and it ends with the client owning the system. This
-              is the operating model. Private document, not for distribution.
+              Two Point Technologies is the integrated innovation studio for
+              the intelligent age. Strategy, creative, media and the software
+              underneath, run by one studio from the brief to the shelf. We
+              treat marketing like a capital investment, so everything we
+              build belongs to the client. This is how we work. Private
+              document, not for distribution.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/40">
-              <span>Draft · Sep 2026</span>
+              <span>Draft · Dec 2026</span>
               <span className="hidden md:inline">·</span>
               <span>NYC · LDN</span>
               <span className="hidden md:inline">·</span>
@@ -88,7 +97,7 @@ export default function PlaybookPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             {/* Section index (sticky rail on desktop) */}
-            <aside className="lg:col-span-3 order-2 lg:order-1">
+            <aside className="lg:col-span-3 pb-8 lg:pb-0 border-b border-[var(--2pt-black)]/10 lg:border-b-0">
               <nav
                 aria-label="Playbook contents"
                 className="lg:sticky lg:top-24"
@@ -96,7 +105,7 @@ export default function PlaybookPage() {
                 <div className="text-[10px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-black)]/40 mb-4">
                   Contents
                 </div>
-                <ol className="space-y-2">
+                <ol className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-2">
                   {SECTIONS.map((s, i) => (
                     <li key={s.id} className="flex items-baseline gap-3">
                       <span className="text-[10px] font-mono tabular-nums text-[var(--2pt-black)]/35 w-4">
@@ -115,28 +124,29 @@ export default function PlaybookPage() {
             </aside>
 
             {/* Body */}
-            <article className="lg:col-span-9 order-1 lg:order-2 max-w-[760px]">
-              <Section id="what" number="01" title="What we build">
+            <article className="lg:col-span-9 max-w-[760px]">
+              <Section id="what" number="01" title="What we do">
                 <P>
-                  AI strategy, implementation and operation inside enterprise
-                  marketing functions. Not slide decks. Live software that
-                  runs on real spend, real users and real consequences, and
-                  that the client owns after handover.
+                  Market activation. We take a product, a brand or a launch
+                  from the brief to in-market, and we run the six disciplines
+                  that takes as one studio. Pick one or pick all six.
                 </P>
+                <Disciplines />
                 <P>
-                  A production system for us means: integrated into the
-                  client&rsquo;s stack, running against real traffic, monitored
-                  in-house, and operated by the client&rsquo;s team once the
-                  engagement ends.
+                  Marketing should be an asset, not an expense. So every
+                  engagement ends with something the client keeps: the
+                  campaign, the system that runs it, and the know-how to run
+                  it without us.
                 </P>
               </Section>
 
               <Section id="how" number="02" title="How we work">
                 <P>
-                  Forward-deployed pods. Every engagement is delivered by a
-                  small team of AI engineers, marketing strategists and data
-                  engineers who sit inside the client organisation for the
-                  duration of the work. Standard pod is three to five people.
+                  Mixed pods. Every engagement is run by a small team of
+                  strategists, creatives, media specialists and engineers who
+                  sit inside the client organisation for the length of the
+                  work. A standard pod is three to five people. The thinking
+                  and the making happen in the same room.
                 </P>
                 <List>
                   <Item>
@@ -147,8 +157,8 @@ export default function PlaybookPage() {
                   </Item>
                   <Item>
                     <strong>Weekly ship:</strong> every Friday there is a
-                    working artifact in production, in review, or on the
-                    deploy queue. No monthly-status-update culture.
+                    piece of work live, in review, or ready to ship. No
+                    monthly status updates.
                   </Item>
                   <Item>
                     <strong>Named counterparts:</strong> every pod member has
@@ -163,46 +173,46 @@ export default function PlaybookPage() {
                 </List>
               </Section>
 
-              <Section id="stages" number="03" title="The four stages">
+              <Section id="stages" number="03" title="The Critical Four">
                 <P>
-                  Every engagement runs the same four stages. End-to-end is
-                  roughly six months. Longer engagements repeat the cycle
-                  against a second system.
+                  Every engagement runs the same four phases. The plan holds.
+                  The tools underneath change when a better one lands, without
+                  rewriting the plan.
                 </P>
                 <Stage
                   n="01"
-                  name="Diagnose"
-                  length="2 weeks"
-                  body="We map the marketing function. Where systems break, where AI lands, what to ship first. Deliverable is a written diagnosis and a scoped build plan. If the diagnosis says do not build, we do not build."
+                  name="Discover"
+                  length="Week 1-2"
+                  body="We audit the function, the stack and the market until we can draw the real picture. Function and stack audit, audience and competitor view, operating-model diagnosis. If the answer is do not build, we say so."
                 />
                 <Stage
                   n="02"
-                  name="Build"
-                  length="8 – 12 weeks"
-                  body="Embedded engineers build the system inside the client stack. Production-grade from day one, no scratch prototypes that need re-writing. First integration lands in week three."
+                  name="Define"
+                  length="Week 2-4"
+                  body="We write the brief, the measurement model and the build plan the CFO can read. Strategy and brief, measurement framework, prioritised build plan."
                 />
                 <Stage
                   n="03"
-                  name="Deploy"
-                  length="4 weeks"
-                  body="Wired into the retail media, CRM, brand workflows and creative pipelines the system needs to run against. Runs alongside the client team while the numbers stabilise."
+                  name="Design"
+                  length="Week 4-10"
+                  body="Creative, media, brand and the software, built together by a mixed pod inside your stack. Campaign and content, media plan and bidding systems, custom tooling and agents."
                 />
                 <Stage
                   n="04"
-                  name="Transfer"
-                  length="2 – 3 weeks"
-                  body="Client team takes ownership. Documentation, runbooks and named on-call rotation are handed over. We leave. The client owns the software, the operating knowledge and the roadmap."
+                  name="Deploy"
+                  length="Week 10 + ongoing"
+                  body="We ship it live, run it with you, then hand it over. Launch, operation alongside your team, training, documentation and IP transfer. The system stays yours."
                 />
               </Section>
 
               <Section id="different" number="04" title="What is different">
-                <P>Four things separate this from a normal consulting or SaaS engagement.</P>
+                <P>Four things separate this from a normal agency, consulting or SaaS engagement.</P>
                 <List>
                   <Item>
-                    <strong>Pilots that ship.</strong> We run pilots. What we
-                    do not run is pilots that never make it to production.
-                    Every pilot has a named deploy path and an owner at the
-                    client, agreed before it starts.
+                    <strong>Pilots that ship.</strong> We run pilots. We do
+                    not run pilots that never make it to market. Every pilot
+                    has a named launch path and an owner at the client,
+                    agreed before it starts.
                   </Item>
                   <Item>
                     <strong>No seat licenses.</strong> Fixed engagement fee.
@@ -210,15 +220,14 @@ export default function PlaybookPage() {
                     No per-user pricing trailing behind the work.
                   </Item>
                   <Item>
-                    <strong>Decks are working documents, not deliverables.</strong>
-                    They exist to align a room. The deliverable is running
-                    software.
+                    <strong>Decks are working documents, not deliverables.</strong>{" "}
+                    They exist to align a room. The deliverable is the work
+                    in market.
                   </Item>
                   <Item>
                     <strong>Integrate rather than replace.</strong> The
-                    system runs inside the platforms the team already uses.
-                    We do not ship another dashboard for the team to log
-                    into.
+                    work runs inside the platforms the team already uses. We
+                    do not ship another dashboard for the team to log into.
                   </Item>
                 </List>
               </Section>
@@ -273,7 +282,7 @@ export default function PlaybookPage() {
                   <Item>
                     <strong>Forty versions of one ad is still one ad.</strong>
                     Fatigue is not solved by cutdowns. Four reasons to buy is
-                    four experiments; forty aspect ratios is one experiment.
+                    four experiments. Forty aspect ratios is one experiment.
                     Diversity of idea beats diversity of format.
                   </Item>
                   <Item>
@@ -284,8 +293,8 @@ export default function PlaybookPage() {
                   </Item>
                   <Item>
                     <strong>Attribution is overrated. Watch the P&L.</strong>
-                    Last-click, MMM, MTA, incrementality tests: all useful,
-                    none of them decide the year. Cash into the business
+                    Last-click, MMM, MTA, incrementality tests. All useful.
+                    None of them decide the year. Cash into the business
                     minus cash out of it does. Trust the bank statement.
                   </Item>
                   <Item>
@@ -310,15 +319,15 @@ export default function PlaybookPage() {
                   Ad performance drops. Team responds by making twenty
                   cutdowns of the same idea. Two months in you have forty
                   files and no answer to what is or is not working. The
-                  problem is not effort; it is that forty executions of one
-                  concept is one experiment.
+                  problem is not effort. Forty executions of one concept is
+                  one experiment.
                 </P>
                 <P>
                   <strong>The distinction.</strong> Concept is the reason
                   someone should buy this. Execution is the way that reason
-                  gets shown. Swap aspect ratio, model, colour, music: that
-                  is execution. Swap the reason to buy (new benefit, new
-                  pain, new audience): that is concept.
+                  gets shown. Swap aspect ratio, model, colour or music and
+                  that is execution. Swap the reason to buy (new benefit,
+                  new pain, new audience) and that is concept.
                 </P>
                 <Steps>
                   <Item>
@@ -536,8 +545,8 @@ export default function PlaybookPage() {
 
               <Section id="bring" number="08" title="What the client needs to bring">
                 <P>
-                  Three things must be in place before we start. These are
-                  non-negotiable; without them the model does not work.
+                  Three things must be in place before we start. They are
+                  non-negotiable. Without them the model does not work.
                 </P>
                 <List>
                   <Item>
@@ -566,11 +575,10 @@ export default function PlaybookPage() {
                   runs on, not new ones.
                 </P>
                 <StackGroup title="Foundation models">
-                  Claude 4 / 5 family (primary via the Claude Partner Network);
-                  OpenAI GPT-5 / Sora; Google Gemini 2 / Imagen / Veo; xAI
-                  Grok; Meta Llama; open-weights (Mistral, Qwen, DeepSeek)
-                  where a workload needs local inference. Routing is per
-                  task, not per vendor.
+                  Claude (primary, via the Claude Partner Network). OpenAI,
+                  Google Gemini, xAI Grok, Meta Llama. Open-weights models
+                  (Mistral, Qwen, DeepSeek) where a workload needs local
+                  inference. Routing is per task, not per vendor.
                 </StackGroup>
                 <StackGroup title="Retail media">
                   Amazon Ads (Sponsored Products, Brands, Display, DSP,
@@ -639,7 +647,8 @@ export default function PlaybookPage() {
                 <List>
                   <Item>
                     <strong>Engagement fee, fixed scope.</strong> Priced
-                    against operational KPI improvement, not headcount.
+                    against the metric we move, not headcount. Treated like a
+                    capital investment, with a return the CFO can track.
                   </Item>
                   <Item>
                     <strong>No perpetual licenses.</strong> Client owns the
@@ -659,9 +668,9 @@ export default function PlaybookPage() {
 
               <Section id="contact" number="11" title="Contact">
                 <P>
-                  If you want us to look at the shape of your marketing
-                  function, the fastest route is the contact form on the
-                  main site: <Link href="/" className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors">2pt.ai</Link>.
+                  Bring us the brief. The fastest route is the contact form
+                  on the main site,{" "}
+                  <Link href="/" className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors">2pt.ai</Link>.
                   Otherwise email{" "}
                   <a
                     href="mailto:info@twopointtechnologies.com"
@@ -671,12 +680,19 @@ export default function PlaybookPage() {
                   </a>.
                 </P>
                 <P>
-                  Selected case studies live at{" "}
+                  The work lives at{" "}
                   <Link
                     href="/work"
                     className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors"
                   >
                     /work
+                  </Link>
+                  , the studio at{" "}
+                  <Link
+                    href="/studio"
+                    className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors"
+                  >
+                    /studio
                   </Link>
                   , FAQ at{" "}
                   <Link
@@ -698,7 +714,7 @@ export default function PlaybookPage() {
 
               {/* Colophon */}
               <footer className="mt-24 pt-8 border-t border-[var(--2pt-black)]/10 text-[10px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/40 flex flex-wrap items-center justify-between gap-3">
-                <span>Two Point Technologies · MMXXVI</span>
+                <span>Two Point Technologies · New York + London since 2017</span>
                 <span>Private · not for distribution</span>
               </footer>
             </article>
@@ -710,6 +726,38 @@ export default function PlaybookPage() {
 }
 
 // ── section primitives ─────────────────────────────────────────────
+
+const DISCIPLINES = [
+  { name: "Strategy", lead: "The plan to take a product from zero to 100." },
+  { name: "Creative", lead: "Campaigns, content and the systems to ship them at pace." },
+  { name: "Media & Performance", lead: "Retail, paid and AI search. Planned and bid together." },
+  { name: "Brand", lead: "Voice, compliance and localisation at volume." },
+  { name: "Customer intelligence", lead: "The customer view the leadership team actually uses." },
+  { name: "Technology", lead: "The integrations and agents that make the rest real." },
+]
+
+function Disciplines() {
+  return (
+    <ol className="border-t border-[var(--2pt-black)]/10">
+      {DISCIPLINES.map((d, i) => (
+        <li
+          key={d.name}
+          className="grid grid-cols-[28px_1fr] md:grid-cols-[28px_200px_1fr] gap-x-4 gap-y-1 py-3.5 border-b border-[var(--2pt-black)]/10"
+        >
+          <span className="text-[10px] font-mono tabular-nums text-[var(--2pt-green)] pt-1">
+            {(i + 1).toString().padStart(2, "0")}
+          </span>
+          <span className="text-[15px] md:text-[16px] font-semibold tracking-[-0.01em] text-[var(--2pt-black)]">
+            {d.name}
+          </span>
+          <span className="col-start-2 md:col-start-3 text-[14px] md:text-[15px] leading-[1.55] text-[var(--2pt-black)]/70">
+            {d.lead}
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 function Section({
   id,
@@ -730,7 +778,7 @@ function Section({
     >
       <div className="flex items-baseline gap-3 mb-4">
         <span className="text-[10px] font-mono tracking-[0.28em] tabular-nums text-[var(--2pt-green)]">
-          — {number}
+          {number}
         </span>
       </div>
       <h2
