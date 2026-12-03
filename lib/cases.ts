@@ -78,6 +78,8 @@ export type CaseStudy = {
   siteScroll?: {
     href: string
     host: string
+    title: string
+    caption: string
     pages: [SiteScrollPage, SiteScrollPage]
   }
   /** Soft-delete switch. Defaults to true. */
@@ -122,6 +124,24 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/yamaha/yamaha-saxophone.jpg",
     imagePosition: "60% center",
     secondaryImageSrc: "/images/work/yamaha/yamaha-piano-keys.jpg",
+    siteScroll: {
+      href: "https://online.music-school.yamaha.com/ja",
+      host: "online.music-school.yamaha.com",
+      title: "Live in Japan.",
+      caption: "The Japanese school, homepage to teachers, recorded from the site in market today.",
+      pages: [
+        {
+          src: "/images/work/yamaha/yamaha-jp-scroll-home.webp",
+          path: "/ja/",
+          alt: "Yamaha Music School Online Japanese homepage",
+        },
+        {
+          src: "/images/work/yamaha/yamaha-jp-scroll-teachers.webp",
+          path: "/ja/teachers",
+          alt: "Yamaha Music School Online Japanese teachers page, Yamaha-certified instructors",
+        },
+      ],
+    },
   },
   {
     slug: "harken-sweets",
@@ -360,6 +380,8 @@ const ALL_CASES: CaseStudy[] = [
     siteScroll: {
       href: "https://www.declarationpartners.com",
       host: "declarationpartners.com",
+      title: "The front door, live.",
+      caption: "Homepage to portfolio, recorded from the site in market today.",
       pages: [
         {
           src: "/images/work/declaration-partners/declaration-scroll-home.webp",
