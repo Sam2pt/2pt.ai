@@ -103,6 +103,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "violet",
     primitive: "mesh",
     imageSrc: "/images/yamaha-genos2-studio.png",
+    videoSrc: "/videos/work/yamaha/yamaha-moment.mp4",
     secondaryImageSrc: "/images/work/yamaha/yamaha-mopiano.png",
   },
   {
@@ -249,6 +250,7 @@ const ALL_CASES: CaseStudy[] = [
     // the viewport crop well with the subject in the lower third.
     imageSrc: "/images/work/pedigree/pedigree-johannes-1.jpg",
     imagePosition: "center 55%",
+    videoSrc: "/videos/work/pedigree/pedigree-johannes.mp4",
     secondaryImageSrc: "/images/work/pedigree/pedigree-ecosystem.png",
   },
   {
