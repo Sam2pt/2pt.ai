@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { PosterTile } from "@/components/ui/poster-tile"
+import { InteractiveCaseTile } from "@/components/ui/interactive-case-tile"
 import { FEATURED_CASES } from "@/lib/cases"
 
 /**
@@ -47,33 +47,15 @@ export function WorkPreview() {
           </Link>
         </div>
 
-        {/* 3-tile grid */}
+        {/* 3-tile grid — interactive */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
           {cases.map((c, i) => (
-            <Link
+            <InteractiveCaseTile
               key={c.slug}
-              href={`/work/${c.slug}`}
-              className="group block"
-              aria-label={`Open the ${c.client} case study`}
-            >
-              <PosterTile
-                accent={c.accent}
-                primitive={c.primitive}
-                aspect="4/5"
-                index={(i + 1).toString().padStart(2, "0")}
-                imageSrc={c.imageSrc}
-                imageAlt={c.client}
-                className="transition-transform duration-[900ms] group-hover:scale-[1.01]"
-              />
-              <div className="mt-6">
-                <p className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/45 mb-2">
-                  {c.sector}
-                </p>
-                <h3 className="text-[20px] md:text-[24px] font-medium tracking-[-0.025em] leading-[1.15] text-[var(--2pt-black)] group-hover:text-[var(--2pt-green)] transition-colors duration-500 [text-wrap:balance]">
-                  {c.client}. {c.title}
-                </h3>
-              </div>
-            </Link>
+              case={c}
+              index={(i + 1).toString().padStart(2, "0")}
+              size="small"
+            />
           ))}
         </div>
       </div>

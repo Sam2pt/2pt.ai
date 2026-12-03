@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Grain } from "@/components/ui/grain"
 import { ContactModal } from "@/components/ui/contact-modal"
+import { CursorGlow } from "@/components/ui/cursor-glow"
 import { FAQ } from "@/lib/faq"
 import { GLOSSARY } from "@/lib/glossary"
 import "./globals.css"
@@ -716,6 +717,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
         <Grain />
+        <CursorGlow />
         {children}
         <ContactModal />
         <Analytics />

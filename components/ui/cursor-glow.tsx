@@ -1,104 +1,73 @@
 "use client"
 
-import { useEffect, useState, useCallback } from "react"
+import { useEffect, useRef, useState } from "react"
+
+/**
+ * CursorGlow — global signature element. A soft green halo that trails
+ * the pointer across the viewport, lerping toward the mouse each frame
+ * so it reads organic rather than snappy. Disabled for touch devices
+ * and when the user has reduced-motion preferences. Blend mode is
+ * screen so it adds light rather than opaquing content.
+ */
 
 export function CursorGlow() {
-  const [position, setPosition] = useState({ x: 0, y: 0 })
-  const [isPointer, setIsPointer] = useState(false)
-  const [isHidden, setIsHidden] = useState(true)
-  const [isClicking, setIsClicking] = useState(false)
-
-  const updatePosition = useCallback((e: MouseEvent) => {
-    setPosition({ x: e.clientX, y: e.clientY })
-    setIsHidden(false)
-
-    const target = e.target as HTMLElement
-    const isPointerElement =
-      window.getComputedStyle(target).cursor === "pointer" ||
-      target.tagName === "A" ||
-      target.tagName === "BUTTON" ||
-      target.closest("a") ||
-      target.closest("button")
-    setIsPointer(!!isPointerElement)
-  }, [])
+  const ref = useRef<HTMLDivElement>(null)
+  const [enabled, setEnabled] = useState(true)
 
   useEffect(() => {
-    const onDown = () => setIsClicking(true)
-    const onUp = () => setIsClicking(false)
-    const onLeave = () => setIsHidden(true)
-    const onEnter = () => setIsHidden(false)
-
-    window.addEventListener("mousemove", updatePosition)
-    window.addEventListener("mousedown", onDown)
-    window.addEventListener("mouseup", onUp)
-    window.addEventListener("mouseleave", onLeave)
-    window.addEventListener("mouseenter", onEnter)
-
-    return () => {
-      window.removeEventListener("mousemove", updatePosition)
-      window.removeEventListener("mousedown", onDown)
-      window.removeEventListener("mouseup", onUp)
-      window.removeEventListener("mouseleave", onLeave)
-      window.removeEventListener("mouseenter", onEnter)
+    const isTouch =
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (isTouch || prefersReduced) {
+      setEnabled(false)
+      return
     }
-  }, [updatePosition])
 
-  if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
-    return null
-  }
+    const el = ref.current
+    if (!el) return
+
+    let targetX = window.innerWidth / 2
+    let targetY = window.innerHeight / 2
+    let currentX = targetX
+    let currentY = targetY
+    let rafId = 0
+
+    const onMove = (e: MouseEvent) => {
+      targetX = e.clientX
+      targetY = e.clientY
+    }
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.12
+      currentY += (targetY - currentY) * 0.12
+      el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`
+      rafId = requestAnimationFrame(tick)
+    }
+
+    window.addEventListener("mousemove", onMove, { passive: true })
+    rafId = requestAnimationFrame(tick)
+    return () => {
+      window.removeEventListener("mousemove", onMove)
+      cancelAnimationFrame(rafId)
+    }
+  }, [])
+
+  if (!enabled) return null
 
   return (
-    <>
-      {/* Main dot — black, small, slightly bigger over interactive elements */}
-      <div
-        className="fixed pointer-events-none z-[9999]"
-        style={{
-          left: position.x,
-          top: position.y,
-          transform: `translate(-50%, -50%) scale(${
-            isClicking ? 0.75 : isPointer ? 1.6 : 1
-          })`,
-          opacity: isHidden ? 0 : 1,
-          transition:
-            "transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease",
-        }}
-      >
-        <div
-          className="w-2.5 h-2.5 rounded-full bg-[var(--2pt-black)]"
-          style={{
-            boxShadow: isPointer
-              ? "0 0 18px 4px rgba(10, 10, 10, 0.18)"
-              : "0 0 10px 2px rgba(10, 10, 10, 0.1)",
-          }}
-        />
-      </div>
-
-      {/* Trailing halo — green brand glow with smooth lerp damping.
-          The dot leads sharp, the halo trails soft. Reads as a deliberate
-          brand moment, not generic cursor decoration. */}
-      <div
-        className="fixed pointer-events-none z-[9998]"
-        style={{
-          left: position.x,
-          top: position.y,
-          transform: "translate(-50%, -50%)",
-          opacity: isHidden ? 0 : isPointer ? 0.9 : 0.6,
-          transition:
-            "left 0.55s cubic-bezier(0.16, 1, 0.3, 1), top 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease",
-        }}
-      >
-        <div
-          className="rounded-full"
-          style={{
-            width: isPointer ? 120 : 80,
-            height: isPointer ? 120 : 80,
-            transition: "width 0.4s ease, height 0.4s ease",
-            background:
-              "radial-gradient(circle, rgba(74, 222, 128, 0.22) 0%, rgba(74, 222, 128, 0.08) 35%, transparent 70%)",
-            filter: "blur(2px)",
-          }}
-        />
-      </div>
-    </>
+    <div
+      ref={ref}
+      aria-hidden
+      className="fixed top-0 left-0 w-[520px] h-[520px] pointer-events-none z-[9999]"
+      style={{
+        background:
+          "radial-gradient(circle, rgba(74,222,128,0.14) 0%, rgba(74,222,128,0.06) 30%, transparent 65%)",
+        mixBlendMode: "screen",
+        willChange: "transform",
+      }}
+    />
   )
 }

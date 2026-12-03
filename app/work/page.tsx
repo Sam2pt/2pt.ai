@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
-import { PosterTile } from "@/components/ui/poster-tile"
+import { InteractiveCaseTile } from "@/components/ui/interactive-case-tile"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { CASES } from "@/lib/cases"
 
@@ -63,10 +63,10 @@ export default function WorkIndexPage() {
             </h1>
           </header>
 
-          {/* Featured grid — 2 per row at desktop, oversized */}
+          {/* Featured grid — 2 per row at desktop, oversized, interactive */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 mb-20 md:mb-28">
             {featured.map((c, i) => (
-              <CaseGridItem
+              <InteractiveCaseTile
                 key={c.slug}
                 case={c}
                 index={(i + 1).toString().padStart(2, "0")}
@@ -85,7 +85,7 @@ export default function WorkIndexPage() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-20 md:mb-28">
                 {rest.map((c, i) => (
-                  <CaseGridItem
+                  <InteractiveCaseTile
                     key={c.slug}
                     case={c}
                     index={(featured.length + i + 1).toString().padStart(2, "0")}
@@ -141,59 +141,3 @@ export default function WorkIndexPage() {
   )
 }
 
-function CaseGridItem({
-  case: c,
-  index,
-  size,
-}: {
-  case: (typeof CASES)[number]
-  index: string
-  size: "large" | "small"
-}) {
-  const aspect = size === "large" ? "5/4" : "4/5"
-  return (
-    <Link
-      href={`/work/${c.slug}`}
-      className="group block"
-      aria-label={`Open the ${c.client} case study`}
-    >
-      <PosterTile
-        accent={c.accent}
-        primitive={c.primitive}
-        aspect={aspect}
-        index={index}
-        imageSrc={c.imageSrc}
-        imageAlt={c.client}
-        className="transition-transform duration-[900ms] group-hover:scale-[1.01]"
-      />
-      <div
-        className={`mt-${size === "large" ? "6" : "5"} grid grid-cols-12 gap-4 items-baseline`}
-      >
-        <div className={size === "large" ? "col-span-8" : "col-span-9"}>
-          <p className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/45 mb-2">
-            {c.sector}
-          </p>
-          <h3
-            className={`${
-              size === "large"
-                ? "text-[22px] md:text-[28px]"
-                : "text-[18px] md:text-[20px]"
-            } font-medium tracking-[-0.02em] leading-[1.15] text-[var(--2pt-black)] [text-wrap:balance]`}
-          >
-            {c.client}
-            <span className="text-[var(--2pt-black)]/40"> — {c.title}</span>
-          </h3>
-        </div>
-        <div
-          className={`${
-            size === "large" ? "col-span-4" : "col-span-3"
-          } flex justify-end`}
-        >
-          <span className="text-[10px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40">
-            {c.year}
-          </span>
-        </div>
-      </div>
-    </Link>
-  )
-}
