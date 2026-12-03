@@ -32,10 +32,10 @@ const SITE_NAME = "2PT"
 const ORG_NAME = "Two Point Technologies"
 const TAGLINE = "The integrated innovation studio for market activation."
 const SUMMARY =
-  "Two Point Technologies is an AI consultancy for marketing departments. We work alongside the CMO office on AI strategy, implementation and operation inside enterprise marketing functions. Forward-deployed pods of AI engineers, marketing specialists and data engineers sit inside the client stack. The client owns the system."
+  "Two Point Technologies is the integrated innovation studio for market activation. We take marketing from brief to in-market: strategy, creative, media and the software underneath. Forward-deployed pods of marketers, AI engineers and data engineers sit inside the client's stack. The client owns the system."
 // Kept under 158 chars so it renders whole in Google snippets and social cards.
 const SHORT_SUMMARY =
-  "The AI consultancy for marketing departments. Strategy, implementation and operation of AI inside enterprise marketing functions. The client owns the system."
+  "The integrated innovation studio for market activation. Brief to in-market: strategy, creative, media and the software underneath. Owned by you."
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Metadata — comprehensive, market-leading. Includes title template, OG,
@@ -53,19 +53,24 @@ export const metadata: Metadata = {
   generator: "Next.js",
   referrer: "origin-when-cross-origin",
   keywords: [
+    // Positioning
+    "integrated innovation studio",
+    "market activation studio",
+    "market activation agency",
+    "marketing innovation studio",
+    "marketing activation agency",
+    "go-to-market studio",
+    "brief-to-in-market agency",
     // Service category
     "AI consultancy for marketing",
     "AI consultancy for marketing departments",
     "marketing AI consultancy",
     "AI strategy for marketing",
     "AI implementation for marketing",
-    "AI deployment for marketing",
-    "AI adoption for marketing",
     "enterprise AI for marketing",
     "AI consultancy for CMO office",
     "custom AI for marketing",
     "managed AI services for marketing",
-    "AI integration for marketing",
     "AI operating model for marketing",
     // Delivery model
     "forward-deployed AI engineers",
@@ -73,10 +78,9 @@ export const metadata: Metadata = {
     "production AI for marketing",
     "AI engineering firm",
     "embedded AI pods",
-    // What we solve
+    // Disciplines
     "retail media optimisation",
     "agentic AI for marketing",
-    "marketing efficiency AI",
     "creative scoring AI",
     "brand compliance AI",
     "AI for retail media",
@@ -86,6 +90,7 @@ export const metadata: Metadata = {
     "GEO for marketing",
     "AI search visibility",
     "Claude for marketing",
+    "Claude Partner Network agency",
   ],
   authors: [{ name: ORG_NAME, url: SITE_URL }],
   creator: ORG_NAME,

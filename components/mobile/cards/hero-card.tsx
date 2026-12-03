@@ -97,50 +97,33 @@ export function HeroCard({ index }: { index: number }) {
         <span className="text-[var(--2pt-white)]/45">2pt · vol I</span>
       </div>
 
-      {/* Anthropic partner credibility chip — sits just under the masthead
-          strip so it lands in the first viewport beat. */}
-      <div className="relative z-10 mt-5 px-6">
+      {/* Headline — matches the desktop positioning. */}
+      <div className="relative z-10 mt-10 px-6">
+        <h1 className="text-[34px] font-semibold tracking-[-0.035em] leading-[1.02] text-[var(--2pt-white)] [text-wrap:balance]">
+          The integrated innovation studio for{" "}
+          <span className="text-[var(--2pt-green)]">market activation.</span>
+        </h1>
+        <p className="mt-5 text-[15px] leading-[1.4] text-[var(--2pt-white)]/80 font-medium [text-wrap:pretty]">
+          We take marketing from brief to in-market. Treat it like a capital
+          investment. <span className="text-[var(--2pt-green)]">Owned by you.</span>
+        </p>
+      </div>
+
+      {/* Credentials — smaller inline row */}
+      <div className="relative z-10 mt-6 px-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[9px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-white)]/65">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-1 h-1 rounded-full bg-[var(--2pt-green)]" />
+          <span className="text-[var(--2pt-white)]/80">New York + London</span>
+        </span>
+        <span className="h-2 w-px bg-[var(--2pt-white)]/20" />
         <a
           href="https://www.anthropic.com/partners"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--2pt-white)]/15 bg-[var(--2pt-white)]/[0.04] backdrop-blur-sm"
+          className="text-[var(--2pt-white)]/80"
         >
-          <span className="w-1 h-1 rounded-full bg-[var(--2pt-green)]" />
-          <span className="text-[9px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-white)]/75">
-            Anthropic Partner
-          </span>
+          Claude Partner Network
         </a>
-      </div>
-
-      {/* Headline */}
-      <div className="relative z-10 mt-14 px-6">
-        <div className="text-[10px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-white)]/45 mb-7">
-          Runtime report
-        </div>
-        <h1 className="text-[36px] font-semibold tracking-[-0.04em] leading-[1.0] text-[#fff]!">
-          {["The", "agency", "built"].map((w, i, arr) => (
-            <span
-              key={i}
-              className="inline-block"
-              
-            >
-              {w}
-              {i < arr.length - 1 ? " " : ""}
-            </span>
-          ))}
-          <br />
-          {["for", "the", "AI", "era."].map((w, i, arr) => (
-            <span
-              key={i}
-              className="inline-block text-[var(--2pt-green)]"
-              
-            >
-              {w}
-              {i < arr.length - 1 ? " " : ""}
-            </span>
-          ))}
-        </h1>
       </div>
 
       {/* Swipe-up cue */}

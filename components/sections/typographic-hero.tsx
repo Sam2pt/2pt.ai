@@ -153,16 +153,18 @@ export function TypographicHero() {
 
           <a
             href="https://www.anthropic.com/partners"
-            className="group inline-flex items-center gap-2.5 hover:text-[var(--2pt-white)] transition-colors duration-500"
+            className="group inline-flex items-center gap-2 hover:text-[var(--2pt-white)] transition-colors duration-500"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://favicone.com/anthropic.com?s=64"
-              alt="Anthropic"
-              className="h-4 w-4"
-              style={{ filter: "brightness(0) invert(1)" }}
-            />
+            {/* Anthropic mark — a small typographic A, no raster logo */}
+            <span
+              aria-hidden
+              className="inline-flex items-center justify-center w-4 h-4 border border-[var(--2pt-white)]/40 text-[9px] font-semibold tracking-normal text-[var(--2pt-white)]/85 rounded-[1px]"
+              style={{ fontFamily: "var(--font-sans)" }}
+            >
+              A
+            </span>
             <span className="text-[var(--2pt-white)]/85">Anthropic</span>
+            <span className="text-[var(--2pt-white)]/30">·</span>
             <span className="text-[var(--2pt-white)]/55">Claude Partner Network</span>
           </a>
 
