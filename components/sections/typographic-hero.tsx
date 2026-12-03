@@ -2,6 +2,8 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { SERVICES } from "@/lib/services"
+import { TONES, type ToneName } from "@/lib/palette"
 
 // Set in type rather than logos: favicon services return square app icons
 // with opaque backgrounds, which collapse to white blocks on the dark hero.
@@ -31,6 +33,42 @@ const BRANDS = [
   "Jolly Pets",
   "Declaration Partners",
 ]
+
+// The six disciplines the headline's "integrated" refers to, one tone each.
+const DISCIPLINE_TONES: Record<string, ToneName> = {
+  strategy: "cobaltPink",
+  creative: "pinkTomato",
+  media: "aubergineLime",
+  brand: "chartreusePlum",
+  "customer-intelligence": "forestMint",
+  technology: "butterCobalt",
+}
+
+function DisciplineTile({ slug, index, name, tagline }: { slug: string; index: string; name: string; tagline: string }) {
+  const t = TONES[DISCIPLINE_TONES[slug] ?? "aubergineLime"]
+  return (
+    <Link
+      href={`/services/${slug}`}
+      className="group flex flex-col justify-between gap-6 p-4 md:p-5 min-h-[132px] md:min-h-[156px] transition-transform duration-500 hover:-translate-y-1"
+      style={{ backgroundColor: t.bg, color: t.ink }}
+    >
+      <div className="flex items-start justify-between text-[10px] font-mono tracking-[0.22em] uppercase opacity-75">
+        <span className="tabular-nums">{index}</span>
+        <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          ↗
+        </span>
+      </div>
+      <div>
+        <div className="font-semibold tracking-[-0.025em] leading-[1.05] text-[19px] md:text-[22px] [text-wrap:balance]">
+          {name}
+        </div>
+        <div className="mt-2 text-[12px] md:text-[13px] leading-[1.4] opacity-80 [text-wrap:pretty]">
+          {tagline}
+        </div>
+      </div>
+    </Link>
+  )
+}
 
 function useClock(tz: string) {
   const [v, setV] = useState("··:··")
@@ -130,7 +168,13 @@ export function TypographicHero() {
           </Link>
         </div>
 
-        <div className="mt-20 md:mt-28 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">
+        <div className="mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2 md:gap-3">
+          {SERVICES.map((svc) => (
+            <DisciplineTile key={svc.slug} slug={svc.slug} index={svc.index} name={svc.name} tagline={svc.tagline} />
+          ))}
+        </div>
+
+        <div className="mt-16 md:mt-20 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">
           <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-5">
             Clients include
           </p>

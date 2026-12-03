@@ -194,7 +194,7 @@ export const SERVICES: Service[] = [
         body: "A leadership view the exec team actually opens. Boring on purpose. Numbers that move.",
       },
     ],
-    cases: ["declaration-partners", "barker-beds"],
+    cases: ["barker-beds"],
     accent: "violet",
   },
   {
