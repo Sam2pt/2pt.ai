@@ -27,6 +27,14 @@ export const TONES = {
   kyndrylRed: { bg: "#FF462D", ink: "#1C0904" },
   // Accenture purple with white ink (5.3:1).
   accentureViolet: { bg: "#A100FF", ink: "#FFFFFF" },
+  // Fielden cream with whisky brown ink.
+  creamWhisky: { bg: "#F1E6CF", ink: "#6B3A12" },
+  // proSapient midnight with cyan ink.
+  midnightCyan: { bg: "#071C2C", ink: "#59E1FF" },
+  // Motive report grey with gold ink.
+  paperGold: { bg: "#ECE9E2", ink: "#7A5A00" },
+  // Shandy Shack mint with coral-brick ink.
+  mintCoral: { bg: "#9FD3C7", ink: "#7A2318" },
 } satisfies Record<string, Tone>
 
 export type ToneName = keyof typeof TONES

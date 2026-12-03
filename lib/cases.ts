@@ -612,6 +612,161 @@ const ALL_CASES: CaseStudy[] = [
     logo: { src: "/brand/clients/accenture-logo-black.png", width: 1760, height: 466 },
   },
   {
+    slug: "fielden",
+    industry: "Food & drink",
+    client: "Fielden",
+    sector: "Spirits · Whisky launch",
+    year: "2024-2025",
+    title: "Launching a new whisky to 5,610 sign-ups in a month.",
+    lead:
+      "Paid media launch for a regenerative-farming whisky brand with a tiny starting database.",
+    challenge:
+      "A new whisky with a new name, new design and one hero product. A small customer database. Limited sales through digital. The brief had three jobs: build awareness, grow a direct community, and drive online purchase toward ambitious first-year targets.",
+    approach:
+      "A year-long paid media launch across Meta, Google and Amazon, run from a live dashboard. Awareness and lead gen launched together in May. Two audiences tested side by side: Urban Trendsetters and Whisky Connoisseurs. Every month we tested the story, from How We Farm films to Regenerative Farming carousels, and fed weekly insight back into the creative. Bold statics with a clear offer beat video for sign-ups.",
+    services: ["Strategy", "Media", "Customer intelligence"],
+    // Box: SOW 1452161884360; 5,610 leads at £0.81 CPL (= $1.02 at ~1.26) 1631856923033; 1.4M impressions in 11 days 1550180379802.
+    metrics: [
+      { value: "5,610", label: "Leads from the launch lead gen campaign" },
+      { value: "1.4M", label: "Impressions in the first 11 days" },
+      { value: "$1.02", label: "Cost per lead, launch month" },
+    ],
+    deliverables: [
+      "Paid media strategy, channel plan and KPI forecast",
+      "Meta, Google and Amazon campaign build and management",
+      "Real-time performance dashboard",
+      "Monthly creative and audience testing with weekly insight emails",
+      "Lead gen system for the brand’s direct community",
+    ],
+    tools: ["Strategy", "Media"],
+    featured: false,
+    accent: "amber",
+    primitive: "contour",
+    slideLayout: "split",
+    imageSrc: "/images/work/fielden/fielden-hero.jpg",
+    imagePosition: "40% center",
+    secondaryImageSrc: "/images/work/fielden/fielden-ad-movement.jpg",
+  },
+  {
+    slug: "prosapient",
+    industry: "Technology & finance",
+    client: "proSapient",
+    sector: "Expert networks · Private markets",
+    year: "2026",
+    title: "A 90-second vision film for private markets, in 16 days.",
+    lead:
+      "An animated vision film that turns an AI roadmap into a story private equity buys.",
+    challenge:
+      "proSapient is a tech-led expert network for private equity. It had a bold product vision: AI that captures expert knowledge at scale and surfaces deals early. It needed that future told to senior investors, live on stage at a technology showcase, in under two minutes. Concept, not UI. AI-powered, but clearly human in the loop.",
+    approach:
+      "We wrote it like an editorial, not an ad. Five acts in 90 seconds: the problem, the dataset, early signal detection, queryable intelligence, instant access to experts. Premium, minimal, modern AI rather than sci-fi. Script, storyboard and two edits ran on fixed daily milestones with live review calls, a professional voiceover and delivery in every ratio. Kickoff to final film took 16 days.",
+    services: ["Strategy", "Creative"],
+    // Box: SOW 2124516387845 (kickoff 4 Feb, final 20 Feb 2026, review calls 9, 12, 17, 19 Feb); script 2130446569896 (90s, five acts). proSapient's own revenue and client figures are theirs: never shown.
+    metrics: [
+      { value: "16 days", label: "Kickoff to final film" },
+      { value: "90s", label: "Vision film, five acts" },
+      { value: "4", label: "Review calls, script to final" },
+    ],
+    deliverables: [
+      "Script refinement into a five-act, 90-second narrative",
+      "Storyboard and visual direction: premium, minimal, modern AI",
+      "Animated vision film with professional voiceover",
+      "Final film in all ratios, with and without captions",
+    ],
+    tools: ["Strategy", "Creative"],
+    featured: false,
+    accent: "violet",
+    primitive: "orb",
+    slideLayout: "split",
+    imageSrc: "/images/work/prosapient/prosapient-framestill.jpg",
+    imagePosition: "center",
+    // Cuts from our film (Box 2142060714282), 360p preview.
+    reel: {
+      aspect: "16/9",
+      eyebrow: "The film",
+      title: "Five acts in ninety seconds.",
+      caption: "Cuts from the vision film, from the problem to instant access to experts.",
+      clips: [
+        { src: "/videos/work/prosapient/prosapient-the-problem.mp4", poster: "/videos/work/prosapient/prosapient-the-problem.jpg", label: "The problem" },
+        { src: "/videos/work/prosapient/prosapient-signal.mp4", poster: "/videos/work/prosapient/prosapient-signal.jpg", label: "Early signal" },
+        { src: "/videos/work/prosapient/prosapient-intelligence.mp4", poster: "/videos/work/prosapient/prosapient-intelligence.jpg", label: "Queryable intelligence" },
+        { src: "/videos/work/prosapient/prosapient-experts.mp4", poster: "/videos/work/prosapient/prosapient-experts.jpg", label: "Instant access to experts" },
+      ],
+    },
+  },
+  {
+    slug: "motive-partners",
+    industry: "Technology & finance",
+    client: "Motive Partners",
+    sector: "Private equity · Financial technology",
+    year: "2019-2022",
+    title: "One partner for a fintech investor’s whole story.",
+    lead:
+      "Research reports, films, website and careers for a specialist fintech investment firm.",
+    challenge:
+      "Motive Partners invests in and builds financial technology companies. Its thinking lived in decks and long reports. Its website no longer matched the business it had become. It needed one creative and digital partner who could turn research into publications, explain new ventures on film, and rebuild the front door on a modern stack.",
+    approach:
+      "We started with Motive Labs research, designing the reports that carried the firm’s thinking on banking, payments and insurance. Then film: an intro for Motive Create and an AGM video. Then the website, a five-phase, 16-week build from moodboard to migration, with keyword analysis, SEO across every page and an SEM plan. Careers and a newsletter followed.",
+    services: ["Strategy", "Creative", "Technology", "SEO"],
+    // Box: website SOW 904797935277 (5 phases, 16 weeks); report layouts 711398330340, 711397744498; Motive Create film 861272687305; careers SOW 958379182665; 2019 (711400934381) to Nov 2022 (1072716044190). Dashboards unconfirmed: not counted.
+    metrics: [
+      { value: "16 weeks", label: "Website and SEO, moodboard to migration" },
+      { value: "6", label: "Workstreams, from research to recruitment" },
+      { value: "3+ years", label: "As Motive’s creative and digital partner" },
+    ],
+    deliverables: [
+      "Motive Labs research report design: banking, payments and insurance",
+      "Motive Create intro film and AGM video",
+      "Website design, build and migration on a modern stack",
+      "Keyword analysis, on-page SEO and SEM strategy",
+      "Careers site and newsletter",
+    ],
+    tools: ["Strategy", "Creative", "Technology", "SEO"],
+    featured: false,
+    accent: "slate",
+    primitive: "contour",
+    slideLayout: "split",
+    imageSrc: "/images/work/motive-partners/motive-report-charts.jpg",
+    imagePosition: "center",
+    secondaryImageSrc: "/images/work/motive-partners/motive-report-cover.jpg",
+  },
+  {
+    slug: "shandy-shack",
+    industry: "Food & drink",
+    client: "Shandy Shack",
+    sector: "Mid-strength beer · Challenger brand",
+    year: "2020-2023",
+    title: "Retail media for a challenger beer, before SHS bought it.",
+    lead:
+      "Brand exploration, social training and retail media for the mid-strength beer SHS Drinks went on to buy.",
+    challenge:
+      "A young mid-strength beer brand up against the big lagers. It needed a look that stood out on shelf, a voice for social, and a way to win the moment people actually shop. Sainsbury’s search did not even show the brand for the word shandy.",
+    approach:
+      "We explored the identity, labels and packaging. We trained the team on TikTok. Then we used the brand as a test bed for Sainsbury’s retail media through Nectar360: search, cross-sell, below-grid and checkout placements, run side by side. We fixed the search gap so Shandy Shack showed for shandy, found which flavours converted, and wrote the playbook on where retail media pays.",
+    services: ["Creative", "Media", "Customer intelligence"],
+    // Acquisition by SHS Drinks announced 5 Dec 2024, terms undisclosed (just-drinks.com, foodmanufacture.co.uk, thegrocer.co.uk). We don't claim we caused it. Box 1351604814425: 819,763 impressions, record daily sales via Check Out Before You Go. Identity work 2020 was exploration (Box 711753376908).
+    metrics: [
+      { value: "Acquired", label: "By SHS Drinks, owner of WKD and Shloer" },
+      { value: "820k", label: "Sainsbury’s retail media impressions in two months" },
+      { value: "Record", label: "Daily sales via the Nectar360 checkout placement" },
+    ],
+    deliverables: [
+      "Identity, label and packaging exploration",
+      "TikTok best-practice training for the team",
+      "Sainsbury’s retail media test across six placements",
+      "Search-term fix so the brand ranked for shandy",
+      "Retail media playbook: where it pays, where it does not",
+    ],
+    tools: ["Creative", "Media"],
+    featured: false,
+    accent: "amber",
+    primitive: "wedge",
+    slideLayout: "split",
+    imageSrc: "/images/work/shandy-shack/shandy-label.jpg",
+    imagePosition: "center",
+    secondaryImageSrc: "/images/work/shandy-shack/shandy-shirt.jpg",
+  },
+  {
     slug: "yazoo",
     industry: "Food & drink",
     client: "Yazoo",

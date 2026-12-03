@@ -15,6 +15,10 @@ const CASE_TONE_NAMES: Record<string, ToneName> = {
   this: "skyChocolate",
   kyndryl: "kyndrylRed",
   accenture: "accentureViolet",
+  fielden: "creamWhisky",
+  prosapient: "midnightCyan",
+  "motive-partners": "paperGold",
+  "shandy-shack": "mintCoral",
 }
 
 const SERVICE_TONE_NAMES: Record<string, ToneName> = {
