@@ -49,10 +49,10 @@
      Black bumped slightly darker for extra punch against the brighter base. */
   /* Accent comes from the palette now (cobalt / pink pair). The
      --2pt-green name is kept as an alias for any legacy rule. */
-  --2pt-accent: #2433E0;
-  --2pt-accent-soft: #FFD1E8;
+  --2pt-accent: #E5233C;
+  --2pt-accent-soft: #FF9AA5;
   --2pt-green: var(--2pt-accent);
-  --2pt-green-glow: rgba(36, 51, 224, 0.35);
+  --2pt-green-glow: rgba(229, 35, 60, 0.35);
   --2pt-black: #050505;
   --2pt-white: #FFFFFF;
   --2pt-gray: #71717A;
@@ -300,10 +300,10 @@ a:focus-visible {
 
 @keyframes glow-pulse {
   0%, 100% {
-    box-shadow: 0 0 20px 0 rgba(36, 51, 224, 0.4);
+    box-shadow: 0 0 20px 0 rgba(229, 35, 60, 0.4);
   }
   50% {
-    box-shadow: 0 0 40px 10px rgba(36, 51, 224, 0.4);
+    box-shadow: 0 0 40px 10px rgba(229, 35, 60, 0.4);
   }
 }
 
@@ -400,7 +400,7 @@ a:focus-visible {
 }
 
 .animate-text-gradient {
-  background: linear-gradient(90deg, #2433E0 0%, #FAFAFA 50%, #2433E0 100%);
+  background: linear-gradient(90deg, #E5233C 0%, #FAFAFA 50%, #E5233C 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -473,7 +473,7 @@ a:focus-visible {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #2433E0 0%, #5B67F0 100%);
+  background: linear-gradient(135deg, #E5233C 0%, #FF5A6E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -546,16 +546,16 @@ a:focus-visible {
 /* Mesh gradient backgrounds */
 .mesh-gradient {
   background: 
-    radial-gradient(at 40% 20%, rgba(36, 51, 224, 0.15) 0px, transparent 50%),
-    radial-gradient(at 80% 0%, rgba(36, 51, 224, 0.1) 0px, transparent 50%),
-    radial-gradient(at 0% 50%, rgba(36, 51, 224, 0.1) 0px, transparent 50%),
-    radial-gradient(at 80% 50%, rgba(36, 51, 224, 0.05) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(36, 51, 224, 0.1) 0px, transparent 50%);
+    radial-gradient(at 40% 20%, rgba(229, 35, 60, 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(229, 35, 60, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(229, 35, 60, 0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, rgba(229, 35, 60, 0.05) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(229, 35, 60, 0.1) 0px, transparent 50%);
 }
 
 /* Dot grid pattern */
 .dot-grid {
-  background-image: radial-gradient(rgba(36, 51, 224, 0.2) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(229, 35, 60, 0.2) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -672,7 +672,7 @@ a:focus-visible {
 }
 .hover-plate:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -12px rgba(36, 51, 224, 0.35);
+  box-shadow: 0 12px 32px -12px rgba(229, 35, 60, 0.35);
 }
 
 

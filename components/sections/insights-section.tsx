@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import Link from "next/link"
 import { GLYPHS, type GlyphKey } from "@/components/insights/insight-glyphs"
 
@@ -138,7 +138,7 @@ const INSIGHTS: Insight[] = [
   },
 ]
 
-export function InsightsSection() {
+export function InsightsSection({ feature }: { feature?: ReactNode } = {}) {
   return (
     <section
       id="insights"
@@ -165,16 +165,9 @@ export function InsightsSection() {
               drafted on the floor.
             </p>
           </div>
-          <Link
-            href="/playbook"
-            className="group inline-flex items-baseline gap-3 text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/70 hover:text-[var(--2pt-black)] transition-colors duration-500 border-b border-[var(--2pt-black)]/20 hover:border-[var(--2pt-black)] pb-1 whitespace-nowrap self-start md:self-auto"
-          >
-            Open the Playbook
-            <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">
-              →
-            </span>
-          </Link>
         </header>
+
+        {feature}
 
         {/* Insight tiles */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 md:gap-6">

@@ -1,6 +1,6 @@
 import React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Grain } from "@/components/ui/grain"
 import { ContactModal } from "@/components/ui/contact-modal"
@@ -17,12 +17,6 @@ import "./globals.css"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-})
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Brand constants — single source of truth for SEO / GEO surfaces.
@@ -627,7 +621,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`scroll-smooth ${geist.variable} ${geistMono.variable}`}
     >
       <head>
         <link rel="canonical" href={SITE_URL} />

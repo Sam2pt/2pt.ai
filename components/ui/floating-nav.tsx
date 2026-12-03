@@ -16,7 +16,7 @@ const NAV_ITEMS: { label: string; href: string; tone: Tone }[] = [
   { label: "Insights", href: "/insights", tone: TONES.pinkTomato },
 ]
 
-const CTA = TONES.cobaltPink
+const CTA = { bg: "#E5233C", ink: "#FFFFFF" }
 
 export function FloatingNav(_props: { forceDark?: boolean } = {}) {
   const pathname = usePathname()

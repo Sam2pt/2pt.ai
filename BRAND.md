@@ -43,7 +43,7 @@ Tokens already defined in `app/globals.css`:
 
 ### Accent rules
 
-The accent (cobalt) is for one of three things, never more:
+The accent (Ruby) is for one of three things, never more:
 
 1. **One keyword highlight per section.** E.g. "**Anthropic**" in the partnership line, or "**Not pilots.**" in the hero subhead.
 2. **Status squares** (small 1.5–2px squares, not blobs).
@@ -59,7 +59,7 @@ The bold colour comes from the two-tone pairs in `lib/palette.ts` (first used on
 2. **Never mix inks across pairs.** A pair's ink may sit on the off-white canvas only as a small accent (quote marks, a rule) and only if it passes WCAG AA.
 3. **Colour as accent, not wallpaper.** One full-colour moment per page (e.g. the homepage discipline tiles, the Studio cover). Duotone case imagery and the Insights tiles are the standing exceptions. Everywhere else: off-white or near-black surfaces, hairlines, and colour reduced to small square swatches or thin rules.
 4. **Cool, not circus.** Use colour for moments (discipline tiles, insight covers, rule cards, a quote), with off-white and black doing the rest of the work. Alternate light and dark pairs in a row.
-5. **The accent is cobalt** (`--2pt-accent`, with `--2pt-accent-soft` pink on dark surfaces) for keywords, status squares and hovers. Brand green is retired.
+5. **The accent is Ruby** (`--2pt-accent` #E5233C, with `--2pt-accent-soft` #FF9AA5 on dark surfaces) for keywords, status squares, hovers and the primary CTA. Brand green and cobalt are retired.
 6. **One colour, one meaning.** A pair belongs to one thing: a discipline (`serviceTone`) or a case (`caseTone`) in `lib/work-tones.ts`, or a page in the toolbar. Never reuse pairs decoratively on process steps, lists or numbering, where they would imply a link that isn't there. Neutral ink does that job.
 7. **Colour is for brand and disciplines, not proof.** Case results live in the work, not as colour tiles in the hero.
 
