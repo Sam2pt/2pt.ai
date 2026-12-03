@@ -13,6 +13,7 @@ const CASE_TONE_NAMES: Record<string, ToneName> = {
   "fortnum-mason": "tealPeach",
   ncr: "blackFlame",
   this: "skyChocolate",
+  kyndryl: "kyndrylRed",
 }
 
 const SERVICE_TONE_NAMES: Record<string, ToneName> = {

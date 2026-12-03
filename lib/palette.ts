@@ -23,6 +23,8 @@ export const TONES = {
   skyChocolate: { bg: "#BFE3FF", ink: "#2B1810" },
   // Yamaha black with purple ink (6.5:1).
   blackViolet: { bg: "#0B0812", ink: "#A47CFF" },
+  // Kyndryl warm red with near-black ink (5.8:1).
+  kyndrylRed: { bg: "#FF462D", ink: "#1C0904" },
 } satisfies Record<string, Tone>
 
 export type ToneName = keyof typeof TONES

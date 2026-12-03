@@ -200,13 +200,14 @@ const ALL_CASES: CaseStudy[] = [
     challenge:
       "A DTC dog-bed brand strong on product, soft on acquisition. Google was mis-matching search intent to product pages. Meta had scaled awareness five-fold but conversion was fragile. Amazon stock had run out. Creative needed a repeatable engine rather than one hero asset. A quiz was in production but unconnected to the paid journey.",
     approach:
-      "A ten-week rebuild. Week one, a performance audit and a visualised digital buyer journey. Week three, campaign restructures across Google, Meta and Amazon with consistent naming, funnel segmentation and a quiz wired into paid media for live segmentation. Weeks four to ten, daily performance monitoring, weekly insight sessions and creative systemisation under a seasonal theme. The team learns to read the data as the agency runs it.",
+      "A ten-week rebuild. Week one, a performance audit and a visualised digital buyer journey. Week three, campaign restructures across Google, Meta and Amazon with consistent naming, funnel segmentation and a quiz wired into paid media for live segmentation. Weeks four to ten, daily performance monitoring, weekly insight sessions and a creative system built on seasonal themes, from More Good Days to Sleep Is Your Dog’s Superpower. Meta reach grew more than five-fold from October to January. Conversion held at 1.42% against a 1% benchmark.",
     // From the Barker Beds x Two Point Technologies Feb 2026 Performance
-    // Report (Box file 2213498247706). All three are real measured wins.
+    // Report (Box file 2213498247706): 74% YoY growth, 24% AOV, 38% orders,
+    // 3.99 ROAS, 1.42% CR vs 1% benchmark, Meta reach 5x Oct to Jan.
     metrics: [
-      { value: "74%", label: "YoY revenue growth, Feb 2026" },
-      { value: "5x", label: "Meta monthly reach, Oct → Feb" },
-      { value: "1.42%", label: "Conversion rate vs 1% benchmark" },
+      { value: "74%", label: "YoY growth on Shopify, Feb 2026" },
+      { value: "+38%", label: "Orders, with AOV up 24%" },
+      { value: "3.99", label: "ROAS against a 3 to 4x target" },
     ],
     // No real on-the-record Barker quote yet. Previous draft removed
     // (had an asterisk marking it as unverified). Follow-up: source a
@@ -215,6 +216,7 @@ const ALL_CASES: CaseStudy[] = [
       "Digital buyer journey and acquisition strategy",
       "Campaign rebuild across Google, Meta and Amazon",
       "Typeform quiz integrated into paid media segmentation",
+      "Persona-led creative system: Golden Year Guardians, First Time Pet Parents, Dog Devotees",
       "Weekly performance readouts with the team trained to run them",
     ],
     tools: ["Strategy", "Media", "Creative", "Customer intelligence"],
@@ -415,6 +417,59 @@ const ALL_CASES: CaseStudy[] = [
         },
       ],
     },
+  },
+  {
+    slug: "kyndryl",
+    client: "Kyndryl",
+    sector: "Enterprise technology · Digital origination",
+    // Pilot dates from the 10X Programme Impact Summary (Box 2166725473589):
+    // "six-month pilot engagement running from October 2025 through March 2026".
+    // Note: the internal progress doc (Box 2146589572328) says Sept 2025 – March 2026.
+    year: "2025-2026",
+    title: "From isolated campaigns to one media engine.",
+    lead:
+      "Six-month pilot rebuilding digital origination across UX, paid media and creative.",
+    services: ["Strategy", "Creative", "Media", "SEM", "Measurement"],
+    // Scope + objective: Box 2166725473589. "Single-layered" media: Box 2146589572328.
+    challenge:
+      "Kyndryl wanted a faster, more adaptive digital marketing engine. Campaigns ran channel by channel. Creative took too long to produce and to react to performance data. Messaging needed proving against high-intent themes like AI and digital transformation. The pilot had one job: strengthen digital origination across user experience, performance marketing and consultancy.",
+    // Phases: Box 2166725473589. Film rollout, chatbot UX, full-funnel playbook:
+    // Box 2146589572328 (10x Progress Update & Operating Model Alignment).
+    approach:
+      "Three phases. October to December, creative foundations. Frameworks rebuilt so assets ship faster and react to the data, starting with an AI Assessment film, then versions for financial services, healthcare and retail, then Modernization and Cyber Resilience. December to February, structured message testing across paid search and social. February to March, market activation on YouTube and Display under one coordinated media model. Alongside, a chatbot strategy and UX for the site and a full-funnel growth playbook.",
+    // All three verbatim from the 10X Programme Impact Summary (Box 2166725473589):
+    // "over 71 million impressions across search, social, display and video",
+    // "more than 455,000 clicks across platforms", search "6.7% click-through rate".
+    // Underlying: Search 508,103 impr / 33,918 clicks / $86,679 spend;
+    // Paid social 771,685 impr / 39,773 clicks; YouTube + Display
+    // 70,612,899 impr / 382,119 clicks / $119,217 spend.
+    metrics: [
+      { value: "71M+", label: "Impressions across search, social, display and video" },
+      { value: "455k+", label: "Clicks across platforms" },
+      { value: "6.7%", label: "Paid search click-through rate" },
+    ],
+    // No client quote in Box.
+    deliverables: [
+      "AI Assessment film series for financial services, healthcare and retail",
+      "Modernization and Cyber Resilience films for portfolio storytelling",
+      "Structured message testing across paid search and social",
+      "YouTube and Display activation under one coordinated media model",
+      "Chatbot strategy and UX in Figma, with landing page and journey guidance",
+      "Full-funnel growth playbook with test-and-learn guardrails",
+    ],
+    tools: ["Strategy", "Creative", "Media", "SEM"],
+    featured: false,
+    accent: "cyan",
+    primitive: "contour",
+    slideLayout: "split",
+    // Hero still: our AI Assessment email hero (Box 2105181239711, 800x600).
+    // Secondary: frame from the AI Modernization film (Box 2153776415377,
+    // preview rendition 640x360). Source films for a reel, all made by 2pt:
+    // 2153776415377 AI Modernization, 2153776321750 Cyber Resilience,
+    // 2059942943620 AI Maturity Assessment Retail.
+    imageSrc: "/images/work/kyndryl/kyndryl-ai-assessment-portrait.jpg",
+    imagePosition: "center 70%",
+    secondaryImageSrc: "/images/work/kyndryl/kyndryl-benchmark-frame.jpg",
   },
   {
     slug: "yazoo",
