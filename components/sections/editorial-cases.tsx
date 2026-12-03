@@ -51,7 +51,7 @@ export function EditorialCases() {
 
         {/* Spreads */}
         <div className="divide-y divide-[var(--2pt-black)]/12">
-          {FEATURED_CASES.slice(0, 3).map((c, i) => (
+          {FEATURED_CASES.map((c, i) => (
             <Spread key={c.slug} case={c} index={i + 1} reverse={i % 2 === 1} />
           ))}
         </div>
