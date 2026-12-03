@@ -7,6 +7,7 @@ import { ContactCTA } from "@/components/ui/contact-cta"
 import { CASES, displayYear, getCase } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
+import { SiteScroll } from "@/components/work/site-scroll"
 
 /**
  * /work/[slug] — individual case page.
@@ -173,6 +174,13 @@ export default async function CasePage({
             </div>
           </section>
         </div>
+
+        {/* Optional recorded pass through the client's live site */}
+        {c.siteScroll ? (
+          <div className="mb-20 md:mb-28">
+            <SiteScroll site={c.siteScroll} tone={tone} client={c.client} />
+          </div>
+        ) : null}
 
         {/* Optional pull quote: neutral, marked by a rule in the case's colour */}
         {c.quote ? (

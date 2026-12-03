@@ -73,9 +73,18 @@ export type CaseStudy = {
   videoSrc?: string
   /** Optional mid-page secondary image for the detail view. */
   secondaryImageSrc?: string
+  /** Optional recorded pass through the client's live site: two tall
+      full-page captures shown in an auto-scrolling browser frame. */
+  siteScroll?: {
+    href: string
+    host: string
+    pages: [SiteScrollPage, SiteScrollPage]
+  }
   /** Soft-delete switch. Defaults to true. */
   enabled?: boolean
 }
+
+export type SiteScrollPage = { src: string; path: string; alt: string }
 
 const ALL_CASES: CaseStudy[] = [
   {
@@ -348,6 +357,22 @@ const ALL_CASES: CaseStudy[] = [
     primitive: "mesh",
     imageSrc: "/images/work/declaration-partners/declaration-site-mockup.jpg",
     imagePosition: "center",
+    siteScroll: {
+      href: "https://www.declarationpartners.com",
+      host: "declarationpartners.com",
+      pages: [
+        {
+          src: "/images/work/declaration-partners/declaration-scroll-home.webp",
+          path: "/",
+          alt: "Declaration Partners homepage, with anchor investor David M. Rubenstein",
+        },
+        {
+          src: "/images/work/declaration-partners/declaration-scroll-portfolio.webp",
+          path: "/private-investments/",
+          alt: "Declaration Partners private investments portfolio",
+        },
+      ],
+    },
   },
   {
     slug: "yazoo",

@@ -181,6 +181,81 @@ html {
   }
 }
 
+/* Site scroll: a recorded pass through a live site, homepage then a
+   second page. Page A sits on top and fades out to reveal page B. Each
+   page scrolls in two moves with a pause between, like a real visit.
+   Positions are object-position y, tuned for the 16:10 desktop frame
+   and still on target in the 4:3 phone frame. */
+.site-scroll-a,
+.site-scroll-b,
+.site-scroll-url-a,
+.site-scroll-url-b,
+.site-scroll-progress {
+  animation-duration: 28s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+/* Runs only while on screen (SiteScrollFrame sets .is-playing). */
+.is-playing .site-scroll-a,
+.is-playing .site-scroll-b,
+.is-playing .site-scroll-url-a,
+.is-playing .site-scroll-url-b,
+.is-playing .site-scroll-progress {
+  animation-play-state: running;
+}
+.site-scroll-a { animation-name: site-scroll-a; }
+.site-scroll-b { animation-name: site-scroll-b; }
+.site-scroll-url-a { animation-name: site-scroll-url-a; animation-timing-function: linear; }
+.site-scroll-url-b { animation-name: site-scroll-url-b; animation-timing-function: linear; }
+.site-scroll-progress { animation-name: site-scroll-progress; animation-timing-function: linear; }
+.group:hover .site-scroll-a,
+.group:hover .site-scroll-b,
+.group:hover .site-scroll-url-a,
+.group:hover .site-scroll-url-b,
+.group:hover .site-scroll-progress {
+  animation-play-state: paused;
+}
+
+@keyframes site-scroll-a {
+  0%, 6% { object-position: 50% 0%; opacity: 1; animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); }
+  17%, 22% { object-position: 50% 39%; animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); }
+  36%, 41% { object-position: 50% 100%; opacity: 1; animation-timing-function: ease-in-out; }
+  45% { object-position: 50% 100%; opacity: 0; }
+  46%, 94% { object-position: 50% 0%; opacity: 0; animation-timing-function: ease-in-out; }
+  98%, 100% { object-position: 50% 0%; opacity: 1; }
+}
+@keyframes site-scroll-b {
+  0%, 51% { object-position: 50% 0%; animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); }
+  60%, 65% { object-position: 50% 44%; animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); }
+  86%, 100% { object-position: 50% 100%; }
+}
+@keyframes site-scroll-url-a {
+  0%, 41% { opacity: 1; }
+  45%, 94% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+@keyframes site-scroll-url-b {
+  0%, 41% { opacity: 0; }
+  45%, 94% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes site-scroll-progress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-scroll-a,
+  .site-scroll-b,
+  .site-scroll-url-a,
+  .site-scroll-url-b,
+  .site-scroll-progress {
+    animation: none !important;
+  }
+  .site-scroll-url-b { opacity: 0; }
+}
+
 /* Focus-visible ring — modern focus that doesn't fire on mouse */
 :focus-visible {
   outline: 2px solid var(--2pt-green);
