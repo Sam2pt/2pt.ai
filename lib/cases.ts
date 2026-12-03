@@ -27,7 +27,7 @@ export type ToolTag =
   | "SEM"
   | "SEO"
 
-export const INDUSTRIES = ["Pet care", "Food & drink", "Technology & finance", "Education"] as const
+export const INDUSTRIES = ["Pet care", "Food & drink", "Technology & finance"] as const
 export type Industry = (typeof INDUSTRIES)[number]
 
 export type CaseStudy = {
@@ -105,7 +105,7 @@ export type SiteScrollPage = { src: string; path: string; alt: string }
 const ALL_CASES: CaseStudy[] = [
   {
     slug: "yamaha",
-    industry: "Education",
+    industry: "Technology & finance",
     client: "Yamaha Music School Online",
     sector: "Music education · Global launch",
     year: "2025",
@@ -742,6 +742,20 @@ const ALL_CASES: CaseStudy[] = [
     primitive: "wedge",
     imageSrc: "/images/work/ncr/ncr-brand-tile.jpg",
     imagePosition: "center",
+    // Cuts from our three NCR education films (Box 1052240023863,
+    // 1025363520411), picked at the footage sections, 360p preview.
+    reel: {
+      aspect: "16/9",
+      eyebrow: "Films",
+      title: "Data and AI, made human.",
+      caption: "Education films that turn NCR’s data and AI services into stories about real stores and restaurants.",
+      clips: [
+        { src: "/videos/work/ncr/ncr-scaling-tech.mp4", poster: "/videos/work/ncr/ncr-scaling-tech.jpg", label: "Data and AI practice" },
+        { src: "/videos/work/ncr/ncr-ai-processing.mp4", poster: "/videos/work/ncr/ncr-ai-processing.jpg", label: "AI as a Service" },
+        { src: "/videos/work/ncr/ncr-scaling-kitchen.mp4", poster: "/videos/work/ncr/ncr-scaling-kitchen.jpg", label: "Insight to decision" },
+        { src: "/videos/work/ncr/ncr-scaling-cafe.mp4", poster: "/videos/work/ncr/ncr-scaling-cafe.jpg", label: "In the restaurant" },
+      ],
+    },
   },
 ]
 
