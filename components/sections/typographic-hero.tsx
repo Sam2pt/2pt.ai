@@ -35,7 +35,7 @@ const BRANDS = [
   "Declaration Partners",
 ]
 
-const FIELD = TONES.tealPeach
+const FIELD = { bg: "#08080A", ink: "#F4F1EC" }
 
 function DisciplineTile({ slug, index, name, tagline, className = "" }: { slug: string; index: string; name: string; tagline: string; className?: string }) {
   const t = serviceTone(slug)
@@ -89,6 +89,30 @@ export function TypographicHero() {
       className="relative min-h-dvh flex flex-col overflow-hidden"
       style={{ backgroundColor: FIELD.bg, color: FIELD.ink, ["--hero-ink" as string]: FIELD.ink }}
     >
+      {/* Palette mesh glowing through the black. Drifts slowly. */}
+      <div
+        aria-hidden
+        className="hero-mesh absolute inset-[-20%] pointer-events-none"
+        style={{
+          background: [
+            `radial-gradient(40% 45% at 78% 22%, ${TONES.cobaltPink.bg}cc 0%, transparent 70%)`,
+            `radial-gradient(38% 42% at 18% 82%, ${TONES.oxbloodLilac.bg} 0%, transparent 72%)`,
+            `radial-gradient(34% 40% at 58% 70%, ${TONES.tealPeach.bg}d9 0%, transparent 70%)`,
+            `radial-gradient(22% 26% at 30% 18%, ${TONES.aubergineLime.bg} 0%, transparent 70%)`,
+          ].join(", "),
+          filter: "blur(40px)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: "linear-gradient(180deg, rgba(8,8,10,0) 55%, rgba(8,8,10,0.85) 100%)" }}
+      />
+      <style>{`
+        @keyframes hero-mesh { 0%, 100% { transform: translate3d(0,0,0) scale(1) } 50% { transform: translate3d(-3%, 2%, 0) scale(1.06) } }
+        .hero-mesh { animation: hero-mesh 22s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .hero-mesh { animation: none; } }
+      `}</style>
       {/* Top system strip */}
       <div className="relative z-10 flex items-center justify-between max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16 pt-16 md:pt-20 text-[10px] font-mono tracking-[0.3em] uppercase">
         <div className="flex items-center gap-3 text-[var(--hero-ink)]/70">
