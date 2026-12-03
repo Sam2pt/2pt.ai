@@ -626,7 +626,8 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/yazoo/yazoo-splatter.png",
     imagePosition: "center",
     secondaryImageSrc: "/images/work/yazoo/yazoo-strawberry.png",
-    // 8s cuts from Box 1139227464079, 1136081165930, 1451118239223, 934337640067, 1258745220358 (360p preview).
+    // Cuts from Box 1139227464079, 1139237600023, 1136081165930, 933948730498,
+    // 1451118239223, 1139231873198, 934337640067, 1258745220358 (360p preview).
     reel: {
       aspect: "9/16",
       eyebrow: "In feed",
@@ -634,8 +635,11 @@ const ALL_CASES: CaseStudy[] = [
       caption: "Cuts from the always-on social system, from Eurovision to Halloween.",
       clips: [
         { src: "/videos/work/yazoo/yazoo-eurovision.mp4", poster: "/videos/work/yazoo/yazoo-eurovision.jpg", label: "Eurovision" },
+        { src: "/videos/work/yazoo/yazoo-cereal.mp4", poster: "/videos/work/yazoo/yazoo-cereal.jpg", label: "Cereal" },
         { src: "/videos/work/yazoo/yazoo-halloween.mp4", poster: "/videos/work/yazoo/yazoo-halloween.jpg", label: "Halloween" },
+        { src: "/videos/work/yazoo/yazoo-magic-8.mp4", poster: "/videos/work/yazoo/yazoo-magic-8.jpg", label: "Magic 8 Bottle" },
         { src: "/videos/work/yazoo/yazoo-cravings.mp4", poster: "/videos/work/yazoo/yazoo-cravings.jpg", label: "Cravings" },
+        { src: "/videos/work/yazoo/yazoo-mixing-flavours.mp4", poster: "/videos/work/yazoo/yazoo-mixing-flavours.jpg", label: "Mixing flavours" },
         { src: "/videos/work/yazoo/yazoo-asmr.mp4", poster: "/videos/work/yazoo/yazoo-asmr.jpg", label: "ASMR" },
         { src: "/videos/work/yazoo/yazoo-flute.mp4", poster: "/videos/work/yazoo/yazoo-flute.jpg", label: "Flute" },
       ],
