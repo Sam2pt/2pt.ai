@@ -1,9 +1,7 @@
 import { HeroSection } from "@/components/sections/hero-section"
-import { BigIntro } from "@/components/sections/big-intro"
 import { ClientStrip } from "@/components/sections/client-strip"
 import { ServicesSection } from "@/components/sections/services-section"
-import { WhatWeSolveCinematic } from "@/components/sections/what-we-solve-cinematic"
-import { HowWeDeploy } from "@/components/sections/how-we-deploy"
+import { WorkPreview } from "@/components/sections/work-preview"
 import { ContactSection } from "@/components/sections/contact-section"
 import { DeployConsole } from "@/components/mobile/deploy-console"
 import { NoiseBackground } from "@/components/ui/noise-background"
@@ -28,11 +26,9 @@ export default function Home() {
         */}
         <div className="hidden md:contents">
           <HeroSection />
-          <BigIntro />
-          <ClientStrip />
           <ServicesSection />
-          <WhatWeSolveCinematic />
-          <HowWeDeploy />
+          <WorkPreview />
+          <ClientStrip />
           <ContactSection />
         </div>
         <div className="md:hidden">
