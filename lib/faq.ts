@@ -20,7 +20,7 @@ export const FAQ: FAQItem[] = [
     category: "studio",
     question: "What is Two Point Technologies?",
     answer:
-      "Two Point Technologies (2PT) is the integrated innovation studio for the intelligent age. We take brands from brief to in-market across six disciplines: strategy, creative, media and performance, brand, customer intelligence and technology. Marketers, creatives and engineers work as one studio across New York and London. The client owns what we build.",
+      "Two Point Technologies (2PT) is the integrated innovation studio for the intelligent age. We take brands from brief to in-market across five disciplines: strategy, creative, media and performance, customer intelligence and technology. Marketers, creatives and engineers work as one studio across New York and London. The client owns what we build.",
   },
   {
     id: "what-is-an-integrated-innovation-studio",
@@ -101,7 +101,7 @@ export const FAQ: FAQItem[] = [
     category: "engagement",
     question: "How does an engagement with 2PT work?",
     answer:
-      "Every engagement runs through the same four phases. Discover (weeks 1 to 2): we audit the function, the stack and the market. Define (weeks 2 to 4): we write the brief, the measurement model and a build plan the CFO can read. Design (weeks 4 to 10): creative, media, brand and software, built by a mixed pod inside the client's stack. Deploy (week 10 onwards): we ship it live, run it with the client, then hand it over.",
+      "Every engagement runs through the same four phases. Discover (weeks 1 to 2): we audit the function, the stack and the market. Define (weeks 2 to 4): we write the brief, the measurement model and a build plan the CFO can read. Design (weeks 4 to 10): creative, media and software, built by a mixed pod inside the client's stack. Deploy (week 10 onwards): we ship it live, run it with the client, then hand it over.",
   },
   {
     id: "how-long",
@@ -122,7 +122,7 @@ export const FAQ: FAQItem[] = [
     category: "engagement",
     question: "Can we hire 2PT for a single discipline?",
     answer:
-      "Yes. Six disciplines, one studio. Clients can pick one, such as media and performance or customer intelligence, or run all six together. The method is the same either way.",
+      "Yes. Five disciplines, one studio. Clients can pick one, such as media and performance or customer intelligence, or run all five together. The method is the same either way.",
   },
   {
     id: "who-owns-ip",
@@ -148,11 +148,11 @@ export const FAQ: FAQItem[] = [
 
   // ─────── Disciplines and capability ───────
   {
-    id: "six-disciplines",
+    id: "disciplines",
     category: "capability",
-    question: "What are 2PT's six disciplines?",
+    question: "What are 2PT's five disciplines?",
     answer:
-      "Strategy: the plan to take a product from zero to 100. Creative: campaigns, content and the systems to ship them at pace. Media and performance: retail, paid and AI search, planned and bid together. Brand: voice, compliance and localisation at volume. Customer intelligence: the customer view the leadership team actually uses. Technology: the integrations and agents that make the rest real.",
+      "Strategy: the plan to take a product from zero to 100. Creative: campaigns, content and the systems to ship them at pace. Media and performance: retail, paid and AI search, planned and bid together. Customer intelligence: the customer view the leadership team actually uses. Technology: the integrations and agents that make the rest real.",
   },
   {
     id: "retail-media",
@@ -210,7 +210,7 @@ export const FAQ: FAQItem[] = [
     category: "about",
     question: "Where is Two Point Technologies based?",
     answer:
-      "Two Point Technologies has offices in New York (447 Broadway, NY 10013) and London (45 Fitzroy Street, Fitzrovia W1D 3BW). The studio was founded in 2017 and has around 30 people across strategy, creative, media, brand, data and engineering.",
+      "Two Point Technologies has offices in New York (447 Broadway, NY 10013) and London (45 Fitzroy Street, Fitzrovia W1D 3BW). The studio was founded in 2017 and has around 30 people across strategy, creative, media, data and engineering.",
   },
   {
     id: "who-founded-2pt",

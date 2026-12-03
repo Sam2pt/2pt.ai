@@ -1,5 +1,5 @@
 /**
- * lib/services — the six disciplines, as a routed set.
+ * lib/services — the five disciplines, as a routed set.
  *
  * Imported by:
  *   • app/services/page.tsx          — hub grid
@@ -132,41 +132,8 @@ export const SERVICES: Service[] = [
     accent: "cyan",
   },
   {
-    slug: "brand",
-    index: "04",
-    name: "Brand",
-    tagline: "Voice, compliance and localisation at volume.",
-    lead: "The brand voice and the guardrails that keep it coherent at generative volume.",
-    intro:
-      "The AI stack makes it possible to ship a hundred variants a week. The brand stack has to keep up. We build the voice, the claims library, the legal workflow and the market-by-market localisation pipeline so output stays on-brand without a human eyeballing every file. Brand operations built for that volume, by people who have run global brand teams.",
-    capabilities: [
-      {
-        title: "Brand voice and tone systems",
-        body: "A codified voice, with examples, so a model trained on it does not drift.",
-      },
-      {
-        title: "Claims, legal and regulatory review",
-        body: "Automated first pass, human sign-off. Problems caught before a file goes live.",
-      },
-      {
-        title: "Market-by-market localisation",
-        body: "Not translation. The brand expressed in each market's idiom, at each market's pace.",
-      },
-      {
-        title: "Brand monitoring and GEO",
-        body: "What AI engines say about the brand. Where they send shoppers instead. Fixed at source.",
-      },
-      {
-        title: "Visual identity systems for scale",
-        body: "The toolkit a generative pipeline needs so every output looks like the brand.",
-      },
-    ],
-    cases: ["yamaha", "dreamies"],
-    accent: "rose",
-  },
-  {
     slug: "customer-intelligence",
-    index: "05",
+    index: "04",
     name: "Customer intelligence",
     tagline: "Cohort, retention, portfolio learning.",
     lead: "The customer view the CMO and CGO actually get to use, and the agents that act on it.",
@@ -199,7 +166,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "technology",
-    index: "06",
+    index: "05",
     name: "Technology",
     tagline: "The integrations and agent systems underneath.",
     lead: "Platform integration, custom tooling, and the agent systems that make the rest real.",

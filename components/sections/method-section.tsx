@@ -48,7 +48,7 @@ const PHASES = [
     tone: "butterCobalt" as ToneName,
     duration: "Week 4-10",
     claim:
-      "Creative, media, brand and the software. Built together by a mixed pod inside your stack.",
+      "Creative, media and the software. Built together by a mixed pod inside your stack.",
     deliverables: [
       "Creative, campaign and content",
       "Media plan and bidding systems",

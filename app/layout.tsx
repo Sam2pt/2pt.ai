@@ -286,7 +286,7 @@ const professionalServiceSchema = {
   "@id": `${SITE_URL}#service`,
   name: `${ORG_NAME} · Integrated innovation studio`,
   provider: { "@id": `${SITE_URL}#organization` },
-  serviceType: "Market activation: strategy, creative, media, brand, customer intelligence and technology",
+  serviceType: "Market activation: strategy, creative, media and performance, customer intelligence and technology",
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "Country", name: "United Kingdom" },
@@ -367,7 +367,7 @@ const howToSchema = {
       "@type": "HowToStep",
       position: 3,
       name: "Design",
-      text: "Weeks 4 to 10. Creative, media, brand and software built together by one mixed team inside the client's stack. Outputs: creative and content, media plan and bidding systems, custom tooling and agents.",
+      text: "Weeks 4 to 10. Creative, media and software built together by one mixed team inside the client's stack. Outputs: creative and content, media plan and bidding systems, custom tooling and agents.",
     },
     {
       "@type": "HowToStep",

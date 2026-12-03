@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     title: "The 2pt Playbook",
     description:
-      "How the studio takes brands from brief to in-market. Six disciplines, four phases, and everything we build owned by the client.",
+      "How the studio takes brands from brief to in-market. Five disciplines, four phases, and everything we build owned by the client.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -126,8 +126,8 @@ export default function PlaybookPage() {
               <Section id="what" number="01" title="What we do">
                 <P>
                   Market activation. We take a product, a brand or a launch
-                  from the brief to in-market, and we run the six disciplines
-                  that takes as one studio. Pick one or pick all six.
+                  from the brief to in-market, and we run the five disciplines
+                  that takes as one studio. Pick one or pick all five.
                 </P>
                 <Disciplines />
                 <P>
@@ -193,7 +193,7 @@ export default function PlaybookPage() {
                   n="03"
                   name="Design"
                   length="Week 4-10"
-                  body="Creative, media, brand and the software, built together by a mixed pod inside your stack. Campaign and content, media plan and bidding systems, custom tooling and agents."
+                  body="Creative, media and the software, built together by a mixed pod inside your stack. Campaign and content, media plan and bidding systems, custom tooling and agents."
                 />
                 <Stage
                   n="04"
@@ -729,7 +729,6 @@ const DISCIPLINES = [
   { name: "Strategy", lead: "The plan to take a product from zero to 100." },
   { name: "Creative", lead: "Campaigns, content and the systems to ship them at pace." },
   { name: "Media & Performance", lead: "Retail, paid and AI search. Planned and bid together." },
-  { name: "Brand", lead: "Voice, compliance and localisation at volume." },
   { name: "Customer intelligence", lead: "The customer view the leadership team actually uses." },
   { name: "Technology", lead: "The integrations and agents that make the rest real." },
 ]

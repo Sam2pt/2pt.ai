@@ -88,7 +88,7 @@ const RECORD = [
   { value: "2017", label: "Founded" },
   { value: "30", label: "People" },
   { value: "2", label: "Offices" },
-  { value: "6", label: "Disciplines" },
+  { value: "5", label: "Disciplines" },
 ]
 
 // Hairline dividers for a 2-col (mobile) / 4-col (desktop) grid.
@@ -284,7 +284,6 @@ const DISCIPLINES = [
   { name: "Strategy", tone: TONES.aubergineLime },
   { name: "Creative", tone: TONES.butterCobalt },
   { name: "Media & Performance", tone: TONES.navyOrange },
-  { name: "Brand", tone: TONES.pinkTomato },
   { name: "Customer intelligence", tone: TONES.forestMint },
   { name: "Technology", tone: TONES.cobaltPink },
 ]
@@ -400,7 +399,7 @@ function Cover() {
       <div
         className="absolute inset-x-0 bottom-0 overflow-hidden py-4 md:py-6"
         style={{ ...rise(600), opacity: mounted ? 1 - lift * 1.5 : 0 }}
-        aria-label="Six disciplines"
+        aria-label="Five disciplines"
       >
         {reduced ? (
           <ul className="flex flex-wrap justify-center gap-2 px-6">{chips}</ul>

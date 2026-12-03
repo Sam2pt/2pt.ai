@@ -8,7 +8,7 @@ import { TONES, type ToneName } from "@/lib/palette"
  * tagline headlines. The client reaction was blunt — "looks terrible,
  * just give me a clear list." Fair.
  *
- * So this is the boring-done-well version. Six disciplines down the
+ * So this is the boring-done-well version. Five disciplines down the
  * page, each with the capabilities underneath in plain English. No
  * images, no clever framing, no clusters. Buyers can skim it, know
  * what they can hire 2pt for, and move on.
@@ -68,20 +68,6 @@ const SERVICES: Service[] = [
   },
   {
     index: "04",
-    name: "Brand",
-    lead: "Voice, compliance and localisation at volume.",
-    capabilities: [
-      "Brand platform and voice",
-      "Claims, legal and regulatory review",
-      "Market-by-market localisation",
-      "Brand monitoring and GEO",
-      "Visual identity systems",
-    ],
-    href: "/services/brand",
-    tone: "oxbloodLilac",
-  },
-  {
-    index: "05",
     name: "Customer intelligence",
     lead: "The customer view the leadership team actually uses.",
     capabilities: [
@@ -95,7 +81,7 @@ const SERVICES: Service[] = [
     tone: "forestMint",
   },
   {
-    index: "06",
+    index: "05",
     name: "Technology",
     lead: "The integrations and agents that make the rest real.",
     capabilities: [
@@ -143,7 +129,7 @@ export function ServicesSection() {
           </Link>
         </header>
 
-        {/* Six disciplines, each as a single clean row */}
+        {/* Five disciplines, each as a single clean row */}
         <div className="border-t border-[var(--2pt-black)]/10">
           {SERVICES.map((s) => (
             <Link

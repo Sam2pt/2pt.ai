@@ -37,12 +37,12 @@ const BRANDS = [
 
 const FIELD = TONES.chartreusePlum
 
-function DisciplineTile({ slug, index, name, tagline }: { slug: string; index: string; name: string; tagline: string }) {
+function DisciplineTile({ slug, index, name, tagline, className = "" }: { slug: string; index: string; name: string; tagline: string; className?: string }) {
   const t = serviceTone(slug)
   return (
     <Link
       href={`/services/${slug}`}
-      className="group flex flex-col justify-between gap-6 p-4 md:p-5 min-h-[132px] md:min-h-[156px] transition-transform duration-500 hover:-translate-y-1"
+      className={`group flex flex-col justify-between gap-6 p-4 md:p-5 min-h-[132px] md:min-h-[156px] transition-transform duration-500 hover:-translate-y-1 ${className}`}
       style={{ backgroundColor: t.bg, color: t.ink }}
     >
       <div className="flex items-start justify-between text-[10px] font-mono tracking-[0.22em] uppercase opacity-75">
@@ -162,9 +162,16 @@ export function TypographicHero() {
           </Link>
         </div>
 
-        <div className="mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2 md:gap-3">
-          {SERVICES.map((svc) => (
-            <DisciplineTile key={svc.slug} slug={svc.slug} index={svc.index} name={svc.name} tagline={svc.tagline} />
+        <div className="mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-6 xl:grid-cols-5 gap-2 md:gap-3">
+          {SERVICES.map((svc, i) => (
+            <DisciplineTile
+              key={svc.slug}
+              slug={svc.slug}
+              index={svc.index}
+              name={svc.name}
+              tagline={svc.tagline}
+              className={`${i === SERVICES.length - 1 ? "col-span-2" : ""} ${i < 3 ? "md:col-span-2" : "md:col-span-3"} xl:col-span-1`}
+            />
           ))}
         </div>
 

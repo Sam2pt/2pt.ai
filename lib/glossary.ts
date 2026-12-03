@@ -35,7 +35,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     shortDef:
       "A studio that runs strategy, creative, media and technology as one team, from the brief to the product in market.",
     longDef:
-      "An integrated innovation studio is a single team that covers strategy, creative, media, brand, customer intelligence and technology under one roof. It replaces the relay race between a strategy consultancy, a creative agency, a media agency and a systems integrator, where each handover loses context and time. The work is judged on what reaches the market and what it does there. Two Point Technologies describes itself as the integrated innovation studio for the intelligent age.",
+      "An integrated innovation studio is a single team that covers strategy, creative, media, customer intelligence and technology under one roof. It replaces the relay race between a strategy consultancy, a creative agency, a media agency and a systems integrator, where each handover loses context and time. The work is judged on what reaches the market and what it does there. Two Point Technologies describes itself as the integrated innovation studio for the intelligent age.",
     alsoKnownAs: ["Innovation studio", "Integrated studio"],
     relatedTerms: ["market-activation", "brief-to-in-market", "owned-systems"],
   },
@@ -79,7 +79,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     shortDef:
       "2pt's four-phase method. Discover, Define, Design, Deploy. One process from kick-off to shipped and owned.",
     longDef:
-      "The Critical Four is the method 2pt runs on every engagement. Discover audits the function, the stack and the market. Define writes the brief, the measurement framework and a build plan the CFO can read. Design builds the creative, media, brand work and software together in one mixed team. Deploy ships it live, runs it alongside the client team, then hands it over. The method stays fixed. The tools inside it change as better ones arrive.",
+      "The Critical Four is the method 2pt runs on every engagement. Discover audits the function, the stack and the market. Define writes the brief, the measurement framework and a build plan the CFO can read. Design builds the creative, media and software together in one mixed team. Deploy ships it live, runs it alongside the client team, then hands it over. The method stays fixed. The tools inside it change as better ones arrive.",
     alsoKnownAs: ["Discover, Define, Design, Deploy"],
     relatedTerms: ["brief-to-in-market", "measurement-framework", "owned-systems"],
   },

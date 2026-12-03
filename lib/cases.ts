@@ -123,7 +123,7 @@ const ALL_CASES: CaseStudy[] = [
     title: "A new brand, winning shelf on Walmart.",
     lead:
       "Full-funnel retail-media rebuild for a vegan low-sugar candy challenger.",
-    services: ["Media", "Retail media", "Creative", "Brand"],
+    services: ["Media", "Retail media", "Creative"],
     challenge:
       "A new vegan low-sugar candy brand losing to Grenade, Snickers and the rest of the Walmart shelf. Campaigns were stuck on lower-funnel tactics. No retargeting. Thirty percent of keyword spend wasted on low performers. Third-party resellers eroding brand control. No product-page reviews.",
     approach:
@@ -151,7 +151,7 @@ const ALL_CASES: CaseStudy[] = [
       "Official Harken Walmart storefront and reviews mechanic",
       "Competitor-keyword bidding and continuous keyword pruning",
     ],
-    tools: ["Media", "Retail media", "Creative", "Brand"],
+    tools: ["Media", "Retail media", "Creative"],
     featured: true,
     accent: "amber",
     primitive: "wedge",
@@ -213,7 +213,7 @@ const ALL_CASES: CaseStudy[] = [
     title: "From cat treat to irresistible icon.",
     lead:
       "A global brand platform across creative, shopper and retail activation.",
-    services: ["Brand", "Creative", "Media", "Retail media"],
+    services: ["Creative", "Media", "Retail media"],
     challenge:
       "Dreamies had momentum but no icon status. The 2026 ambition was to become a ridiculously irresistible brand in treating, speaking to a Gen Z and Millennial pet-parent audience. One connected story across new visual identity, renovated packs, influencer, in-store, kitten and birthday ranges, and the Cats Can't Resist platform.",
     approach:
@@ -234,7 +234,7 @@ const ALL_CASES: CaseStudy[] = [
       "Platinum in-store and on-pack shopper mechanics",
       "Kitten, birthday and holiday pack storytelling",
     ],
-    tools: ["Brand", "Creative", "Retail media"],
+    tools: ["Creative", "Retail media"],
     // Demoted from the featured reel: Mars-side uplift data isn't
     // accessible to us so we can't ship a hero metric that matches the
     // credibility bar set by Barker / Yamaha / Harken. Case page still
@@ -259,7 +259,7 @@ const ALL_CASES: CaseStudy[] = [
     title: "Love, Pedigree. More good in every bowl.",
     lead:
       "A global brand platform reclaiming the everyday authority of the category OG.",
-    services: ["Brand", "Creative", "Media", "Partnerships"],
+    services: ["Creative", "Media", "Partnerships"],
     challenge:
       "Pedigree is the OG, but the category had drifted premium and the conversation had drifted gossipy. The brand needed to reclaim its everyday authority, cut through myths about mass-market dog food, and prove the science behind the bowl without losing warmth, Gen Zennial relevance or the trust of long-time pet parents.",
     approach:
@@ -280,7 +280,7 @@ const ALL_CASES: CaseStudy[] = [
       "Buy One Feed One in-store mechanic",
       "Superman cultural partnership activation",
     ],
-    tools: ["Brand", "Creative"],
+    tools: ["Creative"],
     // Same reason as Dreamies: no accessible Mars-side uplift number to
     // match the other hero slides' credibility. Case page still lives at
     // /work/pedigree with brand-platform framing.
@@ -339,7 +339,7 @@ const ALL_CASES: CaseStudy[] = [
     title: "A category classic, back in the feed.",
     lead:
       "Always-on social and shopper system for a lunchbox icon.",
-    services: ["Brand", "Creative", "Media"],
+    services: ["Creative", "Media"],
     challenge:
       "Yazoo needed to re-earn relevance with a new generation of drinkers while holding on to the audience that grew up on it. The task was to make a lunchbox staple feel current without losing the icon status built over decades on shelf.",
     approach:
@@ -355,7 +355,7 @@ const ALL_CASES: CaseStudy[] = [
       "Shopper-to-social activation",
       "Case-study film (YAZOO Showcase 2022)",
     ],
-    tools: ["Brand", "Creative"],
+    tools: ["Creative"],
     featured: false,
     accent: "slate",
     primitive: "spire",
@@ -377,7 +377,7 @@ const ALL_CASES: CaseStudy[] = [
     title: "Coronation to Christmas, in the feed.",
     lead:
       "Campaign-after-campaign for a 318-year-old brand that still breaks the shelf.",
-    services: ["Brand", "Creative", "Media"],
+    services: ["Creative", "Media"],
     challenge:
       "Fortnum & Mason moves through the calendar on moments: Mother's Day, Platinum Pudding, Hong Kong Lunar New Year, Coronation, Christmas. Each one needs modern digital work that respects the heritage and travels across markets.",
     approach:
@@ -393,7 +393,7 @@ const ALL_CASES: CaseStudy[] = [
       "Mother's Day and Christmas campaign systems",
       "Hong Kong Lunar New Year rollout",
     ],
-    tools: ["Brand", "Creative", "Media"],
+    tools: ["Creative", "Media"],
     featured: false,
     accent: "amber",
     primitive: "contour",
