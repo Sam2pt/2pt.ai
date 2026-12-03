@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { TONES } from "@/lib/palette"
+import { serviceTone } from "@/lib/work-tones"
 import { useInView, useReducedMotion, useSectionProgress } from "./hooks"
 
 const CHAPTERS = [
@@ -45,25 +46,22 @@ const PRINCIPLES = [
   },
 ]
 
-// One Insights pairing per rule. Ink stays on its own background (WCAG AA).
-const CARD_TONES = [
-  TONES.aubergineLime,
-  TONES.butterCobalt,
-  TONES.skyBrick,
-  TONES.pinkTomato,
-  TONES.navyOrange,
-  TONES.chartreusePlum,
-]
+// Refined: only the cover carries a palette pair. Every other chapter is a
+// neutral canvas with colour reduced to small accents.
+const LIGHT = { bg: "#F5F3EF", ink: "#0A0A0A" }
+const DARK = { bg: "#0B0B0D", ink: "#F4F1EC" }
+const ACCENT = "#2433E0"
+const ACCENT_SOFT = "#FFD1E8"
 
-const OFFICE_TONES = [TONES.butterCobalt, TONES.navyOrange]
+const CARD = { bg: "#FFFFFF", ink: "#0A0A0A" }
+const OFFICE_TONES = [{ bg: "#FFFFFF", ink: "#0A0A0A" }, DARK]
 
-// One palette pair per chapter. Text sits in the chapter's ink.
 const T_COVER = TONES.oxbloodLilac
-const T_WHO = TONES.aubergineLime
-const T_RULES = TONES.tealPeach
-const T_CHIP = TONES.pinkTomato
-const T_RECORD = TONES.oxbloodLilac
-const T_NEXT = TONES.cobaltPink
+const T_WHO = DARK
+const T_RULES = LIGHT
+const T_CHIP = DARK
+const T_RECORD = DARK
+const T_NEXT = LIGHT
 const alpha = (hex: string, a: number) =>
   `${hex}${Math.round(a * 255).toString(16).padStart(2, "0")}`
 
@@ -163,7 +161,7 @@ function ProgressRail() {
       <div aria-hidden className="fixed top-0 inset-x-0 h-[2px] z-[60] pointer-events-none">
         <div
           className="h-full origin-left"
-          style={{ transform: `scaleX(${progress})`, backgroundColor: "#FF5A36" }}
+          style={{ transform: `scaleX(${progress})`, backgroundColor: ACCENT }}
         />
       </div>
       <nav
@@ -201,7 +199,7 @@ function Eyebrow({ index, label, ink }: { index: string; label: string; ink: str
       className="flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase"
       style={{ color: alpha(ink, 0.92) }}
     >
-      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: ink }} />
+      <span className="w-1.5 h-1.5" style={{ backgroundColor: ink === LIGHT.ink ? ACCENT : ACCENT_SOFT }} />
       <span className="tabular-nums">{index}</span>
       <span style={{ color: alpha(ink, 0.4) }}>/</span>
       <span>{label}</span>
@@ -214,10 +212,10 @@ function Eyebrow({ index, label, ink }: { index: string; label: string; ink: str
 // Hard-edged composition around the cover type: bars cropped by the frame,
 // a hairline grid, crop marks and the two office coordinates. No drift.
 const COVER_BARS = [
-  { tone: TONES.aubergineLime, style: { top: 0, left: 0, width: "clamp(12px, calc(9vw - 22px), 168px)", height: "44%" }, depth: 10, dir: [-1, -1] },
-  { tone: TONES.cobaltPink, style: { top: "44%", left: 0, width: "clamp(6px, calc(3vw - 8px), 56px)", height: "18%" }, depth: 16, dir: [-1, 0] },
-  { tone: TONES.navyOrange, style: { bottom: 0, right: 0, width: "clamp(14px, calc(12vw - 30px), 220px)", height: "38%" }, depth: -12, dir: [1, 1] },
-  { tone: TONES.pinkTomato, style: { top: 0, right: "clamp(14px, calc(12vw - 30px), 220px)", width: "clamp(6px, calc(3vw - 8px), 56px)", height: "26%" }, depth: -18, dir: [1, -1] },
+  { tone: { bg: "#2E060D", ink: TONES.oxbloodLilac.ink }, style: { top: 0, left: 0, width: "clamp(12px, calc(9vw - 22px), 168px)", height: "44%" }, depth: 10, dir: [-1, -1] },
+  { tone: { bg: TONES.oxbloodLilac.ink, ink: "#2E060D" }, style: { top: "44%", left: 0, width: "clamp(6px, calc(3vw - 8px), 56px)", height: "18%" }, depth: 16, dir: [-1, 0] },
+  { tone: { bg: "#2E060D", ink: TONES.oxbloodLilac.ink }, style: { bottom: 0, right: 0, width: "clamp(14px, calc(12vw - 30px), 220px)", height: "38%" }, depth: -12, dir: [1, 1] },
+  { tone: { bg: TONES.oxbloodLilac.ink, ink: "#2E060D" }, style: { top: 0, right: "clamp(14px, calc(12vw - 30px), 220px)", width: "clamp(6px, calc(3vw - 8px), 56px)", height: "26%" }, depth: -18, dir: [1, -1] },
 ] as const
 
 function CoverComposition({ ink, lift, reduced }: { ink: string; lift: number; reduced: boolean }) {
@@ -281,11 +279,11 @@ function CoverComposition({ ink, lift, reduced }: { ink: string; lift: number; r
 }
 
 const DISCIPLINES = [
-  { name: "Strategy", tone: TONES.aubergineLime },
-  { name: "Creative", tone: TONES.butterCobalt },
-  { name: "Media & Performance", tone: TONES.navyOrange },
-  { name: "Customer intelligence", tone: TONES.forestMint },
-  { name: "Technology", tone: TONES.cobaltPink },
+  { name: "Strategy", slug: "strategy" },
+  { name: "Creative", slug: "creative" },
+  { name: "Media & Performance", slug: "media" },
+  { name: "Customer intelligence", slug: "customer-intelligence" },
+  { name: "Technology", slug: "technology" },
 ]
 
 function Cover() {
@@ -352,9 +350,10 @@ function Cover() {
   const chips = DISCIPLINES.map((d) => (
     <li
       key={d.name}
-      className="shrink-0 px-4 md:px-5 py-2.5 md:py-3 text-[11px] md:text-[12px] font-mono tracking-[0.2em] uppercase whitespace-nowrap"
-      style={{ backgroundColor: d.tone.bg, color: d.tone.ink }}
+      className="shrink-0 inline-flex items-center gap-2.5 px-4 md:px-5 py-2.5 md:py-3 border text-[11px] md:text-[12px] font-mono tracking-[0.2em] uppercase whitespace-nowrap"
+      style={{ borderColor: alpha(T_COVER.ink, 0.28), color: alpha(T_COVER.ink, 0.9) }}
     >
+      <span aria-hidden className="w-2 h-2" style={{ backgroundColor: serviceTone(d.slug).bg, outline: `1px solid ${alpha(T_COVER.ink, 0.35)}` }} />
       {d.name}
     </li>
   ))
@@ -621,15 +620,16 @@ function Principles() {
 }
 
 function RuleCard({ index, title, body, tall }: { index: number; title: string; body: string; tall?: boolean }) {
-  const t = CARD_TONES[index % CARD_TONES.length]
+  const t = CARD
   return (
     <article
-      className={`flex flex-col justify-between p-6 md:p-8 ${tall ? "h-[min(62svh,560px)] min-h-[380px]" : "min-h-[320px]"}`}
+      className={`relative flex flex-col justify-between p-6 md:p-8 border border-black/10 ${tall ? "h-[min(62svh,560px)] min-h-[380px]" : "min-h-[320px]"}`}
       style={{ backgroundColor: t.bg, color: t.ink }}
     >
+      <span aria-hidden className="absolute top-0 left-0 h-[3px] w-12" style={{ backgroundColor: ACCENT }} />
       <span
-        className="font-semibold tabular-nums tracking-[-0.05em] leading-[0.8]"
-        style={{ fontSize: "clamp(64px, 7vw, 120px)" }}
+        className="font-medium tabular-nums tracking-[-0.05em] leading-[0.8]"
+        style={{ fontSize: "clamp(56px, 6vw, 104px)", color: alpha(t.ink, 0.18) }}
       >
         {String(index + 1).padStart(2, "0")}
       </span>
@@ -971,7 +971,7 @@ function Next() {
           Tell us what you are trying to get to market. We will tell you how we would do it.
         </p>
         <div className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-          <ContactCTA variant="light" arrow="right">
+          <ContactCTA variant="dark" arrow="right">
             Start a conversation
           </ContactCTA>
           <Link

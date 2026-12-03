@@ -67,24 +67,26 @@ export default async function ServicePage({
     <>
       <FloatingNav />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
-        <header style={{ backgroundColor: tone.bg, color: tone.ink }}>
-          <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-16 md:pb-24">
+        <header className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
+          <div className="pt-32 md:pt-40 pb-16 md:pb-24">
             <Link
               href="/services"
-              className="inline-block mb-12 md:mb-16 text-[10px] font-mono tracking-[0.25em] uppercase opacity-80 hover:opacity-100 transition-opacity duration-500"
+              className="inline-block mb-12 md:mb-16 text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/50 hover:text-[var(--2pt-black)] transition-colors duration-500"
             >
               ← All services
             </Link>
-            <p className="mb-6 text-[10px] font-mono tracking-[0.3em] uppercase tabular-nums">
+            <p className="flex items-center gap-2.5 mb-6 text-[10px] font-mono tracking-[0.3em] uppercase tabular-nums text-[var(--2pt-black)]/50">
+              <span aria-hidden className="w-2.5 h-2.5" style={{ backgroundColor: tone.bg }} />
               {s.index} / {SERVICES.length.toString().padStart(2, "0")} · Discipline
             </p>
-            <h1 className="text-[48px] md:text-[80px] lg:text-[96px] min-[1920px]:text-[120px] font-medium tracking-[-0.035em] leading-[0.98]">
+            <h1 className="text-[48px] md:text-[80px] lg:text-[96px] min-[1920px]:text-[120px] font-medium tracking-[-0.035em] leading-[0.98] text-[var(--2pt-black)]">
               {s.name}.
             </h1>
-            <p className="mt-6 text-[22px] md:text-[32px] min-[1920px]:text-[38px] font-medium tracking-[-0.02em] leading-[1.2] max-w-[820px] [text-wrap:balance]">
+            <p className="mt-6 text-[22px] md:text-[32px] min-[1920px]:text-[38px] font-medium tracking-[-0.02em] leading-[1.2] max-w-[820px] text-[var(--2pt-black)]/55 [text-wrap:balance]">
               {s.tagline}
             </p>
           </div>
+          <div className="h-[3px] w-full" style={{ backgroundColor: tone.bg }} />
         </header>
 
         <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
@@ -139,10 +141,7 @@ export default async function ServicePage({
                   <li key={st.name} className="py-6 md:py-7 border-b border-[var(--2pt-black)]/10 last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0 md:[&:nth-last-child(2)]:border-b lg:[&:nth-last-child(2)]:border-b-0">
                     <div className="flex items-baseline justify-between gap-4">
                       <span className="text-[18px] md:text-[20px] font-medium tracking-[-0.015em] text-[var(--2pt-black)]">
-                        <span
-                          className="inline-flex items-center justify-center w-7 h-7 mr-3 align-middle text-[10px] font-mono tabular-nums"
-                          style={{ backgroundColor: tone.bg, color: tone.ink }}
-                        >
+                        <span className="inline-block w-7 mr-2 align-baseline text-[10px] font-mono tabular-nums text-[var(--2pt-black)]/40">
                           {(i + 1).toString().padStart(2, "0")}
                         </span>
                         {st.name}
@@ -220,13 +219,7 @@ export default async function ServicePage({
                       className="group flex items-baseline justify-between gap-6 py-4 md:py-5"
                     >
                       <span className="flex items-center gap-4 text-[18px] md:text-[22px] font-medium tracking-[-0.02em] text-[var(--2pt-black)]">
-                        <span
-                          aria-hidden
-                          className="flex items-center justify-center w-8 h-8 shrink-0 text-[10px] font-mono tabular-nums transition-transform duration-500 group-hover:-translate-y-0.5"
-                          style={{ backgroundColor: serviceTone(o.slug).bg, color: serviceTone(o.slug).ink }}
-                        >
-                          {o.index}
-                        </span>
+                        <span aria-hidden className="w-2.5 h-2.5 shrink-0" style={{ backgroundColor: serviceTone(o.slug).bg }} />
                         <span className="group-hover:underline underline-offset-4 decoration-1">{o.name}</span>
                       </span>
                       <span className="hidden sm:block text-[14px] text-[var(--2pt-black)]/50 text-right">

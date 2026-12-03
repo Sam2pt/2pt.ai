@@ -73,11 +73,9 @@ export default async function CasePage({
             </Link>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-end">
               <div className="md:col-span-7">
-                <p
-                  className="inline-flex flex-wrap items-center gap-x-2 px-3 py-2 mb-7 text-[10px] font-mono tracking-[0.28em] uppercase"
-                  style={{ backgroundColor: tone.bg, color: tone.ink }}
-                >
-                  <span>{c.client}</span>
+                <p className="flex flex-wrap items-center gap-x-2 mb-7 text-[10px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-black)]/55">
+                  <span aria-hidden className="w-2 h-2 mr-1" style={{ backgroundColor: tone.bg }} />
+                  <span className="text-[var(--2pt-black)]/80">{c.client}</span>
                   {c.brand ? <span>· {c.brand}</span> : null}
                   <span>· {c.year}</span>
                 </p>
@@ -129,26 +127,22 @@ export default async function CasePage({
           </header>
         </div>
 
-        {/* Metric band: the case's own two-tone pair, full bleed */}
-        <section
-          aria-label="Headline outcomes"
-          className="mt-16 md:mt-24"
-          style={{ backgroundColor: tone.bg, color: tone.ink }}
-        >
-          <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3">
+        {/* Headline outcomes: neutral, with a thin rule in the case's colour */}
+        <section aria-label="Headline outcomes" className="mt-16 md:mt-24 max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
+          <div className="h-[3px] w-full" style={{ backgroundColor: tone.bg }} />
+          <div className="grid grid-cols-1 md:grid-cols-3 border-b border-[var(--2pt-black)]/10">
             {c.metrics.map((m, i) => (
               <div
                 key={m.label}
-                className={`py-10 md:py-16 ${i > 0 ? "border-t md:border-t-0 md:border-l md:pl-10" : ""} ${i < c.metrics.length - 1 ? "md:pr-10" : ""}`}
-                style={{ borderColor: `color-mix(in srgb, ${tone.ink} 30%, transparent)` }}
+                className={`py-10 md:py-14 ${i > 0 ? "border-t md:border-t-0 md:border-l border-[var(--2pt-black)]/10 md:pl-10" : ""} ${i < c.metrics.length - 1 ? "md:pr-10" : ""}`}
               >
                 <div
-                  className="font-medium tracking-[-0.035em] leading-[0.95] [text-wrap:balance]"
-                  style={{ fontSize: "clamp(40px, 5vw, 76px)" }}
+                  className="font-medium tracking-[-0.035em] leading-[0.95] text-[var(--2pt-black)] [text-wrap:balance]"
+                  style={{ fontSize: "clamp(36px, 4.4vw, 64px)" }}
                 >
                   {m.value}
                 </div>
-                <div className="mt-4 text-[11px] font-mono tracking-[0.2em] uppercase leading-[1.5] max-w-[260px]">
+                <div className="mt-4 text-[11px] font-mono tracking-[0.2em] uppercase leading-[1.5] max-w-[260px] text-[var(--2pt-black)]/50">
                   {m.label}
                 </div>
               </div>
@@ -158,7 +152,7 @@ export default async function CasePage({
 
         <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
           {/* Brief + Approach */}
-          <section className="py-20 md:py-28 border-b border-[var(--2pt-black)]/10">
+          <section className="py-20 md:py-28">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
               <div className="md:col-span-5">
                 <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/40 mb-6">
@@ -180,15 +174,15 @@ export default async function CasePage({
           </section>
         </div>
 
-        {/* Optional pull quote on the case's colour */}
+        {/* Optional pull quote: neutral, marked by a rule in the case's colour */}
         {c.quote ? (
-          <section style={{ backgroundColor: tone.bg, color: tone.ink }}>
-            <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 py-20 md:py-28">
-              <blockquote className="max-w-[920px]">
-                <p className="text-[26px] md:text-[40px] min-[1920px]:text-[46px] font-medium tracking-[-0.025em] leading-[1.22] [text-wrap:balance]">
+          <section className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
+            <div className="py-16 md:py-24 border-t border-[var(--2pt-black)]/10">
+              <blockquote className="max-w-[920px] border-l-[3px] pl-6 md:pl-10" style={{ borderColor: tone.bg }}>
+                <p className="text-[24px] md:text-[36px] min-[1920px]:text-[42px] font-medium tracking-[-0.025em] leading-[1.25] text-[var(--2pt-black)] [text-wrap:balance]">
                   &ldquo;{c.quote.body}&rdquo;
                 </p>
-                <footer className="mt-8 text-[11px] font-mono tracking-[0.25em] uppercase">
+                <footer className="mt-8 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/50">
                   {c.quote.attribution}
                 </footer>
               </blockquote>
@@ -198,7 +192,7 @@ export default async function CasePage({
 
         <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
           {/* Deliverables, with the secondary image held small alongside */}
-          <section className={`py-20 md:py-28 ${c.quote ? "" : "border-t border-[var(--2pt-black)]/10"}`}>
+          <section className="py-20 md:py-28 border-t border-[var(--2pt-black)]/10">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
               <div className="md:col-span-5">
                 <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/40 mb-6">
@@ -219,10 +213,7 @@ export default async function CasePage({
               <ul className="md:col-span-7 divide-y divide-[var(--2pt-black)]/10 border-y border-[var(--2pt-black)]/10">
                 {c.deliverables.map((d, i) => (
                   <li key={d} className="flex gap-5 md:gap-7 py-5 md:py-6 items-center">
-                    <span
-                      className="shrink-0 flex items-center justify-center w-8 h-8 text-[10px] font-mono tabular-nums"
-                      style={{ backgroundColor: tone.bg, color: tone.ink }}
-                    >
+                    <span className="shrink-0 w-6 text-[10px] font-mono tabular-nums text-[var(--2pt-black)]/40">
                       {(i + 1).toString().padStart(2, "0")}
                     </span>
                     <span className="text-[16px] md:text-[18px] text-[var(--2pt-black)]/85 leading-[1.45]">
@@ -234,12 +225,11 @@ export default async function CasePage({
             </div>
           </section>
 
-          {/* Up next, on the next case's colour */}
+          {/* Up next */}
           <section className="pb-16 md:pb-20">
             <Link
               href={`/work/${next.slug}`}
-              className="group grid grid-cols-[88px_1fr] md:grid-cols-[140px_1fr_auto] gap-5 md:gap-10 items-center p-4 md:p-6 transition-transform duration-500 hover:-translate-y-0.5"
-              style={{ backgroundColor: nextTone.bg, color: nextTone.ink }}
+              className="group grid grid-cols-[88px_1fr] md:grid-cols-[140px_1fr_auto] gap-5 md:gap-10 items-center p-4 md:p-6 bg-[var(--2pt-white)] border border-[var(--2pt-black)]/10 hover:border-[var(--2pt-black)]/25 transition-colors duration-500"
               aria-label={`Open the ${next.client} case study`}
             >
               <CaseVisual
@@ -251,14 +241,15 @@ export default async function CasePage({
                 sizes="140px"
               />
               <div className="min-w-0">
-                <p className="text-[10px] font-mono tracking-[0.25em] uppercase mb-3">
+                <p className="flex items-center gap-2 text-[10px] font-mono tracking-[0.25em] uppercase mb-3 text-[var(--2pt-black)]/50">
+                  <span aria-hidden className="w-2 h-2" style={{ backgroundColor: nextTone.bg }} />
                   Up next · {next.client}
                 </p>
-                <h3 className="text-[22px] md:text-[40px] font-medium tracking-[-0.025em] leading-[1.1] [text-wrap:balance]">
+                <h3 className="text-[22px] md:text-[36px] font-medium tracking-[-0.025em] leading-[1.1] text-[var(--2pt-black)] [text-wrap:balance]">
                   {next.title}
                 </h3>
               </div>
-              <span aria-hidden className="hidden md:block text-[28px] pr-2 transition-transform duration-500 group-hover:translate-x-1">
+              <span aria-hidden className="hidden md:block text-[24px] pr-2 text-[var(--2pt-black)]/40 group-hover:text-[var(--2pt-black)] transition-[color,transform] duration-500 group-hover:translate-x-1">
                 →
               </span>
             </Link>

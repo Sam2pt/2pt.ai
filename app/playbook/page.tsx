@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
-import { TONES } from "@/lib/palette"
 
 /**
  * /playbook: private-link doc surfacing how the studio works.
@@ -756,8 +755,6 @@ function Disciplines() {
   )
 }
 
-const SECTION_TONES = Object.values(TONES)
-
 function Section({
   id,
   number,
@@ -775,10 +772,8 @@ function Section({
       aria-labelledby={`${id}-title`}
       className="scroll-mt-24 mb-14 md:mb-20"
     >
-      <span
-        className="inline-flex items-center justify-center w-9 h-9 mb-5 text-[11px] font-mono font-semibold tabular-nums tracking-[0.05em]"
-        style={{ backgroundColor: SECTION_TONES[(Number(number) - 1) % SECTION_TONES.length].bg, color: SECTION_TONES[(Number(number) - 1) % SECTION_TONES.length].ink }}
-      >
+      <span className="flex items-center gap-2.5 mb-5 text-[11px] font-mono tabular-nums tracking-[0.2em] text-[var(--2pt-black)]/50">
+        <span aria-hidden className="w-1.5 h-1.5 bg-[var(--2pt-accent)]" />
         {number}
       </span>
       <h2

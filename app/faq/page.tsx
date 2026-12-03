@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { FAQ, FAQ_CATEGORIES, type FAQItem } from "@/lib/faq"
 import { FloatingNav } from "@/components/ui/floating-nav"
-import { TONES, type Tone } from "@/lib/palette"
 import { ContactCTA } from "@/components/ui/contact-cta"
 
 // Each answer is quoted alone by search and AI assistants, so it must stand alone.
@@ -64,14 +63,6 @@ const breadcrumbSchema = {
   ],
 }
 
-const SECTION_TONES: Tone[] = [
-  TONES.aubergineLime,
-  TONES.butterCobalt,
-  TONES.forestMint,
-  TONES.pinkTomato,
-  TONES.navyOrange,
-  TONES.tealPeach,
-]
 
 function groupByCategory(items: FAQItem[]) {
   return FAQ_CATEGORIES.map((cat) => ({
@@ -79,7 +70,7 @@ function groupByCategory(items: FAQItem[]) {
     items: items.filter((i) => i.category === cat.id),
   }))
     .filter((s) => s.items.length > 0)
-    .map((s, i) => ({ ...s, index: i, tone: SECTION_TONES[i % SECTION_TONES.length] }))
+    .map((s, i) => ({ ...s, index: i }))
 }
 
 export default function FAQPage() {
@@ -135,11 +126,7 @@ export default function FAQPage() {
                     href={`#${slugify(s.label)}`}
                     className="hover:text-[var(--2pt-black)] transition-colors duration-500"
                   >
-                    <span
-                      aria-hidden
-                      className="inline-block w-2 h-2 mr-2.5 align-[1px]"
-                      style={{ backgroundColor: s.tone.bg, boxShadow: `inset 0 0 0 2px ${s.tone.ink}` }}
-                    />
+                    <span aria-hidden className="inline-block w-1.5 h-1.5 mr-2.5 align-[2px] bg-[var(--2pt-black)]/25" />
                     {s.label}
                     <span className="ml-2 text-[var(--2pt-black)]/30 tabular-nums">
                       {s.items.length.toString().padStart(2, "0")}
@@ -158,17 +145,15 @@ export default function FAQPage() {
                 id={slugify(s.label)}
                 aria-labelledby={`heading-${slugify(s.label)}`}
               >
-                <div
-                  className="mb-2 flex items-end justify-between gap-6 px-6 md:px-8 py-7 md:py-9"
-                  style={{ backgroundColor: s.tone.bg, color: s.tone.ink }}
-                >
+                <div className="mb-2 flex items-end justify-between gap-6 pt-6 pb-6 md:pb-8 border-t border-[var(--2pt-black)]">
                   <h2
                     id={`heading-${slugify(s.label)}`}
-                    className="text-[28px] md:text-[40px] font-medium tracking-[-0.03em] leading-[1.0] [text-wrap:balance]"
+                    className="flex items-baseline gap-3 text-[28px] md:text-[40px] font-medium tracking-[-0.03em] leading-[1.0] text-[var(--2pt-black)] [text-wrap:balance]"
                   >
+                    <span aria-hidden className="shrink-0 w-2.5 h-2.5 bg-[var(--2pt-accent)] -translate-y-1" />
                     {s.label}
                   </h2>
-                  <span className="shrink-0 text-[10px] md:text-[11px] font-mono tabular-nums tracking-[0.25em] uppercase">
+                  <span className="shrink-0 text-[10px] md:text-[11px] font-mono tabular-nums tracking-[0.25em] uppercase text-[var(--2pt-black)]/50">
                     {String(s.index + 1).padStart(2, "0")} · {s.items.length} questions
                   </span>
                 </div>

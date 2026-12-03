@@ -5,7 +5,6 @@ import { ContactCTA } from "@/components/ui/contact-cta"
 import { CASES } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
-import { TONES } from "@/lib/palette"
 
 // Each case carries its own two-tone pair (lib/work-tones) on the metric band.
 
@@ -37,7 +36,7 @@ export default function WorkIndexPage() {
         <div className="max-w-[1500px] min-[1920px]:max-w-[1760px] mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-24 md:pb-36">
           {/* Clean eyebrow */}
           <div className="mb-10 md:mb-14 flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
-            <span className="w-2 h-2" style={{ backgroundColor: TONES.aubergineLime.bg, boxShadow: `inset 0 0 0 2px ${TONES.aubergineLime.ink}` }} />
+            <span className="w-2 h-2 bg-[var(--2pt-black)]/70" />
             <span>Work</span>
           </div>
 
@@ -48,7 +47,7 @@ export default function WorkIndexPage() {
               style={{ fontSize: "clamp(56px, 11vw, 180px)" }}
             >
               <span className="block">The work</span>
-              <span className="block mt-[0.16em]"><span className="[box-decoration-break:clone] [-webkit-box-decoration-break:clone] px-[0.08em] leading-[1.04]" style={{ backgroundColor: TONES.aubergineLime.bg, color: TONES.aubergineLime.ink }}>the brands own.</span></span>
+              <span className="block text-[var(--2pt-black)]/45">the brands own.</span>
             </h1>
             <p className="mt-10 text-[17px] md:text-[20px] min-[1920px]:text-[22px] leading-[1.5] text-[var(--2pt-black)]/75 max-w-[700px]">
               Selected work from the studio. Strategy, creative, media and the
@@ -138,37 +137,35 @@ function CasePanel({
         }
       />
 
-      <div className="flex-1 flex flex-col" style={{ backgroundColor: tone.bg, color: tone.ink }}>
-      <div className="flex-1 p-5 md:p-6">
-        <h3 className="text-[24px] md:text-[30px] min-[1920px]:text-[34px] font-medium tracking-[-0.025em] leading-[1.05] [text-wrap:balance]">
+      <div className="flex-1 flex flex-col bg-[var(--2pt-white)] border border-t-0 border-[var(--2pt-black)]/10">
+      <div className="flex-1 px-5 md:px-6 pt-5 md:pt-6 pb-4">
+        <h3 className="flex items-center gap-2.5 text-[22px] md:text-[26px] min-[1920px]:text-[30px] font-medium tracking-[-0.025em] leading-[1.1] text-[var(--2pt-black)] [text-wrap:balance]">
+          <span aria-hidden className="w-2 h-2 shrink-0" style={{ backgroundColor: tone.bg }} />
           {c.client}
         </h3>
-        <p className="mt-2 text-[14px] md:text-[15px] leading-[1.4] [text-wrap:balance]">
+        <p className="mt-2 text-[14px] md:text-[15px] leading-[1.45] text-[var(--2pt-black)]/60 [text-wrap:balance]">
           {c.title}
         </p>
       </div>
 
-      <div
-        className="mx-5 md:mx-6 py-4 md:py-5 flex items-end justify-between gap-4 border-t"
-        style={{ borderColor: `color-mix(in srgb, ${tone.ink} 35%, transparent)` }}
-      >
+      <div className="mx-5 md:mx-6 py-4 md:py-5 flex items-end justify-between gap-4 border-t border-[var(--2pt-black)]/10">
         {heroMetric ? (
           <div className="flex flex-col gap-1.5 min-w-0">
-            <span className="text-[26px] md:text-[30px] font-semibold tabular-nums tracking-[-0.025em] leading-none whitespace-nowrap">
+            <span className="text-[22px] md:text-[26px] font-medium tabular-nums tracking-[-0.025em] leading-none whitespace-nowrap text-[var(--2pt-black)]">
               {heroMetric.value}
             </span>
-            <span className="text-[10px] font-mono tracking-[0.2em] uppercase leading-[1.35]">
+            <span className="text-[10px] font-mono tracking-[0.2em] uppercase leading-[1.35] text-[var(--2pt-black)]/50">
               {heroMetric.label}
             </span>
           </div>
         ) : (
-          <span className="text-[10px] font-mono tracking-[0.25em] uppercase">
+          <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/50">
             {c.sector}
           </span>
         )}
         <span
           aria-hidden
-          className="shrink-0 whitespace-nowrap text-[11px] font-mono tracking-[0.2em] uppercase transition-transform duration-500 group-hover:translate-x-1"
+          className="shrink-0 whitespace-nowrap text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/40 group-hover:text-[var(--2pt-black)] transition-[color,transform] duration-500 group-hover:translate-x-1"
         >
           Open →
         </span>
