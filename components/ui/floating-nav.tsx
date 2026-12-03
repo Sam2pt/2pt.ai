@@ -97,13 +97,6 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
                   </Link>
                 )
               })}
-              <button
-                type="button"
-                onClick={() => openContactModal()}
-                className="ml-1 px-4 py-2 rounded-full text-[11px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-black)]/60 hover:text-[var(--2pt-black)] hover:bg-[var(--2pt-black)]/[0.035] transition-colors duration-500"
-              >
-                Talk
-              </button>
             </div>
           </nav>
 

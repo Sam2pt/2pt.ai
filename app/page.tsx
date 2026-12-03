@@ -14,8 +14,8 @@ export default function Home() {
       <main className="min-h-screen [overflow-x:clip]">
         <div className="hidden md:contents">
           <CaseStack />
-          <MethodSection />
           <ServicesSection />
+          <MethodSection />
           <ContactSection />
         </div>
         <div className="md:hidden">
