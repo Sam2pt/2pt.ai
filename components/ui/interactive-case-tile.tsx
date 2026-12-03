@@ -127,6 +127,7 @@ export function InteractiveCaseTile({
             index={index}
             imageSrc={c.imageSrc}
             imageAlt={c.client}
+            imagePosition={c.imagePosition}
           />
         </div>
 

@@ -70,6 +70,7 @@ export function PosterTile({
   primitive = "orb",
   imageSrc,
   imageAlt,
+  imagePosition,
   label,
   aspect = "4/5",
   index,
@@ -79,6 +80,7 @@ export function PosterTile({
   primitive?: Primitive
   imageSrc?: string
   imageAlt?: string
+  imagePosition?: string
   label?: string
   aspect?: "4/5" | "1/1" | "16/9" | "3/4" | "5/4"
   index?: string
@@ -104,6 +106,7 @@ export function PosterTile({
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
+            style={{ objectPosition: imagePosition ?? "center" }}
           />
           {/* Subtle canvas wash to unify photography with dark system */}
           <div

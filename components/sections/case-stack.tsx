@@ -135,6 +135,7 @@ function CaseSlide({
           sizes="100vw"
           className="object-cover"
           style={{
+            objectPosition: c.imagePosition ?? "center",
             transform: `scale(1.08) translate(${tilt.x * -14}px, ${tilt.y * -14}px)`,
             transition: "transform 1200ms cubic-bezier(0.22,1,0.36,1)",
           }}

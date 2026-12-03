@@ -78,6 +78,7 @@ export default async function CasePage({
             label={c.sector}
             imageSrc={c.imageSrc}
             imageAlt={c.client}
+            imagePosition={c.imagePosition}
             className="w-full"
           />
         </section>
@@ -257,6 +258,7 @@ export default async function CasePage({
                     aspect="4/5"
                     imageSrc={next.imageSrc}
                     imageAlt={next.client}
+                    imagePosition={next.imagePosition}
                   />
                 </div>
                 <div className="md:col-span-8">

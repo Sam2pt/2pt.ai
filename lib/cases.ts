@@ -59,6 +59,10 @@ export type CaseStudy = {
   primitive: "orb" | "arc" | "mesh" | "spire" | "contour" | "wedge"
   /** Optional real image path once photography lands. */
   imageSrc?: string
+  /** CSS object-position for the hero image. Use to keep the subject
+      visible when the image is full-bleed and cropped at viewport
+      aspect ratios. Defaults to "center". */
+  imagePosition?: string
   /** Optional mid-page secondary image for the detail view. */
   secondaryImageSrc?: string
   /** Soft-delete switch. Defaults to true. */
@@ -160,7 +164,12 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "green",
     primitive: "arc",
+    // All Barker lifestyle shots in Box have baked-in ad copy at the
+    // bottom. Using the puppy frame but aligning the crop high so the
+    // dog's face is the focal point and the baked-in caption sits below
+    // the visible area in viewport-sized hero crops.
     imageSrc: "/images/work/barker-beds/barker-puppy.jpg",
+    imagePosition: "center 15%",
     secondaryImageSrc: "/images/work/barker-beds/barker-cordura.png",
   },
   {
@@ -192,7 +201,11 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "rose",
     primitive: "orb",
-    imageSrc: "/images/dreamies-osakashoot-highres-65.jpg",
+    // Swapped to the cleaner kitten+pack shot — no baked-in ad copy,
+    // subject sits centre-right so a bottom overlay reads against the
+    // sofa / pack in the frame.
+    imageSrc: "/images/work/dreamies/dreamies-shot-4.jpg",
+    imagePosition: "center 40%",
     secondaryImageSrc: "/images/work/dreamies/dreamies-bite.png",
   },
   {
@@ -224,7 +237,11 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "amber",
     primitive: "contour",
-    imageSrc: "/images/work/pedigree/pedigree-aleksandra-1.jpg",
+    // Swapped to the clean cocker spaniel portrait — no competing
+    // packshot in the frame, dog centred, wide landscape that holds
+    // the viewport crop well with the subject in the lower third.
+    imageSrc: "/images/work/pedigree/pedigree-johannes-1.jpg",
+    imagePosition: "center 55%",
     secondaryImageSrc: "/images/work/pedigree/pedigree-ecosystem.png",
   },
   {
