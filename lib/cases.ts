@@ -343,9 +343,9 @@ const ALL_CASES: CaseStudy[] = [
     approach:
       "Rebuild the social surface around short-form, build a modular shoot system so creative keeps shipping at the pace the algorithms reward, and stand up a shopper layer that reconnects the feed to the fridge. One voice, many formats, year-round.",
     metrics: [
-      { value: "Award-winning", label: "Showcase case 2022*" },
-      { value: "365", label: "Always-on calendar*" },
-      { value: "Multi-format", label: "Modular shoot system*" },
+      { value: "Award-winning", label: "YAZOO Showcase 2022" },
+      { value: "365", label: "Days a year, always on" },
+      { value: "Multi-format", label: "Modular shoot system" },
     ],
     deliverables: [
       "Always-on social content system",
