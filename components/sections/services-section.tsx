@@ -1,46 +1,106 @@
-"use client"
-
 import Link from "next/link"
-import Image from "next/image"
-import { SERVICES } from "@/lib/services"
 
 /**
- * Services — the "what we sell" centrepiece.
+ * Services — the plain menu.
  *
- * Previously six small tiles in a grid; now six full-row disciplines
- * with real client imagery, written capabilities, and a clear link
- * through to the detail page. Each row renders like a magazine
- * section: discipline name at scale, body text, image cluster.
+ * Previously tried to be clever: magazine rows with image clusters and
+ * tagline headlines. The client reaction was blunt — "looks terrible,
+ * just give me a clear list." Fair.
  *
- * This is what a buyer reads to answer "what do you actually do."
+ * So this is the boring-done-well version. Six disciplines down the
+ * page, each with the capabilities underneath in plain English. No
+ * images, no clever framing, no clusters. Buyers can skim it, know
+ * what they can hire 2pt for, and move on.
  */
 
-const SERVICE_IMAGES: Record<string, string[]> = {
-  strategy: [
-    "/images/work/yamaha/yamaha-highres-61.jpg",
-    "/images/work/barker-beds/barker-crate.jpg",
-  ],
-  creative: [
-    "/images/dreamies-osakashoot-highres-65.jpg",
-    "/images/work/dreamies/dreamies-bite.png",
-  ],
-  media: [
-    "/images/harkenall-1.jpg",
-    "/images/work/harken-sweets/harken-walmart-purple.png",
-  ],
-  brand: [
-    "/images/work/pedigree/pedigree-aleksandra-1.jpg",
-    "/images/work/pedigree/pedigree-ecosystem.png",
-  ],
-  "customer-intelligence": [
-    "/images/work/barker-beds/barker-puppy.jpg",
-    "/images/work/barker-beds/barker-cordura.png",
-  ],
-  technology: [
-    "/images/work/yamaha/yamaha-mopiano.png",
-    "/images/work/harken-sweets/harken-crunchy.png",
-  ],
+type Service = {
+  index: string
+  name: string
+  lead: string
+  capabilities: string[]
+  href: string
 }
+
+const SERVICES: Service[] = [
+  {
+    index: "01",
+    name: "Strategy",
+    lead: "The plan to take a product from zero to 100.",
+    capabilities: [
+      "Go-to-market strategy",
+      "Product definition and positioning",
+      "Brand and audience strategy",
+      "Growth and operating-model design",
+      "Measurement framework",
+    ],
+    href: "/services/strategy",
+  },
+  {
+    index: "02",
+    name: "Creative",
+    lead: "Campaigns, content and the systems to ship them at pace.",
+    capabilities: [
+      "Campaign concept and creative platform",
+      "Content and editorial systems",
+      "Generative variant pipelines",
+      "Pre-flight creative scoring",
+      "Production design and art direction",
+    ],
+    href: "/services/creative",
+  },
+  {
+    index: "03",
+    name: "Media & Performance",
+    lead: "Retail, paid, and AI search. Planned and bid together.",
+    capabilities: [
+      "Retail media (Amazon, Walmart, Instacart)",
+      "Paid search, paid social, programmatic",
+      "GEO and answer-engine optimisation",
+      "Always-on bidding systems",
+      "Incrementality and attribution",
+    ],
+    href: "/services/media",
+  },
+  {
+    index: "04",
+    name: "Brand",
+    lead: "Voice, compliance and localisation for the AI era of output.",
+    capabilities: [
+      "Brand platform and voice",
+      "Claims, legal and regulatory review",
+      "Market-by-market localisation",
+      "Brand monitoring and GEO",
+      "Visual identity systems",
+    ],
+    href: "/services/brand",
+  },
+  {
+    index: "05",
+    name: "Customer intelligence",
+    lead: "The customer view the leadership team actually uses.",
+    capabilities: [
+      "Cohort growth and retention scoring",
+      "Portfolio and shared-brand learning",
+      "Segmentation inside the CDP",
+      "Lifetime value and retention plays",
+      "Executive dashboards",
+    ],
+    href: "/services/customer-intelligence",
+  },
+  {
+    index: "06",
+    name: "Technology",
+    lead: "The integrations and agents that make the rest real.",
+    capabilities: [
+      "Platform integration across the stack",
+      "Custom internal tooling",
+      "Agent systems for marketing",
+      "Production AI, handed over",
+      "Anthropic Claude Partner Network",
+    ],
+    href: "/services/technology",
+  },
+]
 
 export function ServicesSection() {
   return (
@@ -49,22 +109,19 @@ export function ServicesSection() {
       aria-label="Services"
       className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] py-24 md:py-36 px-6 md:px-12"
     >
-      <div className="max-w-[1700px] mx-auto">
-        {/* Header */}
-        <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 md:mb-20 max-w-[1500px]">
+      <div className="max-w-[1500px] mx-auto">
+        {/* Header — flat, no clever subhead */}
+        <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 md:mb-20">
           <div>
-            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-6">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)] mr-3 translate-y-[-1px]" />
-              What we do
+            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-5 flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              Services
             </p>
             <h2
-              className="font-medium tracking-[-0.025em] leading-[1.02] text-[var(--2pt-black)] [text-wrap:balance]"
-              style={{ fontSize: "clamp(36px, 5vw, 72px)" }}
+              className="font-semibold tracking-[-0.03em] leading-[0.95] text-[var(--2pt-black)]"
+              style={{ fontSize: "clamp(36px, 5.2vw, 84px)" }}
             >
-              Six disciplines, one studio.{" "}
-              <span className="text-[var(--2pt-black)]/55">
-                Pick one, pick all six.
-              </span>
+              What we do.
             </h2>
           </div>
           <Link
@@ -78,92 +135,48 @@ export function ServicesSection() {
           </Link>
         </header>
 
-        {/* Six rows */}
+        {/* Six disciplines, each as a single clean row */}
         <div className="border-t border-[var(--2pt-black)]/10">
-          {SERVICES.map((s, idx) => {
-            const images = SERVICE_IMAGES[s.slug] ?? []
-            const alignRight = idx % 2 === 1
-            return (
-              <Link
-                key={s.slug}
-                href={`/services/${s.slug}`}
-                className="group relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 py-10 md:py-14 border-b border-[var(--2pt-black)]/10 hover:bg-[var(--2pt-black)]/[0.015] transition-colors duration-500"
-              >
-                {/* Index + name */}
-                <div
-                  className={`md:col-span-5 ${alignRight ? "md:order-2" : ""} flex flex-col justify-center`}
-                >
-                  <div className="flex items-baseline gap-4 mb-3">
-                    <span className="text-[11px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40">
-                      {s.index}
-                    </span>
-                    <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/40">
-                      Discipline
-                    </span>
-                  </div>
-                  <h3
-                    className="font-medium tracking-[-0.025em] leading-[0.98] text-[var(--2pt-black)] group-hover:text-[var(--2pt-green)] transition-colors duration-500"
-                    style={{ fontSize: "clamp(40px, 6vw, 88px)" }}
-                  >
-                    {s.name}.
-                  </h3>
-                  <p className="mt-5 text-[15px] md:text-[17px] leading-[1.55] text-[var(--2pt-black)]/70 max-w-[480px]">
-                    {s.lead}
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-black)]/55">
-                    {s.capabilities.slice(0, 3).map((cap) => (
-                      <span key={cap.title} className="inline-flex items-baseline gap-1.5">
-                        <span className="w-1 h-1 rounded-full bg-[var(--2pt-black)]/25" />
-                        {cap.title}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Image cluster */}
-                <div
-                  className={`md:col-span-7 ${alignRight ? "md:order-1" : ""} grid grid-cols-5 gap-3 md:gap-4 items-stretch`}
-                >
-                  {/* Big primary image */}
-                  <div className="col-span-3 relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
-                    {images[0] ? (
-                      <Image
-                        src={images[0]}
-                        alt={`${s.name} — example`}
-                        fill
-                        sizes="(max-width: 768px) 60vw, 35vw"
-                        className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.04]"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 bg-[var(--2pt-black)]/5" />
-                    )}
-                  </div>
-                  {/* Secondary image */}
-                  <div className="col-span-2 relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
-                    {images[1] ? (
-                      <Image
-                        src={images[1]}
-                        alt={`${s.name} — example`}
-                        fill
-                        sizes="(max-width: 768px) 40vw, 23vw"
-                        className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.04]"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 bg-[var(--2pt-black)]/5" />
-                    )}
-                  </div>
-                </div>
-
-                {/* Arrow */}
-                <span
-                  aria-hidden
-                  className="hidden md:inline-block absolute top-10 md:top-14 right-0 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/35 group-hover:text-[var(--2pt-black)] transition-colors duration-500"
-                >
-                  Read →
+          {SERVICES.map((s) => (
+            <Link
+              key={s.index}
+              href={s.href}
+              className="group grid grid-cols-12 gap-6 md:gap-10 items-start py-8 md:py-12 border-b border-[var(--2pt-black)]/10 hover:bg-[var(--2pt-black)]/[0.015] transition-colors duration-500"
+            >
+              {/* Index */}
+              <div className="col-span-2 md:col-span-1">
+                <span className="text-[11px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40 block pt-3">
+                  {s.index}
                 </span>
-              </Link>
-            )
-          })}
+              </div>
+
+              {/* Name + lead */}
+              <div className="col-span-10 md:col-span-5">
+                <h3
+                  className="font-medium tracking-[-0.02em] leading-[1.0] text-[var(--2pt-black)] group-hover:text-[var(--2pt-green)] transition-colors duration-500"
+                  style={{ fontSize: "clamp(28px, 3.4vw, 48px)" }}
+                >
+                  {s.name}
+                </h3>
+                <p className="mt-3 text-[15px] md:text-[17px] leading-[1.45] text-[var(--2pt-black)]/70 max-w-[440px]">
+                  {s.lead}
+                </p>
+              </div>
+
+              {/* Capabilities list */}
+              <ul className="col-span-12 md:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 pt-1">
+                {s.capabilities.map((cap) => (
+                  <li
+                    key={cap}
+                    className="flex gap-3 text-[14px] md:text-[15px] leading-[1.5] text-[var(--2pt-black)]/70"
+                  >
+                    <span className="mt-[0.65em] h-px w-3 bg-[var(--2pt-black)]/25 shrink-0" />
+                    <span>{cap}</span>
+                  </li>
+                ))}
+              </ul>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

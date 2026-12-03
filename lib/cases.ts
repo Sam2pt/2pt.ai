@@ -183,7 +183,8 @@ const ALL_CASES: CaseStudy[] = [
     // the visible area in viewport-sized hero crops.
     imageSrc: "/images/work/barker-beds/barker-puppy.jpg",
     imagePosition: "center 15%",
-    videoSrc: "/videos/work/barker-beds/barker-trim.mp4",
+    // Video dropped — the preview-compressed Box version was pixelated
+    // on this sharp close-up. Image reads cleaner.
     secondaryImageSrc: "/images/work/barker-beds/barker-cordura.png",
   },
   {
@@ -259,7 +260,8 @@ const ALL_CASES: CaseStudy[] = [
     // the viewport crop well with the subject in the lower third.
     imageSrc: "/images/work/pedigree/pedigree-johannes-1.jpg",
     imagePosition: "center 55%",
-    videoSrc: "/videos/work/pedigree/pedigree-johannes.mp4",
+    // Video dropped — preview-compressed version too pixelated on this
+    // tight dog portrait. Image reads cleaner.
     secondaryImageSrc: "/images/work/pedigree/pedigree-ecosystem.png",
   },
   {
