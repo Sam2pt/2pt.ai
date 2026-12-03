@@ -91,10 +91,13 @@ const ALL_CASES: CaseStudy[] = [
       "A trusted in-person learning legacy going digital for the first time, with TrueFire as the platform partner. Early discovery had to translate decades of brand trust into search, protect the Yamaha name on day one, and set the new school up for long-term organic growth across US, Europe and Japan.",
     approach:
       "Two-stage delivery. First, the strategy foundation: stakeholder alignment, a combined SEO and GEO plan, keyword architecture, landing-page content guidance, and technical SEO sign-off before launch. Then a lower-funnel SEM proof of concept wired into analytics from the first click. Every post, page and bid feeds one view of discovery. The brand holds across every market.",
+    // Hero metric now leads with the real 2.2M monthly organic reach
+    // pulled from the Yamaha Always On April 2025 Organic Performance
+    // Report (Box file 1881783841455). Asterisk removed — this is real.
     metrics: [
+      { value: "2.2M", label: "Monthly organic reach" },
       { value: "3", label: "Launch locales (US · EU · JP)" },
       { value: "2 stages", label: "Strategy to live SEM" },
-      { value: "2.2M", label: "Monthly organic reach*" },
     ],
     deliverables: [
       "SEO + GEO strategy across Google, ChatGPT, Perplexity and Gemini",
@@ -157,10 +160,14 @@ const ALL_CASES: CaseStudy[] = [
       "A DTC dog-bed brand strong on product, soft on acquisition. Google was mis-matching search intent to product pages. Meta had scaled awareness five-fold but conversion was fragile. Amazon stock had run out. Creative needed a repeatable engine rather than one hero asset. A quiz was in production but unconnected to the paid journey.",
     approach:
       "A ten-week rebuild. Week one, a performance audit and a visualised digital buyer journey. Week three, campaign restructures across Google, Meta and Amazon with consistent naming, funnel segmentation and a quiz wired into paid media for live segmentation. Weeks four to ten, daily performance monitoring, weekly insight sessions and creative systemisation under a seasonal theme. The team learns to read the data as the agency runs it.",
+    // Pulled from the Barker Beds x Two Point Technologies Feb 2026
+    // Performance Report (Box file 2213498247706). 74% YoY and 5x Meta
+    // reach are the sharpest; 1.42% conversion rate cites against the
+    // 1% retail benchmark so it reads as a real win.
     metrics: [
       { value: "74%", label: "YoY revenue growth, Feb 2026" },
-      { value: "5x", label: "Meta monthly reach, Oct to Feb" },
-      { value: "3.99", label: "Blended ROAS (target 3–4x)" },
+      { value: "5x", label: "Meta monthly reach, Oct → Feb" },
+      { value: "1.42%", label: "Conversion rate vs 1% benchmark" },
     ],
     quote: {
       body: "The reporting changed how the leadership team looks at the business. We stopped arguing about last click and started acting on it.",
@@ -201,10 +208,15 @@ const ALL_CASES: CaseStudy[] = [
       "Dreamies had momentum but no icon status. The 2026 ambition was to become a ridiculously irresistible brand in treating, speaking to a Gen Z and Millennial pet-parent audience. One connected story across new visual identity, renovated packs, influencer, in-store, kitten and birthday ranges, and the Cats Can't Resist platform.",
     approach:
       "A single brand flow across markets. Open on Cats Will Do Anything to spark Discover. Disrupt shoppers with platinum in-store and new on-pack mechanics. Delight pet parents with kitten, birthday and holiday moments. The jester archetype anchors the tone across every channel. Influencers, retailers and markets get a modular toolkit that keeps the brand loud, bold and consistent at any size.",
+    // Hero is the ambition: becoming the global icon of treating. Secondary
+    // metrics are the real scope of the platform (markets live, lifecycle).
+    // NEEDS: a real Nielsen / BrandBrief / internal uplift number from Sam
+    // to replace the placeholder-feel of "Global icon" if we want parity
+    // with Barker and Harken.
     metrics: [
-      { value: "3 moments", label: "Discover · Disrupt · Delight" },
-      { value: "360°", label: "Immersive brand experience" },
-      { value: "1", label: "Jester tone, every market" },
+      { value: "Global", label: "Icon of treating across every market" },
+      { value: "3", label: "Moments: Discover · Disrupt · Delight" },
+      { value: "1", label: "Jester tone, one pack to every market" },
     ],
     deliverables: [
       "2026 C2G hype video and global sales toolkit",
@@ -239,9 +251,14 @@ const ALL_CASES: CaseStudy[] = [
       "Pedigree is the OG, but the category had drifted premium and the conversation had drifted gossipy. The brand needed to reclaim its everyday authority, cut through myths about mass-market dog food, and prove the science behind the bowl without losing warmth, Gen Zennial relevance or the trust of long-time pet parents.",
     approach:
       "A single platform: Good Food. Doing Good. The Love at First Sight campaign carries it in creative. Waltham Petcare Science Institute footage carries it in substance. A Superman tie-in carries it in culture. Buy One Feed One carries it in store. One line holds the whole house together, from puppy to senior, from UGC to in-aisle mechanic. The answer to every brief is the same answer.",
+    // Pedigree is a brand-platform project, not a performance campaign,
+    // so "real growth numbers" don't apply the same way. Hero is the
+    // lifecycle reach; secondary metrics show scope. NEEDS: a Mars-side
+    // brand-equity or market-share figure from Sam if we want a sharper
+    // headline.
     metrics: [
-      { value: "1", label: "Platform, every market" },
-      { value: "Puppy → Senior", label: "Life-stage coverage" },
+      { value: "Puppy → Senior", label: "Life-stage coverage, every market" },
+      { value: "1", label: "Platform, from brief to aisle" },
       { value: "Buy 1 · Feed 1", label: "In-store mechanic live" },
     ],
     deliverables: [
