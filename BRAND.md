@@ -10,7 +10,7 @@ This is the design system the site operates within. Codified after the hero pivo
 
 1. **White space is the primary tool.** Don't pack. Let one idea breathe at a time. If two things share a row, ask why.
 2. **Hierarchy through opacity, not weight.** A second line at 55% black opacity carries more elegance than a second line in a different size or weight. Opacity is the new bold.
-3. **One emphasis per moment.** Per section: one word in green, one word at full ink, one CTA. The rest is grey.
+3. **One emphasis per moment.** Per section: one word in the accent, one word at full ink, one CTA. The rest is grey.
 4. **Slow is sophisticated.** Transitions over 1 second with `ease-out` feel intentional. Snappy = startup. Slow = considered.
 5. **Specific words, fewer of them.** "Forward-deployed pods" beats "small AI teams that we send in." Five precise words beat fifteen approximate ones.
 6. **No marketing voice.** No "transformation," "synergy," "best-in-class," "powered by." No exclamation marks. No em-dashes.
@@ -41,12 +41,12 @@ Tokens already defined in `app/globals.css`:
 | Meta / labels / mono | `var(--2pt-black)` at `50%` |
 | Dividers / hairlines | `var(--2pt-black)` at `8%–20%` |
 
-### Green rules
+### Accent rules
 
-Green is for one of three things, never more:
+The accent (cobalt) is for one of three things, never more:
 
 1. **One keyword highlight per section.** E.g. "**Anthropic**" in the partnership line, or "**Not pilots.**" in the hero subhead.
-2. **Status dots** (1.5–2px pulsing dots, not 8px blobs).
+2. **Status squares** (small 1.5–2px squares, not blobs).
 3. **Hover state transitions** (text colour shift, underline colour shift).
 
 Green as a full-bleed panel is reserved for statement moments (the Studio cover and closing CTA). Otherwise no green fill blocks and no chunky green buttons.
@@ -56,7 +56,7 @@ Green as a full-bleed panel is reserved for statement moments (the Studio cover 
 The bold colour comes from the two-tone pairs in `lib/palette.ts` (first used on the Insights tiles; Sam loves them). Every pair passes WCAG AA for `ink` on `bg`.
 
 1. **One pair per block.** A tile, card, quote canvas or band takes one pair; text and graphics in it use only that pair's `ink`.
-2. **Never mix inks across pairs**, and never put a pair's ink on the off-white canvas.
+2. **Never mix inks across pairs.** A pair's ink may sit on the off-white canvas only as a small accent (quote marks, a rule) and only if it passes WCAG AA.
 3. **Colour as accent, not wallpaper.** One full-colour moment per page (e.g. the homepage discipline tiles, the Studio cover). Duotone case imagery and the Insights tiles are the standing exceptions. Everywhere else: off-white or near-black surfaces, hairlines, and colour reduced to small square swatches or thin rules.
 4. **Cool, not circus.** Use colour for moments (discipline tiles, insight covers, rule cards, a quote), with off-white and black doing the rest of the work. Alternate light and dark pairs in a row.
 5. **The accent is cobalt** (`--2pt-accent`, with `--2pt-accent-soft` pink on dark surfaces) for keywords, status squares and hovers. Brand green is retired.
