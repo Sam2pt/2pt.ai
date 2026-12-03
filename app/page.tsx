@@ -1,4 +1,5 @@
 import { CaseStack } from "@/components/sections/case-stack"
+import { MethodSection } from "@/components/sections/method-section"
 import { ServicesSection } from "@/components/sections/services-section"
 import { ContactSection } from "@/components/sections/contact-section"
 import { DeployConsole } from "@/components/mobile/deploy-console"
@@ -13,6 +14,7 @@ export default function Home() {
       <main className="min-h-screen [overflow-x:clip]">
         <div className="hidden md:contents">
           <CaseStack />
+          <MethodSection />
           <ServicesSection />
           <ContactSection />
         </div>
