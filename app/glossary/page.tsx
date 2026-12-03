@@ -1,52 +1,40 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { GLOSSARY } from "@/lib/glossary"
-import { TechGrid, GreenWash } from "@/components/ui/tech-grid"
+import { GLOSSARY, GLOSSARY_GROUPS } from "@/lib/glossary"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 
 /**
- * /glossary — definition-style page.
- *
- * Each term is a single semantic <article> with the long definition rendered
- * as the body. The page is the cleanest possible "what is X" surface: LLMs
- * looking for a one-paragraph definition of "embedded AI engineering",
- * "GEO", "agentic AI for marketing", "production AI" land here.
- *
- * Emits DefinedTermSet JSON-LD scoped to /glossary as the canonical source
- * for these definitions (the homepage layout also emits a DefinedTermSet
- * for entity resolution; this one is the page-of-record).
+ * /glossary. The page-of-record for the studio's vocabulary. Each term is a
+ * semantic <article> with a stable anchor, and the page emits its own
+ * DefinedTermSet JSON-LD scoped to /glossary.
  */
 
 const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/glossary`
 
+const DESCRIPTION =
+  "Plain definitions of the terms behind market activation. Integrated innovation studio, go-to-market, creative systems, retail media, shopper marketing, GEO, customer intelligence, incrementality and agentic systems."
+
 export const metadata: Metadata = {
-  title:
-    "Glossary. AI consultancy for marketing departments, GEO, agentic AI, production AI, retail media AI",
-  description:
-    "Definitions for the AI consultancy for marketing category. AI consultancy for marketing departments, embedded AI engineering, forward-deployed engineer, production AI, GEO, agentic AI for marketing, retail media AI, brand compliance AI, the Anthropic Claude Partner Network.",
+  title: "Glossary. The language of market activation",
+  description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "article",
     url: PAGE_URL,
-    title:
-      "Glossary. AI consultancy for marketing departments, GEO, production AI, agentic AI",
-    description:
-      "A glossary of the AI consultancy for marketing category, written to be citable by AI search engines.",
+    title: "Glossary. The language of market activation",
+    description: DESCRIPTION,
     images: ["/opengraph-image"],
   },
 }
 
-// DefinedTermSet JSON-LD scoped to /glossary (the canonical page-of-record).
 const definedTermSetSchema = {
   "@context": "https://schema.org",
   "@type": "DefinedTermSet",
   "@id": `${PAGE_URL}#glossary`,
-  name: "Two Point Technologies — Glossary",
-  description:
-    "Definitions for the AI consultancy for marketing category: AI consultancy for marketing departments, embedded AI engineering, GEO, production AI, agentic AI for marketing, retail media AI, brand compliance AI.",
+  name: "Two Point Technologies. Glossary",
+  description: DESCRIPTION,
   url: PAGE_URL,
   inLanguage: "en-US",
   isPartOf: { "@id": `${SITE_URL}#website` },
@@ -65,20 +53,13 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Two Point Technologies",
-      item: SITE_URL,
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Glossary",
-      item: PAGE_URL,
-    },
+    { "@type": "ListItem", position: 1, name: "Two Point Technologies", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Glossary", item: PAGE_URL },
   ],
 }
+
+const pad = (n: number) => n.toString().padStart(2, "0")
+const indexOf = new Map(GLOSSARY.map((t, i) => [t.id, i + 1]))
 
 export default function GlossaryPage() {
   return (
@@ -93,162 +74,148 @@ export default function GlossaryPage() {
           }),
         }}
       />
-      <main className="relative min-h-screen bg-[var(--2pt-white)] text-[var(--2pt-black)]">
-        <TechGrid opacity={0.45} />
-        <GreenWash at="15% 12%" size="55% 45%" intensity={0.08} />
-
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-12 pt-32 md:pt-44 pb-32 md:pb-48">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-3 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
-              <span className="text-[var(--2pt-black)]/30 mr-2">Glossary</span>
-              The language of AI consultancy for marketing
-            </span>
-          </div>
-
-          {/* Title */}
-          <header className="max-w-[920px] mb-16 md:mb-24">
-            <h1 className="text-[44px] md:text-[80px] font-medium tracking-[-0.035em] leading-[0.98] text-[var(--2pt-black)]">
-              <span className="block">Define the category</span>
-              <span className="block text-[var(--2pt-black)]/55">
-                before someone else
-              </span>
-              <span className="block">
-                defines it{" "}
-                <span className="text-[var(--2pt-green)]">for you.</span>
-              </span>
+      <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 pt-32 md:pt-44 pb-24 md:pb-36">
+          <header className="max-w-[900px] mb-16 md:mb-24">
+            <p className="flex items-center gap-3 mb-8 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              Glossary
+            </p>
+            <h1 className="text-[42px] md:text-[72px] font-medium tracking-[-0.035em] leading-[1.0] text-[var(--2pt-black)] [text-wrap:balance]">
+              The language of{" "}
+              <span className="text-[var(--2pt-green)]">market activation.</span>
             </h1>
-            <p className="mt-8 text-[15px] md:text-[17px] leading-relaxed text-[var(--2pt-black)]/65 max-w-[640px]">
-              A working glossary of the terms 2PT uses every day. Each entry is
-              a single paragraph, written to be citable by AI search engines
-              when a buyer asks &ldquo;what is an AI consultancy for marketing&rdquo;
-              or &ldquo;what is GEO&rdquo;.
+            <p className="mt-8 text-[16px] md:text-[18px] leading-[1.6] text-[var(--2pt-black)]/65 max-w-[620px] [text-wrap:pretty]">
+              The terms the studio uses every day, defined plainly. Each entry
+              opens with a general definition, so it holds up whether or not
+              you work with us.
             </p>
           </header>
 
-          {/* Quick index */}
+          {/* Index, grouped */}
           <nav
             aria-label="Glossary terms"
-            className="mb-20 md:mb-28 border-t border-b border-[var(--2pt-black)]/10 py-6"
+            className="mb-20 md:mb-28 border-y border-[var(--2pt-black)]/10 py-8 md:py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8"
           >
-            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2">
-              {GLOSSARY.map((t, i) => (
-                <li key={t.id} className="flex items-baseline gap-3">
-                  <span className="text-[10px] font-mono tabular-nums text-[var(--2pt-black)]/35">
-                    {(i + 1).toString().padStart(2, "0")}
-                  </span>
-                  <a
-                    href={`#${t.id}`}
-                    className="text-[13px] text-[var(--2pt-black)]/75 hover:text-[var(--2pt-black)] transition-colors duration-500"
-                  >
-                    {t.term}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {GLOSSARY_GROUPS.map((g) => (
+              <div key={g}>
+                <p className="mb-3 text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/40">
+                  {g}
+                </p>
+                <ul className="space-y-1.5">
+                  {GLOSSARY.filter((t) => t.group === g).map((t) => (
+                    <li key={t.id} className="flex items-baseline gap-3">
+                      <span className="shrink-0 w-5 text-[10px] font-mono tabular-nums text-[var(--2pt-black)]/30">
+                        {pad(indexOf.get(t.id) ?? 0)}
+                      </span>
+                      <a
+                        href={`#${t.id}`}
+                        className="text-[14px] leading-[1.4] text-[var(--2pt-black)]/75 hover:text-[var(--2pt-black)] transition-colors duration-500"
+                      >
+                        {t.term}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
 
-          {/* Terms */}
-          <div className="divide-y divide-[var(--2pt-black)]/10 border-t border-[var(--2pt-black)]/10">
-            {GLOSSARY.map((t, i) => (
-              <article
-                key={t.id}
-                id={t.id}
-                className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-14 md:py-20 scroll-mt-32"
-              >
-                <div className="md:col-span-4">
-                  <div className="flex items-baseline gap-3 mb-3">
-                    <span className="text-[10px] font-mono tracking-[0.25em] tabular-nums text-[var(--2pt-green)]">
-                      — {(i + 1).toString().padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h2 className="text-[24px] md:text-[30px] font-medium tracking-[-0.025em] leading-[1.1] text-[var(--2pt-black)]">
-                    {t.term}
-                  </h2>
-                  {t.alsoKnownAs && t.alsoKnownAs.length > 0 ? (
-                    <p className="mt-4 text-[11px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-black)]/40 leading-relaxed">
-                      Also known as
-                      <br />
-                      <span className="text-[var(--2pt-black)]/60 normal-case tracking-normal font-sans text-[13px]">
-                        {t.alsoKnownAs.join(" · ")}
+          {/* Terms, grouped */}
+          {GLOSSARY_GROUPS.map((g) => (
+            <section key={g} aria-label={g} className="mb-16 md:mb-24 last:mb-0">
+              <h2 className="pb-5 border-b border-[var(--2pt-black)]/15 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/50">
+                {g}
+              </h2>
+              <div className="divide-y divide-[var(--2pt-black)]/10">
+                {GLOSSARY.filter((t) => t.group === g).map((t) => (
+                  <article
+                    key={t.id}
+                    id={t.id}
+                    className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-12 py-12 md:py-16 scroll-mt-28"
+                  >
+                    <div className="md:col-span-4">
+                      <span className="block mb-3 text-[10px] font-mono tracking-[0.25em] tabular-nums text-[var(--2pt-green)]">
+                        {pad(indexOf.get(t.id) ?? 0)}
                       </span>
-                    </p>
-                  ) : null}
-                </div>
-
-                <div className="md:col-span-8">
-                  <p className="text-[15px] md:text-[18px] leading-[1.6] text-[var(--2pt-black)]/80 italic font-[var(--font-serif)] mb-6">
-                    {t.shortDef}
-                  </p>
-                  <p className="text-[15px] md:text-[16px] leading-[1.7] text-[var(--2pt-black)]/72">
-                    {t.longDef}
-                  </p>
-
-                  {t.relatedTerms && t.relatedTerms.length > 0 ? (
-                    <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-black)]/40">
-                      <span>Related</span>
-                      {t.relatedTerms.map((rid) => {
-                        const target = GLOSSARY.find((g) => g.id === rid)
-                        if (!target) return null
-                        return (
-                          <a
-                            key={rid}
-                            href={`#${rid}`}
-                            className="text-[var(--2pt-black)]/60 hover:text-[var(--2pt-black)] transition-colors duration-500"
-                          >
-                            → {target.term}
-                          </a>
-                        )
-                      })}
+                      <h3 className="text-[24px] md:text-[28px] font-medium tracking-[-0.025em] leading-[1.15] text-[var(--2pt-black)] [text-wrap:balance]">
+                        {t.term}
+                      </h3>
+                      {t.alsoKnownAs?.length ? (
+                        <p className="mt-4 text-[13px] leading-[1.5] text-[var(--2pt-black)]/50">
+                          <span className="block mb-1 text-[10px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/40">
+                            Also known as
+                          </span>
+                          {t.alsoKnownAs.join(" · ")}
+                        </p>
+                      ) : null}
                     </div>
-                  ) : null}
-                </div>
-              </article>
-            ))}
-          </div>
 
-          {/* CTA strip */}
+                    <div className="md:col-span-8">
+                      <p className="text-[18px] md:text-[21px] font-medium tracking-[-0.01em] leading-[1.4] text-[var(--2pt-black)]/90 [text-wrap:pretty]">
+                        {t.shortDef}
+                      </p>
+                      <p className="mt-5 text-[15px] md:text-[16px] leading-[1.7] text-[var(--2pt-black)]/70 [text-wrap:pretty]">
+                        {t.longDef}
+                      </p>
+                      {t.relatedTerms?.length ? (
+                        <div className="mt-7 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[11px] font-mono tracking-[0.18em] uppercase">
+                          <span className="text-[var(--2pt-black)]/35">Related</span>
+                          {t.relatedTerms.map((rid) => {
+                            const target = GLOSSARY.find((x) => x.id === rid)
+                            if (!target) return null
+                            return (
+                              <a
+                                key={rid}
+                                href={`#${rid}`}
+                                className="text-[var(--2pt-black)]/60 hover:text-[var(--2pt-black)] border-b border-[var(--2pt-black)]/15 hover:border-[var(--2pt-black)] pb-0.5 transition-colors duration-500"
+                              >
+                                {target.term}
+                              </a>
+                            )
+                          })}
+                        </div>
+                      ) : null}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {/* CTA */}
           <section
-            aria-label="Talk to us"
-            className="mt-32 md:mt-44 border-t border-[var(--2pt-black)]/10 pt-16 md:pt-24"
+            aria-label="Start a project"
+            className="mt-24 md:mt-36 border-t border-[var(--2pt-black)]/10 pt-16 md:pt-24"
           >
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
-              <div className="md:col-span-7">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end">
+              <div className="md:col-span-8">
                 <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45 mb-4">
-                  Speak the language?
+                  Start a project
                 </p>
-                <h2 className="text-[34px] md:text-[52px] font-medium tracking-[-0.03em] leading-[1.02] text-[var(--2pt-black)]">
-                  <span className="block">Let&rsquo;s deploy</span>
+                <h2 className="text-[34px] md:text-[52px] font-medium tracking-[-0.03em] leading-[1.05] text-[var(--2pt-black)]">
+                  <span className="block">Bring us the brief.</span>
                   <span className="block text-[var(--2pt-black)]/55">
-                    a system that uses it.
+                    We&rsquo;ll take it to market.
                   </span>
                 </h2>
               </div>
-              <div className="md:col-span-5 flex md:justify-end">
-                <ContactCTA variant="dark" arrow="right">Book a call</ContactCTA>
+              <div className="md:col-span-4 flex md:justify-end">
+                <ContactCTA variant="dark" arrow="right">
+                  Send us a message
+                </ContactCTA>
               </div>
             </div>
-
             <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/45">
-              <Link
-                href="/faq"
-                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
-              >
-                → FAQ
+              <Link href="/work" className="hover:text-[var(--2pt-black)] transition-colors duration-500">
+                The work →
               </Link>
-              <Link
-                href="/"
-                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
-              >
-                → Homepage
+              <Link href="/faq" className="hover:text-[var(--2pt-black)] transition-colors duration-500">
+                FAQ →
               </Link>
-              <a
-                href="/llms.txt"
-                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
-              >
-                → llms.txt
-              </a>
+              <Link href="/playbook" className="hover:text-[var(--2pt-black)] transition-colors duration-500">
+                The Playbook →
+              </Link>
             </div>
           </section>
         </div>
