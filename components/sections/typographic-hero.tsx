@@ -42,7 +42,7 @@ function DisciplineTile({ slug, index, name, tagline, className = "" }: { slug: 
   return (
     <Link
       href={`/services/${slug}`}
-      className={`group flex flex-col justify-between gap-6 p-4 md:p-5 min-h-[132px] md:min-h-[156px] transition-transform duration-500 hover:-translate-y-1 ${className}`}
+      className={`group flex flex-col justify-between gap-5 p-4 md:p-5 min-h-[120px] md:min-h-[136px] transition-transform duration-500 hover:-translate-y-0.5 ${className}`}
       style={{ backgroundColor: t.bg, color: t.ink }}
     >
       <div className="flex items-start justify-between text-[10px] font-mono tracking-[0.22em] uppercase opacity-75">
@@ -52,7 +52,7 @@ function DisciplineTile({ slug, index, name, tagline, className = "" }: { slug: 
         </span>
       </div>
       <div>
-        <div className="font-semibold tracking-[-0.025em] leading-[1.05] text-[19px] md:text-[22px] [text-wrap:balance]">
+        <div className="font-medium tracking-[-0.02em] leading-[1.05] text-[17px] md:text-[19px] [text-wrap:balance]">
           {name}
         </div>
         <div className="mt-2 text-[12px] md:text-[13px] leading-[1.4] opacity-80 [text-wrap:pretty]">

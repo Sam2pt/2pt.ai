@@ -143,17 +143,15 @@ function Spread({
 
         {/* Metric moment */}
         {metric ? (
-          <div
-            className="mt-10 px-6 md:px-8 py-6 md:py-8 flex items-baseline gap-5 flex-wrap"
-            style={{ backgroundColor: tone.bg, color: tone.ink }}
-          >
+          <div className="mt-10 pt-8 border-t border-[var(--2pt-black)]/10 flex items-baseline gap-5 flex-wrap">
             <span
-              className="font-semibold tabular-nums tracking-[-0.05em] leading-[0.85]"
-              style={{ fontSize: "clamp(64px, 9vw, 156px)" }}
+              className="font-semibold tabular-nums tracking-[-0.05em] leading-[0.85] text-[var(--2pt-black)]"
+              style={{ fontSize: "clamp(60px, 8vw, 136px)" }}
             >
               {displayed}
             </span>
-            <span className="text-[10px] md:text-[12px] font-mono tracking-[0.22em] uppercase opacity-80 max-w-[220px] leading-[1.4]">
+            <span className="inline-flex items-start gap-2 text-[10px] md:text-[11px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/55 max-w-[220px] leading-[1.4]">
+              <span aria-hidden className="mt-[3px] w-2 h-2 shrink-0" style={{ backgroundColor: tone.bg }} />
               {metric.label}
             </span>
           </div>
@@ -163,7 +161,7 @@ function Spread({
         <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/55">
           {c.services.map((s) => (
             <span key={s} className="inline-flex items-baseline gap-1.5">
-              <span className="w-1 h-1 rounded-full bg-[var(--2pt-black)]/25" />
+              <span className="w-1 h-1 bg-[var(--2pt-black)]/25" />
               {s}
             </span>
           ))}
@@ -172,8 +170,7 @@ function Spread({
         <div className="mt-10">
           <Link
             href={`/work/${c.slug}`}
-            className="group inline-flex items-center gap-3 px-5 h-11 transition-transform duration-300 hover:-translate-y-0.5"
-            style={{ backgroundColor: tone.bg, color: tone.ink }}
+            className="group inline-flex items-center gap-3 px-5 h-11 border border-[var(--2pt-black)]/20 text-[var(--2pt-black)] hover:border-[var(--2pt-black)] transition-colors duration-300"
           >
             <span className="text-[11px] font-mono tracking-[0.2em] uppercase">
               Read the case
