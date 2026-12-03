@@ -130,62 +130,54 @@ export function TypographicHero() {
           style={{ fontSize: "clamp(44px, 8.4vw, 168px)" }}
         >
           The integrated innovation studio{" "}
-          <span className="text-[var(--2pt-white)]/55">for the</span>{" "}
-          <span className="text-[var(--2pt-green)]">intelligent age.</span>
+          <span className="text-[var(--2pt-white)]/55">for</span>{" "}
+          <span className="text-[var(--2pt-green)]">market activation.</span>
         </h1>
 
-        {/* Accents: offices + partnership + proof */}
-        <div className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-end">
-          {/* Offices — accentuated */}
-          <div className="md:col-span-5">
-            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/55 mb-3 flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-              Two offices
-            </p>
-            <p
-              className="font-semibold tracking-[-0.035em] leading-[0.95] text-[var(--2pt-white)]"
-              style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}
-            >
-              New York. <span className="text-[var(--2pt-white)]/55">London.</span>
-            </p>
-          </div>
-
-          {/* Partnership — accentuated */}
-          <div className="md:col-span-5">
-            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/55 mb-3 flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-              Foundation partner
-            </p>
-            <p
-              className="font-semibold tracking-[-0.035em] leading-[0.95] text-[var(--2pt-white)]"
-              style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}
-            >
-              Anthropic.{" "}
-              <span className="text-[var(--2pt-white)]/55 text-[0.5em] font-medium">
-                Claude Partner Network.
-              </span>
-            </p>
-          </div>
-
-          {/* Scroll cue */}
-          <div className="md:col-span-2 flex md:justify-end">
-            <Link
-              href="#work"
-              className="group inline-flex items-baseline gap-3 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-white)]/80 hover:text-[var(--2pt-white)] transition-colors duration-500 border-b border-[var(--2pt-white)]/25 hover:border-[var(--2pt-green)] pb-1 whitespace-nowrap"
-            >
-              The work
-              <span aria-hidden className="transition-transform duration-500 group-hover:translate-y-0.5 inline-block">
-                ↓
-              </span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Supporting promise */}
-        <p className="mt-12 md:mt-16 text-[16px] md:text-[20px] leading-[1.45] text-[var(--2pt-white)]/80 max-w-[720px] font-medium">
-          We take marketing from brief to in-market. Strategy, creative, media
-          and the software underneath. Owned by you.
+        {/* Supporting promise — treated bigger than the credentials */}
+        <p className="mt-10 md:mt-14 text-[18px] md:text-[26px] lg:text-[32px] leading-[1.3] text-[var(--2pt-white)]/85 max-w-[1100px] font-medium [text-wrap:balance]">
+          We take marketing from brief to in-market. Treat it like a capital
+          investment. <span className="text-[var(--2pt-green)]">Owned by you.</span>
         </p>
+
+        {/* Credentials row — smaller, inline */}
+        <div className="mt-10 md:mt-14 flex flex-wrap items-center gap-x-8 md:gap-x-10 gap-y-5 text-[11px] md:text-[13px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-white)]/70">
+          <span className="inline-flex items-center gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+            <span className="text-[var(--2pt-white)]/85">New York</span>
+            <span className="text-[var(--2pt-white)]/30">+</span>
+            <span className="text-[var(--2pt-white)]/85">London</span>
+          </span>
+
+          <span className="h-3 w-px bg-[var(--2pt-white)]/20 hidden md:inline-block" />
+
+          <a
+            href="https://www.anthropic.com/partners"
+            className="group inline-flex items-center gap-2.5 hover:text-[var(--2pt-white)] transition-colors duration-500"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://favicone.com/anthropic.com?s=64"
+              alt="Anthropic"
+              className="h-4 w-4"
+              style={{ filter: "brightness(0) invert(1)" }}
+            />
+            <span className="text-[var(--2pt-white)]/85">Anthropic</span>
+            <span className="text-[var(--2pt-white)]/55">Claude Partner Network</span>
+          </a>
+
+          <span className="h-3 w-px bg-[var(--2pt-white)]/20 hidden md:inline-block" />
+
+          <Link
+            href="#work"
+            className="group inline-flex items-baseline gap-2 text-[var(--2pt-white)]/80 hover:text-[var(--2pt-white)] transition-colors duration-500 border-b border-[var(--2pt-white)]/25 hover:border-[var(--2pt-green)] pb-0.5"
+          >
+            The work
+            <span aria-hidden className="transition-transform duration-500 group-hover:translate-y-0.5 inline-block">
+              ↓
+            </span>
+          </Link>
+        </div>
 
         {/* Brand roster — real logos via Favicone, with text fallback */}
         <div className="mt-12 md:mt-16 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">

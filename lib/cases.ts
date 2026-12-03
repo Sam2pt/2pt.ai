@@ -199,9 +199,9 @@ const ALL_CASES: CaseStudy[] = [
     // dog's face is the focal point and the baked-in caption sits below
     // the visible area in viewport-sized hero crops.
     imageSrc: "/images/work/barker-beds/barker-puppy.jpg",
-    imagePosition: "center 15%",
-    // Video dropped — the preview-compressed Box version was pixelated
-    // on this sharp close-up. Image reads cleaner.
+    // Center on the puppy's face — avoids the baked-in caption at the
+    // very bottom and keeps the dog's body inside the viewport crop.
+    imagePosition: "center 35%",
     secondaryImageSrc: "/images/work/barker-beds/barker-cordura.png",
   },
   {
