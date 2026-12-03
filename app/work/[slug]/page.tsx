@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { FloatingNav } from "@/components/ui/floating-nav"
@@ -169,6 +170,21 @@ export default async function CasePage({
               </div>
             </div>
           </section>
+
+          {/* Mid-page secondary image, full-bleed inside container */}
+          {c.secondaryImageSrc ? (
+            <section className="py-10 md:py-16 border-b border-[var(--2pt-black)]/10">
+              <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
+                <Image
+                  src={c.secondaryImageSrc}
+                  alt={`${c.client} — in context`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 1200px"
+                  className="object-cover"
+                />
+              </div>
+            </section>
+          ) : null}
 
           {/* Optional pull quote */}
           {c.quote ? (

@@ -59,6 +59,8 @@ export type CaseStudy = {
   primitive: "orb" | "arc" | "mesh" | "spire" | "contour" | "wedge"
   /** Optional real image path once photography lands. */
   imageSrc?: string
+  /** Optional mid-page secondary image for the detail view. */
+  secondaryImageSrc?: string
   /** Soft-delete switch. Defaults to true. */
   enabled?: boolean
 }
@@ -93,6 +95,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "violet",
     primitive: "mesh",
     imageSrc: "/images/yamaha-genos2-studio.png",
+    secondaryImageSrc: "/images/work/yamaha/yamaha-mopiano.png",
   },
   {
     slug: "harken-sweets",
@@ -123,6 +126,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "amber",
     primitive: "wedge",
     imageSrc: "/images/harkenall-1.jpg",
+    secondaryImageSrc: "/images/work/harken-sweets/harken-walmart-purple.png",
   },
   {
     slug: "barker-beds",
@@ -157,6 +161,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "green",
     primitive: "arc",
     imageSrc: "/images/work/barker-beds/barker-puppy.jpg",
+    secondaryImageSrc: "/images/work/barker-beds/barker-cordura.png",
   },
   {
     slug: "dreamies",
@@ -188,6 +193,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "rose",
     primitive: "orb",
     imageSrc: "/images/dreamies-osakashoot-highres-65.jpg",
+    secondaryImageSrc: "/images/work/dreamies/dreamies-bite.png",
   },
   {
     slug: "pedigree",
@@ -219,6 +225,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "amber",
     primitive: "contour",
     imageSrc: "/images/work/pedigree/pedigree-aleksandra-1.jpg",
+    secondaryImageSrc: "/images/work/pedigree/pedigree-ecosystem.png",
   },
   {
     slug: "vc-portfolio-intelligence",
@@ -279,6 +286,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "slate",
     primitive: "spire",
     imageSrc: "/images/work/yazoo/yazoo-strawberry.png",
+    secondaryImageSrc: "/images/work/yazoo/yazoo-vanilla.png",
   },
 ]
 
