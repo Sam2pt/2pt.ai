@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { caseTone } from "@/lib/work-tones"
+import { caseTone, caseUsesDuotone } from "@/lib/work-tones"
 
 type Variant = "card" | "masthead" | "secondary" | "thumb"
 
@@ -74,6 +74,7 @@ export function CaseVisual({
   className?: string
 }) {
   const tone = caseTone(slug)
+  const duotone = caseUsesDuotone(slug)
   const [dark, light] =
     luminance(tone.bg) < luminance(tone.ink) ? [tone.bg, tone.ink] : [tone.ink, tone.bg]
   const d = hexToRgb(dark)
@@ -148,7 +149,7 @@ export function CaseVisual({
 
       <div className={`absolute ${frame} ${shape} overflow-hidden`} style={{ backgroundColor: dark }}>
         {photo(false)}
-        {photo(true)}
+        {duotone ? photo(true) : null}
         {!src ? (
           <span
             className="absolute inset-0 flex items-end p-4 text-[14px] font-medium"
@@ -180,7 +181,7 @@ export function CaseVisual({
             fill
             sizes="220px"
             quality={90}
-            className="object-cover transition-opacity duration-700 ease-out group-hover:opacity-0 group-hover/cv:opacity-0 motion-reduce:transition-none"
+            className={`object-cover transition-opacity duration-700 ease-out group-hover:opacity-0 group-hover/cv:opacity-0 motion-reduce:transition-none ${duotone ? "" : "hidden"}`}
             style={{ filter: `url(#${filterId})` }}
           />
         </div>

@@ -136,7 +136,7 @@ export function PlaybookFeature() {
             How we take brands from brief to in-market.
           </h3>
           <p className="mt-5 text-[15px] md:text-[16px] leading-[1.6] text-[var(--2pt-black)]/70 max-w-[520px] [text-wrap:pretty]">
-            The long version of the arguments on this page. The method we run on
+            The long version of the ideas on this page. The method we run on
             every engagement, nine positions with the evidence behind them, and
             four templates a team can use the day it reads them.
           </p>

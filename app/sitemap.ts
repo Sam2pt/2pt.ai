@@ -14,7 +14,7 @@ const SITE_URL = "https://2pt.ai"
  *  • /services             — service hub
  *  • /services/[slug]      — individual discipline pages
  *  • /studio               — about the studio
- *  • /insights             — POVs (teaser; full argument in /playbook)
+ *  • /insights             — POVs (teaser; full thinking in /playbook)
  *  • /faq, /glossary       — reference surfaces
  *
  * /playbook is intentionally excluded (private link, not indexable).

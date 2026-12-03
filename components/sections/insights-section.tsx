@@ -160,7 +160,7 @@ export function InsightsSection({ feature }: { feature?: ReactNode } = {}) {
               Positions we take out loud.
             </h2>
             <p className="mt-6 text-[15px] md:text-[17px] leading-[1.55] text-[var(--2pt-black)]/70 max-w-[640px]">
-              Twelve arguments the studio has written down so a client knows
+              Twelve points of view the studio has written down so a client knows
               what they are signing up for. Half from the Playbook, half
               drafted on the floor.
             </p>
@@ -210,7 +210,7 @@ function InsightTile({ insight }: { insight: Insight }) {
       </p>
 
       <span className="mt-auto pt-7 inline-flex items-baseline gap-2 text-[10px] font-mono tracking-[0.25em] uppercase">
-        Read the argument
+        Read the thinking
         <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">
           →
         </span>

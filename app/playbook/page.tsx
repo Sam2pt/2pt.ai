@@ -231,7 +231,7 @@ export default function PlaybookPage() {
 
               <Section id="seeing" number="05" title="How we see it">
                 <P>
-                  Some of the arguments we make out loud, so a client knows
+                  Some of the points of view we hold, so a client knows
                   what they are signing up for.
                 </P>
                 <List>

@@ -30,3 +30,10 @@ export function caseTone(slug: string): Tone {
 export function serviceTone(slug: string): Tone {
   return TONES[SERVICE_TONE_NAMES[slug] ?? "forestMint"]
 }
+
+// Food reads badly in duotone, so these cases show photography in full colour.
+const FULL_COLOUR_CASES = new Set(["this"])
+
+export function caseUsesDuotone(slug: string): boolean {
+  return !FULL_COLOUR_CASES.has(slug)
+}

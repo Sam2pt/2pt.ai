@@ -8,7 +8,7 @@ const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/insights`
 
 export const metadata: Metadata = {
-  title: "Insights. Arguments we make out loud.",
+  title: "Insights. Points of view from the studio.",
   description:
     "Positions the Two Point Technologies team has taken on marketing in the AI era. The full nine live in the Playbook.",
   alternates: { canonical: PAGE_URL },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     title: "Insights · Two Point Technologies",
     description:
-      "Arguments 2pt makes out loud about marketing in the AI era.",
+      "Points of view from 2pt on marketing in the intelligent age.",
     images: ["/opengraph-image"],
   },
 }
@@ -37,12 +37,12 @@ export default function InsightsPage() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
               <div className="md:col-span-7">
                 <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45 mb-4">
-                  Disagree?
+                  Want to go deeper?
                 </p>
                 <h2 className="text-[34px] md:text-[52px] font-medium tracking-[-0.03em] leading-[1.02] text-[var(--2pt-black)]">
-                  <span className="block">Good.</span>
+                  <span className="block">Every brand is different.</span>
                   <span className="block text-[var(--2pt-black)]/55">
-                    Let&rsquo;s argue it out.
+                    Let&rsquo;s talk it through.
                   </span>
                 </h2>
               </div>

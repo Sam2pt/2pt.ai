@@ -260,7 +260,7 @@ const ALL_CASES: CaseStudy[] = [
     // brand-equity or market-share figure from Sam if we want a sharper
     // headline.
     metrics: [
-      { value: "Puppy → Senior", label: "Life-stage coverage, every market" },
+      { value: "40M", label: "Reach" },
       { value: "1", label: "Platform, from brief to aisle" },
       { value: "Buy 1 · Feed 1", label: "In-store mechanic live" },
     ],
@@ -287,9 +287,9 @@ const ALL_CASES: CaseStudy[] = [
     client: "THIS",
     sector: "Plant-based food · Challenger brand",
     year: "2019-2020",
-    title: "Outranking the dictionary for the word \u201cthis\u201d.",
+    title: "Launching what is now Europe\u2019s largest independent vegan food company.",
     lead:
-      "Film, paid social and search for a plant-based challenger with the hardest name on the internet to rank for.",
+      "Film, paid social and search for a plant-based challenger. Search work that outranked the dictionary for the word \u201cthis\u201d.",
     services: ["Strategy", "Creative", "Media", "SEO"],
     challenge:
       "THIS makes plant-based meat that is meant to taste like the real thing. The name is a gift for a brand and a problem for search. \u201cThis\u201d is one of the most common words in English, and the dictionary owns the result. The brand needed reach, a following and a share of search it could not get from its name alone.",
@@ -312,9 +312,9 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "amber",
     primitive: "orb",
-    imageSrc: "/images/work/this/this-noodles.jpg",
-    imagePosition: "45% center",
-    secondaryImageSrc: "/images/work/this/this-tacos.jpg",
+    imageSrc: "/images/work/this/this-sausage-sky.jpg",
+    imagePosition: "center 35%",
+    secondaryImageSrc: "/images/work/this/this-sandwich-sky.jpg",
   },
   {
     slug: "declaration-partners",
