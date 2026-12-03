@@ -96,7 +96,7 @@ export function TypographicHero() {
       className="relative bg-[var(--2pt-black)] text-[var(--2pt-white)] min-h-dvh flex flex-col overflow-hidden"
     >
       {/* Top system strip */}
-      <div className="relative z-10 flex items-center justify-between px-6 md:px-12 lg:px-16 pt-16 md:pt-20 text-[10px] font-mono tracking-[0.3em] uppercase">
+      <div className="relative z-10 flex items-center justify-between max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16 pt-16 md:pt-20 text-[10px] font-mono tracking-[0.3em] uppercase">
         <div className="flex items-center gap-3 text-[var(--2pt-white)]/70">
           <span className="relative inline-flex w-1.5 h-1.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--2pt-green)] opacity-75" />
@@ -119,7 +119,7 @@ export function TypographicHero() {
       </div>
 
       {/* Main stack, bottom-anchored */}
-      <div className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-16 lg:px-24 pt-32 md:pt-40 pb-16 md:pb-24 lg:pb-28 max-w-[1800px] mx-auto w-full">
+      <div className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-12 lg:px-16 pt-32 md:pt-40 pb-16 md:pb-24 lg:pb-28 max-w-[1600px] mx-auto w-full">
         <h1
           className="font-semibold tracking-[-0.035em] leading-[1.02] text-[var(--2pt-white)] [text-wrap:balance] max-w-[1100px]"
           style={{ fontSize: "clamp(36px, 5vw, 92px)" }}

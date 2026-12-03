@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { TONES, type ToneName } from "@/lib/palette"
 
 /**
  * MethodSection — the Critical Four.
@@ -18,6 +19,7 @@ const PHASES = [
   {
     index: "01",
     name: "Discover",
+    tone: "chartreusePlum" as ToneName,
     duration: "Week 1-2",
     claim:
       "We audit the function, the stack and the market until we can draw the real picture.",
@@ -30,6 +32,7 @@ const PHASES = [
   {
     index: "02",
     name: "Define",
+    tone: "skyBrick" as ToneName,
     duration: "Week 2-4",
     claim:
       "We write the brief, the measurement model and the build plan the CFO can read.",
@@ -42,6 +45,7 @@ const PHASES = [
   {
     index: "03",
     name: "Design",
+    tone: "butterCobalt" as ToneName,
     duration: "Week 4-10",
     claim:
       "Creative, media, brand and the software. Built together by a mixed pod inside your stack.",
@@ -54,6 +58,7 @@ const PHASES = [
   {
     index: "04",
     name: "Deploy",
+    tone: "pinkForest" as ToneName,
     duration: "Week 10 + ongoing",
     claim:
       "We ship it live, run it with you, then hand it over. The system stays yours.",
@@ -70,9 +75,9 @@ export function MethodSection() {
     <section
       id="method"
       aria-label="Method"
-      className="relative bg-[var(--2pt-black)] text-[var(--2pt-white)] py-24 md:py-36 px-6 md:px-12 lg:px-20"
+      className="relative bg-[var(--2pt-black)] text-[var(--2pt-white)] py-24 md:py-36"
     >
-      <div className="max-w-[1700px] mx-auto">
+      <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16">
         {/* Header */}
         <header className="mb-20 md:mb-28 max-w-[1300px]">
           <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/60 mb-6 flex items-center gap-3">
@@ -164,18 +169,22 @@ function PhaseRow({
         transition: `opacity 1000ms cubic-bezier(0.22,1,0.36,1) ${delay}ms, transform 1000ms cubic-bezier(0.22,1,0.36,1) ${delay}ms`,
       }}
     >
-      {/* Giant numeral */}
+      {/* Phase tile, one two-tone pair per phase */}
       <div className="col-span-3 md:col-span-2">
         <span
-          className="block font-semibold tracking-[-0.04em] leading-[0.9] text-[var(--2pt-white)]/15 group-hover:text-[var(--2pt-green)]/80 tabular-nums transition-colors duration-700"
-          style={{ fontSize: "clamp(56px, 8vw, 160px)" }}
+          className="flex items-end justify-start w-16 h-16 md:w-24 md:h-24 lg:w-32 lg:h-32 p-2.5 md:p-3.5 font-semibold tracking-[-0.04em] leading-none tabular-nums transition-transform duration-700 group-hover:-rotate-3"
+          style={{
+            backgroundColor: TONES[phase.tone].bg,
+            color: TONES[phase.tone].ink,
+            fontSize: "clamp(24px, 3.2vw, 52px)",
+          }}
         >
           {phase.index}
         </span>
       </div>
 
       {/* Phase name + claim */}
-      <div className="col-span-9 md:col-span-5">
+      <div className="col-span-9 md:col-span-10 lg:col-span-5">
         <div className="flex items-baseline gap-4 mb-3">
           <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/45">
             Phase
@@ -190,13 +199,13 @@ function PhaseRow({
         >
           {phase.name}.
         </h3>
-        <p className="mt-5 text-[16px] md:text-[19px] leading-[1.5] text-[var(--2pt-white)]/75 max-w-[520px] [text-wrap:pretty]">
+        <p className="mt-5 text-[16px] md:text-[19px] leading-[1.5] text-[var(--2pt-white)]/75 max-w-[560px] [text-wrap:pretty]">
           {phase.claim}
         </p>
       </div>
 
       {/* Deliverables */}
-      <div className="col-span-12 md:col-span-5">
+      <div className="col-span-12 md:col-start-3 md:col-span-10 lg:col-start-auto lg:col-span-5">
         <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/45 mb-5">
           Deliverables
         </p>

@@ -1,42 +1,44 @@
+import { TONES } from "@/lib/palette"
+
 /**
- * PullQuote — one named client voice at display scale.
+ * PullQuote: one named client voice at display scale, on a two-tone canvas.
  *
  * Breaks up the vertical scroll with human credibility. Real quote,
  * real attribution, no asterisks. Lives on the homepage between the
  * services section and the method section as a credibility anchor.
  */
 
+const TONE = TONES.pinkTomato
+
 export function PullQuote() {
   return (
     <section
       aria-label="Client quote"
-      className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] py-32 md:py-48 px-6 md:px-12"
+      className="relative py-24 md:py-36"
+      style={{ backgroundColor: TONE.bg, color: TONE.ink }}
     >
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-start">
-        <div className="md:col-span-2">
-          <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-            A client
+      <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+        <div className="md:col-span-3 lg:col-span-2">
+          <p className="text-[10px] font-mono tracking-[0.3em] uppercase flex items-center gap-3">
+            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: TONE.ink }} />
+            Client voice
           </p>
         </div>
 
-        <blockquote className="md:col-span-10">
+        <blockquote className="md:col-span-9 lg:col-span-10">
           <p
-            className="font-medium tracking-[-0.025em] leading-[1.1] text-[var(--2pt-black)] [text-wrap:balance]"
-            style={{ fontSize: "clamp(32px, 4.8vw, 72px)" }}
+            className="font-medium tracking-[-0.025em] leading-[1.1] [text-wrap:balance] max-w-[1150px]"
+            style={{ fontSize: "clamp(30px, 4.6vw, 76px)" }}
           >
-            <span className="text-[var(--2pt-green)]">&ldquo;</span>
-            We engineered a different type of campaign by combining the right
-            targeting with the right creative. We proved that even the busiest
-            shelf can make room for{" "}
-            <span className="text-[var(--2pt-green)]">something new.</span>
-            <span className="text-[var(--2pt-green)]">&rdquo;</span>
+            &ldquo;We engineered a different type of campaign by combining the
+            right targeting with the right creative. We proved that even the
+            busiest shelf can make room for something new.&rdquo;
           </p>
-          <footer className="mt-10 flex items-baseline gap-4 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/60">
-            <span className="w-8 h-px bg-[var(--2pt-black)]/25" />
-            <span className="text-[var(--2pt-black)]/85">Katie</span>
-            <span className="text-[var(--2pt-black)]/50">·</span>
-            <span>Founder, Harken Sweets</span>
+          <footer className="mt-10 md:mt-14 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-[11px] font-mono tracking-[0.25em] uppercase">
+            <span className="w-8 h-px self-center" style={{ backgroundColor: TONE.ink }} />
+            <span className="font-semibold">Katie</span>
+            <span aria-hidden className="hidden sm:inline">·</span>
+            <span className="basis-full sm:basis-auto pl-12 sm:pl-0">Founder, Harken Sweets</span>
           </footer>
         </blockquote>
       </div>

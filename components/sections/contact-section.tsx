@@ -39,8 +39,8 @@ export function ContactSection() {
   return (
     <section ref={ref} id="contact" className="relative">
       {/* CONVERSION — light hook at the top */}
-      <div className="relative bg-[var(--2pt-white)] text-[var(--2pt-black)] py-32 md:py-48 px-8 md:px-12 border-t border-[var(--2pt-black)]/8">
-        <div className="max-w-6xl mx-auto">
+      <div className="relative bg-[var(--2pt-white)] text-[var(--2pt-black)] py-24 md:py-36 border-t border-[var(--2pt-black)]/8">
+        <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16">
           {/* Eyebrow */}
           <div
             className={`flex items-center gap-2.5 mb-12 transition-opacity duration-1000 ${
@@ -145,7 +145,7 @@ export function ContactSection() {
           />
         </div>
 
-        <div className="relative max-w-[1400px] mx-auto px-8 md:px-12 py-24 md:py-32">
+        <div className="relative max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16 py-24 md:py-32">
           {/* Top — masthead label + live clocks */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-20 md:mb-24 pb-8 border-b border-[var(--2pt-white)]/10">
             <div className="flex items-center gap-3">
@@ -171,7 +171,7 @@ export function ContactSection() {
             <h3
               className="font-medium leading-[0.86] text-[var(--2pt-white)] whitespace-nowrap"
               style={{
-                fontSize: "clamp(46px, 13.2vw, 196px)",
+                fontSize: "clamp(40px, 11.5vw, 196px)",
                 letterSpacing: "-0.055em",
               }}
             >
@@ -186,7 +186,7 @@ export function ContactSection() {
 
           {/* Publication colophon — single column on mobile so long values
               (email, address) get full width without collisions */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 pb-12 border-b border-[var(--2pt-white)]/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-10 pb-12 border-b border-[var(--2pt-white)]/10">
             {/* New York */}
             <div>
               <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-green)] font-mono uppercase mb-4">
@@ -212,7 +212,7 @@ export function ContactSection() {
               </div>
               <a
                 href="mailto:info@twopointtechnologies.com"
-                className="block text-sm sm:text-base text-[var(--2pt-white)] hover:text-[var(--2pt-green)] transition-colors duration-500 leading-relaxed break-all"
+                className="block text-[15px] text-[var(--2pt-white)] hover:text-[var(--2pt-green)] transition-colors duration-500 leading-relaxed [overflow-wrap:anywhere]"
               >
                 info@twopointtechnologies.com
               </a>
@@ -262,7 +262,7 @@ export function ContactSection() {
           </nav>
 
           {/* Colophon strip — print-style detail bar */}
-          <div className="pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div className="pt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
             <div className="flex items-center gap-5">
               <span className="text-xl font-semibold italic text-[var(--2pt-white)] tracking-tight">
                 2pt

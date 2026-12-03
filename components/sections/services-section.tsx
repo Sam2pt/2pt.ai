@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { TONES, type ToneName } from "@/lib/palette"
 
 /**
  * Services — the plain menu.
@@ -19,6 +20,7 @@ type Service = {
   lead: string
   capabilities: string[]
   href: string
+  tone: ToneName
 }
 
 const SERVICES: Service[] = [
@@ -34,6 +36,7 @@ const SERVICES: Service[] = [
       "Measurement framework",
     ],
     href: "/services/strategy",
+    tone: "navyOrange",
   },
   {
     index: "02",
@@ -47,6 +50,7 @@ const SERVICES: Service[] = [
       "Production design and art direction",
     ],
     href: "/services/creative",
+    tone: "aubergineLime",
   },
   {
     index: "03",
@@ -60,6 +64,7 @@ const SERVICES: Service[] = [
       "Incrementality and attribution",
     ],
     href: "/services/media",
+    tone: "cobaltPink",
   },
   {
     index: "04",
@@ -73,6 +78,7 @@ const SERVICES: Service[] = [
       "Visual identity systems",
     ],
     href: "/services/brand",
+    tone: "oxbloodLilac",
   },
   {
     index: "05",
@@ -86,6 +92,7 @@ const SERVICES: Service[] = [
       "Executive dashboards",
     ],
     href: "/services/customer-intelligence",
+    tone: "forestMint",
   },
   {
     index: "06",
@@ -99,6 +106,7 @@ const SERVICES: Service[] = [
       "Anthropic Claude Partner Network",
     ],
     href: "/services/technology",
+    tone: "tealPeach",
   },
 ]
 
@@ -107,9 +115,9 @@ export function ServicesSection() {
     <section
       id="services"
       aria-label="Services"
-      className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] py-24 md:py-36 px-6 md:px-12"
+      className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] py-24 md:py-36"
     >
-      <div className="max-w-[1500px] mx-auto">
+      <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16">
         {/* Header — flat, no clever subhead */}
         <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 md:mb-20">
           <div>
@@ -141,17 +149,20 @@ export function ServicesSection() {
             <Link
               key={s.index}
               href={s.href}
-              className="group grid grid-cols-12 gap-6 md:gap-10 items-start py-8 md:py-12 border-b border-[var(--2pt-black)]/10 hover:bg-[var(--2pt-black)]/[0.015] transition-colors duration-500"
+              className="group grid grid-cols-12 gap-x-4 gap-y-6 md:gap-10 items-start py-8 md:py-12 border-b border-[var(--2pt-black)]/10 hover:bg-[var(--2pt-black)]/[0.015] transition-colors duration-500"
             >
               {/* Index */}
               <div className="col-span-2 md:col-span-1">
-                <span className="text-[11px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40 block pt-3">
+                <span
+                  className="inline-flex items-center justify-center w-9 h-9 md:w-11 md:h-11 mt-0.5 text-[11px] md:text-[12px] font-mono tabular-nums tracking-[0.1em] transition-transform duration-500 group-hover:-rotate-6"
+                  style={{ backgroundColor: TONES[s.tone].bg, color: TONES[s.tone].ink }}
+                >
                   {s.index}
                 </span>
               </div>
 
               {/* Name + lead */}
-              <div className="col-span-10 md:col-span-5">
+              <div className="col-span-10 md:col-span-6 lg:col-span-5">
                 <h3
                   className="font-medium tracking-[-0.02em] leading-[1.0] text-[var(--2pt-black)] group-hover:text-[var(--2pt-green)] transition-colors duration-500"
                   style={{ fontSize: "clamp(28px, 3.4vw, 48px)" }}
@@ -164,7 +175,7 @@ export function ServicesSection() {
               </div>
 
               {/* Capabilities list */}
-              <ul className="col-span-12 md:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 pt-1">
+              <ul className="col-span-12 md:col-span-5 lg:col-span-6 grid grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-2.5 pt-1">
                 {s.capabilities.map((cap) => (
                   <li
                     key={cap}

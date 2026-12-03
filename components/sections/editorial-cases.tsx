@@ -23,9 +23,9 @@ export function EditorialCases() {
     <section
       id="work"
       aria-label="Selected work"
-      className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] px-6 md:px-12 lg:px-16 py-24 md:py-36"
+      className="relative bg-[var(--2pt-offwhite)] text-[var(--2pt-black)] py-24 md:py-36"
     >
-      <div className="max-w-[1500px] mx-auto">
+      <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-16">
         {/* Section header */}
         <header className="flex items-end justify-between mb-16 md:mb-24 border-b border-[var(--2pt-black)]/12 pb-6">
           <div>
