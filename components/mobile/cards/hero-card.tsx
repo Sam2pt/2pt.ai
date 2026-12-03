@@ -119,25 +119,25 @@ export function HeroCard({ index }: { index: number }) {
           Runtime report
         </div>
         <h1 className="text-[36px] font-semibold tracking-[-0.04em] leading-[1.0] text-[#fff]!">
-          {["The", "AI", "consultancy"].map((w, i) => (
+          {["The", "agency", "built"].map((w, i, arr) => (
             <span
               key={i}
               className="inline-block"
               
             >
               {w}
-              {i < 3 ? " " : ""}
+              {i < arr.length - 1 ? " " : ""}
             </span>
           ))}
           <br />
-          {["for", "marketing", "departments."].map((w, i) => (
+          {["for", "the", "AI", "era."].map((w, i, arr) => (
             <span
               key={i}
               className="inline-block text-[var(--2pt-green)]"
               
             >
               {w}
-              {i < 2 ? " " : ""}
+              {i < arr.length - 1 ? " " : ""}
             </span>
           ))}
         </h1>

@@ -70,10 +70,10 @@ export function HeroMobile() {
             both lines. Green verdict line says where the systems go. */}
         <h1 className="mb-8">
           <span className="block text-[36px] font-semibold tracking-[-0.04em] leading-[1.0] text-[var(--2pt-black)]">
-            The AI consultancy
+            The agency built
           </span>
           <span className="block text-[36px] font-semibold tracking-[-0.04em] leading-[1.0] text-[var(--2pt-green)] mt-1">
-            for marketing departments.
+            for the AI era.
           </span>
         </h1>
 

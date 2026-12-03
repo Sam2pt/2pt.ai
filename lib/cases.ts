@@ -92,6 +92,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "violet",
     primitive: "mesh",
+    imageSrc: "/images/yamaha-genos2-studio.png",
   },
   {
     slug: "harken-sweets",
@@ -121,6 +122,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "amber",
     primitive: "wedge",
+    imageSrc: "/images/harkenall-1.jpg",
   },
   {
     slug: "barker-beds",
@@ -184,6 +186,7 @@ const ALL_CASES: CaseStudy[] = [
     featured: true,
     accent: "rose",
     primitive: "orb",
+    imageSrc: "/images/dreamies-osakashoot-highres-65.jpg",
   },
   {
     slug: "pedigree",

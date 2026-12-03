@@ -29,7 +29,7 @@ const instrumentSerif = Instrument_Serif({
 const SITE_URL = "https://2pt.ai"
 const SITE_NAME = "2PT"
 const ORG_NAME = "Two Point Technologies"
-const TAGLINE = "The AI consultancy for marketing departments."
+const TAGLINE = "The agency built for the AI era."
 const SUMMARY =
   "Two Point Technologies is an AI consultancy for marketing departments. We work alongside the CMO office on AI strategy, implementation and operation inside enterprise marketing functions. Forward-deployed pods of AI engineers, marketing specialists and data engineers sit inside the client stack. The client owns the system."
 // Kept under 158 chars so it renders whole in Google snippets and social cards.
@@ -44,7 +44,7 @@ const SHORT_SUMMARY =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | The AI consultancy for marketing departments`,
+    default: `${SITE_NAME} | The agency built for the AI era`,
     template: `%s | ${SITE_NAME} — ${ORG_NAME}`,
   },
   description: SHORT_SUMMARY,

@@ -8,7 +8,7 @@ import { ImageResponse } from "next/og"
  * lockup and the deploy claim. 1200×630 — the standard OG size.
  */
 
-export const alt = "Two Point Technologies. The AI consultancy for marketing departments."
+export const alt = "Two Point Technologies. The agency built for the AI era."
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -70,9 +70,9 @@ export default async function Image() {
             letterSpacing: "-0.04em",
           }}
         >
-          <span style={{ color: "#FAFAFA" }}>The AI consultancy</span>
+          <span style={{ color: "#FAFAFA" }}>The agency built</span>
           <span style={{ color: "#4ADE80", marginTop: 4 }}>
-            for marketing departments.
+            for the AI era.
           </span>
         </div>
 
@@ -112,7 +112,7 @@ export default async function Image() {
                 fontFamily: "ui-monospace, SFMono-Regular, monospace",
               }}
             >
-              The AI consultancy for marketing departments
+              The agency built for the AI era
             </span>
           </div>
           <span
