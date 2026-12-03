@@ -344,6 +344,26 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/this/this-sausage-sky.jpg",
     imagePosition: "center 35%",
     secondaryImageSrc: "/images/work/this/this-sandwich-sky.jpg",
+    // this.co was built by another studio; the caption says "in market",
+    // never that we made the site.
+    siteScroll: {
+      href: "https://www.this.co",
+      host: "this.co",
+      title: "Still changing everything.",
+      caption: "The brand we helped launch, in market today. Homepage to the range.",
+      pages: [
+        {
+          src: "/images/work/this/this-scroll-home.webp",
+          path: "/",
+          alt: "THIS homepage: THIS changes everything, about plant-based food",
+        },
+        {
+          src: "/images/work/this/this-scroll-range.webp",
+          path: "/products?types=chicken",
+          alt: "THIS product range and awards, including The Drum Awards for social media",
+        },
+      ],
+    },
   },
   {
     slug: "declaration-partners",
