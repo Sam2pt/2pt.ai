@@ -298,8 +298,8 @@ const ALL_CASES: CaseStudy[] = [
     secondaryImageSrc: "/images/work/pedigree/pedigree-ecosystem.png",
   },
   {
-    slug: "vc-portfolio-intelligence",
-    client: "A New York venture firm",
+    slug: "declaration-partners",
+    client: "Declaration Partners",
     sector: "Venture · D2C portfolio · Customer intelligence",
     year: "2026",
     title: "One brain. Seven brands.",
@@ -307,7 +307,7 @@ const ALL_CASES: CaseStudy[] = [
       "Shared customer intelligence across a D2C portfolio, with per-brand skinning.",
     services: ["Customer intelligence", "Technology", "Strategy"],
     challenge:
-      "A New York venture firm holds a growing D2C portfolio. Every brand runs its own commerce stack, its own audience shape, its own CX language. Each portfolio company was building customer intelligence in isolation, and none went deep enough. Founders got shallow dashboards their teams did not use. When one brand cracked a retention loop, no sister brand could see it.",
+      "Declaration Partners holds a growing D2C portfolio. Every brand runs its own commerce stack, its own audience shape, its own CX language. Each portfolio company was building customer intelligence in isolation, and none went deep enough. Founders got shallow dashboards their teams did not use. When one brand cracked a retention loop, no sister brand could see it.",
     approach:
       "A single central customer brain for the whole portfolio, wrapped in per-brand skins so every company opens their own tenant. Same brain, different chrome. Per-role framings so the same data lands differently for a marketer, a founder and a board member. Every tenant runs experiments and chooses per experiment whether to share into the portfolio pool. Data never travels. Only the plays do, and only the ones a brand chose to share.",
     metrics: [
@@ -322,10 +322,7 @@ const ALL_CASES: CaseStudy[] = [
       "Embedded engineers alongside each brand's growth lead",
     ],
     tools: ["Customer intelligence", "Technology"],
-    // Demoted from the featured reel because we can't name the client.
-    // Anonymous "A New York venture firm" reads as placeholder next to
-    // Yamaha / Harken / Barker. Case page still lives for crawl / SEO
-    // but doesn't carry the homepage.
+    // Named. Real portfolio client. Imagery to be sourced from Box.
     featured: false,
     accent: "cyan",
     primitive: "mesh",
@@ -425,34 +422,6 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "slate",
     primitive: "wedge",
-  },
-  {
-    slug: "rws",
-    client: "RWS",
-    sector: "Enterprise services · Translation",
-    year: "2020",
-    title: "Credentials work for a group most clients never see.",
-    lead:
-      "Brand and credentials surface for a translation group spanning 80 languages and 60 markets.",
-    services: ["Brand", "Creative"],
-    challenge:
-      "RWS runs translation and localisation at a scale that is hard to communicate. Enterprise clients knew the sell-in without understanding the scope. The group needed credentials work that made the full capability legible.",
-    approach:
-      "Rebuild the credentials surface from the ground up. Clear capability spine, modern visual system, consistent tone. Shipped as a toolkit the sales team could cut into pitch-by-pitch.",
-    metrics: [
-      { value: "80+", label: "Languages inside the capability" },
-      { value: "60+", label: "Markets represented" },
-      { value: "1 system", label: "Credentials, modular, sales-ready" },
-    ],
-    deliverables: [
-      "Credentials deck and modular toolkit",
-      "Brand system refresh",
-      "Sales enablement pitch surfaces",
-    ],
-    tools: ["Brand", "Creative"],
-    featured: false,
-    accent: "cyan",
-    primitive: "spire",
   },
 ]
 

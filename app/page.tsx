@@ -1,6 +1,5 @@
 import { TypographicHero } from "@/components/sections/typographic-hero"
 import { EditorialCases } from "@/components/sections/editorial-cases"
-import { ImpactStrip } from "@/components/sections/impact-strip"
 import { MethodSection } from "@/components/sections/method-section"
 import { PullQuote } from "@/components/sections/pull-quote"
 import { ServicesSection } from "@/components/sections/services-section"
@@ -18,7 +17,6 @@ export default function Home() {
         <div className="hidden md:contents">
           <TypographicHero />
           <EditorialCases />
-          <ImpactStrip />
           <ServicesSection />
           <PullQuote />
           <MethodSection />

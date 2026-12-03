@@ -192,7 +192,7 @@ export function WorkCard({ index }: { index: number }) {
           }`}
           style={{ transitionDelay: "80ms" }}
         >
-          For a New York venture firm
+          For Declaration Partners
         </div>
         <h2
           className={`text-[34px] font-medium tracking-[-0.025em] leading-[1.05] text-white transition-all duration-700 ${

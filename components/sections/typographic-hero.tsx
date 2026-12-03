@@ -6,10 +6,9 @@ import { useEffect, useState } from "react"
 /**
  * TypographicHero — the hero as a typographic cover.
  *
- * No hero image. No video. The visual medium IS type, at Pentagram
- * scale on a black canvas, with mono system chrome and a brand roster
- * as the only ornament. Honest answer to "images are pixelated" and
- * "feels corporate": demote the image dependency, let the voice work.
+ * Headline: the category line, held at display scale.
+ * Accented: NYC + LDN offices, Anthropic partnership.
+ * Brand roster below as the proof surface. No hero image.
  */
 
 const BRANDS = [
@@ -19,10 +18,10 @@ const BRANDS = [
   "Barker Beds",
   "Harken",
   "NCR",
-  "RWS",
   "Pedigree",
   "Dreamies",
   "Yazoo",
+  "Declaration Partners",
 ]
 
 function useClock(tz: string) {
@@ -73,63 +72,94 @@ export function TypographicHero() {
         </div>
       </div>
 
-      {/* Typographic cover, centered vertically */}
-      <div className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-12 lg:px-16 pb-16 md:pb-24 lg:pb-28 max-w-[1800px] mx-auto w-full">
+      {/* Main stack, bottom-anchored */}
+      <div className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-12 lg:px-16 pb-14 md:pb-20 lg:pb-24 max-w-[1800px] mx-auto w-full">
+        {/* Headline */}
         <h1
-          className="font-semibold tracking-[-0.045em] leading-[0.86] text-[var(--2pt-white)] [text-wrap:balance]"
-          style={{ fontSize: "clamp(56px, 11.5vw, 220px)" }}
+          className="font-semibold tracking-[-0.045em] leading-[0.86] text-[var(--2pt-white)] [text-wrap:balance] max-w-[1600px]"
+          style={{ fontSize: "clamp(44px, 8.4vw, 168px)" }}
         >
-          <span className="block">Old world.</span>
-          <span className="block text-[var(--2pt-green)]">New world.</span>
-          <span className="block">One studio.</span>
+          The integrated innovation studio{" "}
+          <span className="text-[var(--2pt-white)]/55">for the</span>{" "}
+          <span className="text-[var(--2pt-green)]">intelligent age.</span>
         </h1>
 
-        <p className="mt-12 md:mt-16 text-[17px] md:text-[22px] leading-[1.4] text-[var(--2pt-white)]/85 max-w-[640px] font-medium">
-          We take products and activations from zero to 100. Integrated
-          marketing. AI engineers alongside. Owned by you.
+        {/* Accents: offices + partnership + proof */}
+        <div className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-end">
+          {/* Offices — accentuated */}
+          <div className="md:col-span-5">
+            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/55 mb-3 flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              Two offices
+            </p>
+            <p
+              className="font-semibold tracking-[-0.035em] leading-[0.95] text-[var(--2pt-white)]"
+              style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}
+            >
+              New York. <span className="text-[var(--2pt-white)]/55">London.</span>
+            </p>
+          </div>
+
+          {/* Partnership — accentuated */}
+          <div className="md:col-span-5">
+            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/55 mb-3 flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              Foundation partner
+            </p>
+            <p
+              className="font-semibold tracking-[-0.035em] leading-[0.95] text-[var(--2pt-white)]"
+              style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}
+            >
+              Anthropic.{" "}
+              <span className="text-[var(--2pt-white)]/55 text-[0.5em] font-medium">
+                Claude Partner Network.
+              </span>
+            </p>
+          </div>
+
+          {/* Scroll cue */}
+          <div className="md:col-span-2 flex md:justify-end">
+            <Link
+              href="#work"
+              className="group inline-flex items-baseline gap-3 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-white)]/80 hover:text-[var(--2pt-white)] transition-colors duration-500 border-b border-[var(--2pt-white)]/25 hover:border-[var(--2pt-green)] pb-1 whitespace-nowrap"
+            >
+              The work
+              <span aria-hidden className="transition-transform duration-500 group-hover:translate-y-0.5 inline-block">
+                ↓
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Supporting promise */}
+        <p className="mt-12 md:mt-16 text-[16px] md:text-[20px] leading-[1.45] text-[var(--2pt-white)]/80 max-w-[720px] font-medium">
+          We take marketing from brief to in-market. Strategy, creative, media
+          and the software underneath. Owned by you.
         </p>
 
-        {/* Brand roster */}
-        <div className="mt-14 md:mt-20 border-t border-[var(--2pt-white)]/15 pt-10 md:pt-12">
-          <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/55 mb-5 flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-            Work for
+        {/* Brand roster — fixed formatting */}
+        <div className="mt-12 md:mt-16 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">
+          <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-5">
+            Work for · {BRANDS.length.toString().padStart(2, "0")} brands
           </p>
           <ul
-            className="flex flex-wrap items-baseline gap-x-5 md:gap-x-7 gap-y-2 font-medium text-[var(--2pt-white)]/90 tracking-[-0.025em]"
-            style={{ fontSize: "clamp(20px, 2.2vw, 36px)" }}
+            className="flex flex-wrap items-baseline font-medium text-[var(--2pt-white)]/85 tracking-[-0.025em] leading-[1.2]"
+            style={{
+              fontSize: "clamp(18px, 2vw, 32px)",
+              columnGap: "clamp(18px, 2.4vw, 36px)",
+              rowGap: "clamp(6px, 0.8vw, 12px)",
+            }}
           >
-            {BRANDS.map((b, i) => (
-              <li key={b} className="inline-flex items-baseline gap-x-5 md:gap-x-7">
+            {BRANDS.map((b) => (
+              <li key={b} className="inline-flex items-baseline">
                 <span>{b}.</span>
-                {i < BRANDS.length - 1 ? (
-                  <span aria-hidden className="w-1 h-1 rounded-full bg-[var(--2pt-green)] self-center translate-y-[-1px]" />
-                ) : null}
               </li>
             ))}
           </ul>
         </div>
-
-        {/* Footer row */}
-        <div className="mt-14 md:mt-20 flex items-end justify-between gap-6">
-          <p className="text-[10px] md:text-[11px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/45 max-w-[480px] leading-[1.6]">
-            Integrated innovation studio for the intelligent age.
-            <br className="hidden md:block" />
-            NYC + LDN · Anthropic Claude Partner Network.
-          </p>
-          <Link
-            href="#work"
-            className="group inline-flex items-baseline gap-3 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-white)]/80 hover:text-[var(--2pt-white)] transition-colors duration-500 border-b border-[var(--2pt-white)]/25 hover:border-[var(--2pt-green)] pb-1 whitespace-nowrap"
-          >
-            The work
-            <span aria-hidden className="transition-transform duration-500 group-hover:translate-y-0.5 inline-block">
-              ↓
-            </span>
-          </Link>
-        </div>
       </div>
 
-      {/* Subtle ambient green wash bottom-right, nothing else */}
+      {/* Subtle ambient green wash */}
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"

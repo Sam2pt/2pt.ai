@@ -198,7 +198,20 @@ function Spread({
               />
             </div>
           ) : (
-            <div className="relative w-full bg-[var(--2pt-black)]/5" style={{ aspectRatio: "4/5" }} />
+            <div
+              className="relative w-full flex flex-col justify-between p-6 bg-[var(--2pt-offwhite)]"
+              style={{ aspectRatio: "4/5" }}
+            >
+              <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/35">
+                Image to follow
+              </span>
+              <span
+                className="font-semibold tracking-[-0.03em] leading-[0.9] text-[var(--2pt-black)]/85"
+                style={{ fontSize: "clamp(28px, 3vw, 44px)" }}
+              >
+                {c.client}.
+              </span>
+            </div>
           )}
         </div>
       </div>

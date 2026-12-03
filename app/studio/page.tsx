@@ -1,48 +1,25 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
-import { ContactCTA } from "@/components/ui/contact-cta"
 import { ClientOnlyClock } from "@/components/ui/client-only-clock"
 
 const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/studio`
 
 export const metadata: Metadata = {
-  title: "Studio. An integrated innovation studio for modern marketing.",
+  title: "Studio. The integrated innovation studio for the intelligent age.",
   description:
-    "Two Point Technologies is a studio of creatives, strategists and AI engineers working inside enterprise marketing departments. New York and London. Member of the Anthropic Claude Partner Network.",
+    "Two Point Technologies is a studio of marketers, creatives and AI engineers working inside enterprise marketing departments. New York and London. Member of the Anthropic Claude Partner Network.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "website",
     url: PAGE_URL,
     title: "Studio · Two Point Technologies",
     description:
-      "An integrated innovation studio for modern marketing. NYC + LDN.",
+      "Integrated innovation studio for the intelligent age. NYC + LDN.",
     images: ["/opengraph-image"],
   },
 }
-
-const LEADERSHIP = [
-  {
-    name: "Sam Gormley",
-    role: "Founder & CEO",
-    bio: "Two decades across integrated agencies and in-house marketing functions. Writes the operating model.",
-    image: "/images/team/sam.jpg",
-  },
-  {
-    name: "Aryana Noorbakhsh",
-    role: "Strategy Lead",
-    bio: "Leads strategy, delivery and client partnership. Built brands and the systems that run them.",
-    image: "/images/team/aryana.jpg",
-  },
-  {
-    name: "Tyler Wider",
-    role: "Digital & Brand",
-    bio: "Senior creative. Makes the brand work hard, from the quiz on the site to the asset that goes live.",
-    image: "/images/team/tyler.jpg",
-  },
-]
 
 const PRINCIPLES = [
   {
@@ -112,113 +89,80 @@ export default function StudioPage() {
     <>
       <FloatingNav />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
-        <div className="max-w-[1700px] mx-auto px-6 md:px-12 lg:px-20 pt-32 md:pt-44 pb-24 md:pb-36">
-          {/* Hero */}
-          <section className="mb-28 md:mb-40">
-            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-8 flex items-center gap-3">
+        <div className="max-w-[1700px] mx-auto px-6 md:px-12 lg:px-20 pt-32 md:pt-40 pb-24 md:pb-36">
+          {/* System header */}
+          <div className="flex items-center justify-between mb-16 md:mb-20 border-b border-[var(--2pt-black)]/12 pb-4">
+            <div className="flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-              Studio · NYC + LDN
-            </p>
+              <span className="text-[var(--2pt-black)]/35">file</span>
+              <span>/ studio /</span>
+              <span className="text-[var(--2pt-black)]/85">NYC + LDN</span>
+            </div>
+            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/40">
+              Studio view
+            </span>
+          </div>
 
-            <h1
-              className="font-semibold tracking-[-0.03em] leading-[0.92] text-[var(--2pt-black)] [text-wrap:balance] max-w-[1500px]"
-              style={{ fontSize: "clamp(42px, 7.8vw, 136px)" }}
-            >
-              <span className="block">An integrated innovation</span>
-              <span className="block text-[var(--2pt-black)]/55">
-                studio for{" "}
-                <span className="text-[var(--2pt-green)]">modern marketing.</span>
-              </span>
-            </h1>
+          {/* Offices at the top */}
+          <section className="mb-24 md:mb-32 grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-20">
+            {OFFICES.map((o) => (
+              <OfficeCard key={o.city} office={o} />
+            ))}
+          </section>
 
-            <div className="mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-start">
-              <div className="md:col-span-5 md:col-start-6 space-y-6 text-[16px] md:text-[19px] leading-[1.55] text-[var(--2pt-black)]/80 max-w-[640px] [text-wrap:pretty]">
+          {/* Who we are (intro) */}
+          <section className="mb-24 md:mb-32 border-t border-[var(--2pt-black)]/12 pt-16 md:pt-20">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-start">
+              <div className="md:col-span-5">
+                <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-6 flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+                  Who we are
+                </p>
+                <h1
+                  className="font-semibold tracking-[-0.03em] leading-[0.92] text-[var(--2pt-black)] [text-wrap:balance]"
+                  style={{ fontSize: "clamp(40px, 5.6vw, 92px)" }}
+                >
+                  The integrated innovation studio{" "}
+                  <span className="text-[var(--2pt-black)]/55">for the</span>{" "}
+                  <span className="text-[var(--2pt-green)]">intelligent age.</span>
+                </h1>
+              </div>
+              <div className="md:col-span-7 space-y-6 text-[17px] md:text-[20px] leading-[1.55] text-[var(--2pt-black)]/80 max-w-[720px] [text-wrap:pretty]">
                 <p>
-                  Two Point Technologies is an integrated innovation studio
-                  built around modern marketing. Creative, media, brand, data,
-                  and the software that runs underneath. Engineers sit inside
-                  the pod next to strategists and creatives. Nothing we build
-                  is rented. The system ships to you.
+                  Two Point Technologies is a studio of marketers, creatives
+                  and AI engineers working inside enterprise marketing
+                  departments. Strategy, creative, media, brand, data, and the
+                  software that runs underneath.
                 </p>
                 <p>
                   Thirty-odd people across New York and London. Senior at
                   every level. Member of the Anthropic Claude Partner
-                  Network. The studio has shipped work for Mars, Yamaha,
-                  Walmart, Marriott, and a long bench of DTC brands.
+                  Network. Shipped work for Mars, Yamaha, Fortnum & Mason,
+                  Barker Beds, Harken, NCR, Pedigree, Dreamies and
+                  Declaration Partners.
                 </p>
               </div>
             </div>
           </section>
 
-          {/* Leadership */}
-          <section className="mb-28 md:mb-40 border-t border-[var(--2pt-black)]/10 pt-20 md:pt-28">
-            <div className="flex items-baseline justify-between mb-12 md:mb-16">
-              <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
-                Leadership · The people you&rsquo;ll meet
+          {/* Six rules */}
+          <section className="mb-24 md:mb-32 border-t border-[var(--2pt-black)]/12 pt-16 md:pt-20">
+            <div className="mb-12 md:mb-16">
+              <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-5">
+                Principles
               </p>
-              <p className="text-[10px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40">
-                03 / 30
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-14">
-              {LEADERSHIP.map((p) => (
-                <article key={p.name} className="group">
-                  <div
-                    className="relative w-full overflow-hidden mb-6"
-                    style={{ aspectRatio: "4/5" }}
-                  >
-                    <Image
-                      src={p.image}
-                      alt={p.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="flex items-baseline justify-between mb-2">
-                    <h3 className="text-[22px] md:text-[26px] font-medium tracking-[-0.02em] text-[var(--2pt-black)]">
-                      {p.name}
-                    </h3>
-                    <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/45">
-                      {p.role}
-                    </span>
-                  </div>
-                  <p className="text-[14px] md:text-[15px] leading-[1.55] text-[var(--2pt-black)]/65 max-w-[360px]">
-                    {p.bio}
-                  </p>
-                </article>
-              ))}
-            </div>
-
-            <p className="mt-12 md:mt-16 text-[14px] md:text-[15px] text-[var(--2pt-black)]/55 max-w-[640px]">
-              The rest of the team: engineers, strategists, creatives,
-              deployment leads, data engineers. All senior. All shipping.
-            </p>
-          </section>
-
-          {/* Principles */}
-          <section className="mb-28 md:mb-40 border-t border-[var(--2pt-black)]/10 pt-20 md:pt-28">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 md:mb-20">
-              <div>
-                <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-6">
-                  Principles · How we work
-                </p>
-                <h2
-                  className="font-medium tracking-[-0.025em] leading-[1.02] text-[var(--2pt-black)] [text-wrap:balance] max-w-[1100px]"
-                  style={{ fontSize: "clamp(36px, 5vw, 76px)" }}
-                >
-                  Six rules we don&rsquo;t break.
-                </h2>
-              </div>
+              <h2
+                className="font-semibold tracking-[-0.03em] leading-[0.95] text-[var(--2pt-black)]"
+                style={{ fontSize: "clamp(36px, 5vw, 76px)" }}
+              >
+                Six rules we don&rsquo;t break.
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
               {PRINCIPLES.map((p) => (
                 <article key={p.index} className="flex gap-6">
-                  <span
-                    className="text-[11px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40 pt-2 shrink-0"
-                  >
+                  <span className="text-[11px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40 pt-2 shrink-0">
                     {p.index}
                   </span>
                   <div>
@@ -234,31 +178,10 @@ export default function StudioPage() {
             </div>
           </section>
 
-          {/* Offices */}
-          <section className="mb-28 md:mb-40 border-t border-[var(--2pt-black)]/10 pt-20 md:pt-28">
-            <div className="mb-14 md:mb-20">
-              <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-6">
-                Offices · Two cities, one studio
-              </p>
-              <h2
-                className="font-medium tracking-[-0.025em] leading-[1.02] text-[var(--2pt-black)] [text-wrap:balance] max-w-[1200px]"
-                style={{ fontSize: "clamp(36px, 5vw, 76px)" }}
-              >
-                We work across the time zones that run marketing.
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14">
-              {OFFICES.map((o) => (
-                <OfficeCard key={o.city} office={o} />
-              ))}
-            </div>
-          </section>
-
-          {/* Credentials strip */}
-          <section className="mb-28 md:mb-40 border-t border-[var(--2pt-black)]/10 pt-20 md:pt-28">
+          {/* Credentials at the bottom */}
+          <section className="border-t border-[var(--2pt-black)]/12 pt-16 md:pt-20">
             <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-12">
-              Credentials · The quick facts
+              Credentials
             </p>
             <dl className="grid grid-cols-2 md:grid-cols-3 gap-y-10 gap-x-10">
               {CREDENTIALS.map((c) => (
@@ -273,58 +196,6 @@ export default function StudioPage() {
               ))}
             </dl>
           </section>
-
-          {/* CTA */}
-          <section className="border-t border-[var(--2pt-black)]/10 pt-20 md:pt-28">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-end">
-              <div className="md:col-span-8">
-                <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-6">
-                  Work with the studio
-                </p>
-                <h2
-                  className="font-medium tracking-[-0.03em] leading-[1.0] text-[var(--2pt-black)] [text-wrap:balance]"
-                  style={{ fontSize: "clamp(40px, 5.6vw, 88px)" }}
-                >
-                  <span className="block">Bring us a brief.</span>
-                  <span className="block text-[var(--2pt-black)]/55">
-                    A coffee in NYC or LDN.
-                  </span>
-                </h2>
-              </div>
-              <div className="md:col-span-4 flex md:justify-end">
-                <ContactCTA variant="dark" arrow="right">
-                  Book a call
-                </ContactCTA>
-              </div>
-            </div>
-
-            <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-3 text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/45">
-              <Link
-                href="/work"
-                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
-              >
-                → Work
-              </Link>
-              <Link
-                href="/services"
-                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
-              >
-                → Services
-              </Link>
-              <Link
-                href="/playbook"
-                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
-              >
-                → Playbook
-              </Link>
-              <a
-                href="mailto:info@twopointtechnologies.com"
-                className="hover:text-[var(--2pt-black)] transition-colors duration-500"
-              >
-                → info@twopointtechnologies.com
-              </a>
-            </div>
-          </section>
         </div>
       </main>
     </>
@@ -333,30 +204,24 @@ export default function StudioPage() {
 
 function OfficeCard({ office }: { office: (typeof OFFICES)[number] }) {
   return (
-    <article className="group">
+    <article>
       <div className="flex items-baseline gap-5 mb-6">
-        <OfficeClock tz={office.tz} />
+        <span className="text-[11px] font-mono tabular-nums tracking-[0.2em] uppercase text-[var(--2pt-green)]">
+          <ClientOnlyClock tz={office.tz} />
+        </span>
         <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45">
           {office.neighbourhood}
         </span>
       </div>
-      <h3
-        className="font-semibold tracking-[-0.03em] leading-[0.95] text-[var(--2pt-black)]"
-        style={{ fontSize: "clamp(56px, 8vw, 128px)" }}
+      <h2
+        className="font-semibold tracking-[-0.035em] leading-[0.92] text-[var(--2pt-black)]"
+        style={{ fontSize: "clamp(64px, 9vw, 160px)" }}
       >
         {office.city}.
-      </h3>
+      </h2>
       <p className="mt-6 text-[15px] md:text-[17px] leading-[1.5] text-[var(--2pt-black)]/70 max-w-[380px]">
         {office.address}
       </p>
     </article>
-  )
-}
-
-function OfficeClock({ tz }: { tz: string }) {
-  return (
-    <span className="text-[11px] font-mono tabular-nums tracking-[0.2em] uppercase text-[var(--2pt-green)]">
-      <ClientOnlyClock tz={tz} />
-    </span>
   )
 }

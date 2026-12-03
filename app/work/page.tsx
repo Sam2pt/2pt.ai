@@ -4,7 +4,6 @@ import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { PanelLabel } from "@/components/ui/panel"
-import { PosterTile } from "@/components/ui/poster-tile"
 import { CASES } from "@/lib/cases"
 
 /**
@@ -123,6 +122,27 @@ export default function WorkIndexPage() {
   )
 }
 
+function TypographicPanel({ client, index }: { client: string; index: string }) {
+  // Clean fallback for cases without photography. Reads as intentional
+  // typography, not placeholder illustration.
+  return (
+    <div className="absolute inset-0 flex flex-col justify-between p-5 md:p-7 bg-[var(--2pt-offwhite)]">
+      <span className="text-[10px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40">
+        {index}
+      </span>
+      <span
+        className="font-semibold tracking-[-0.03em] leading-[0.9] text-[var(--2pt-black)]/85 [text-wrap:balance]"
+        style={{ fontSize: "clamp(32px, 4vw, 56px)" }}
+      >
+        {client}.
+      </span>
+      <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/35">
+        Image to follow
+      </span>
+    </div>
+  )
+}
+
 function CasePanel({
   case: c,
   n,
@@ -155,7 +175,10 @@ function CasePanel({
       </div>
 
       {/* Image area */}
-      <div className="relative w-full overflow-hidden" style={{ aspectRatio: aspect }}>
+      <div
+        className="relative w-full overflow-hidden"
+        style={{ aspectRatio: aspect }}
+      >
         {c.imageSrc ? (
           <Image
             src={c.imageSrc}
@@ -167,12 +190,7 @@ function CasePanel({
             style={{ objectPosition: c.imagePosition ?? "center" }}
           />
         ) : (
-          <PosterTile
-            accent={c.accent}
-            primitive={c.primitive}
-            aspect={aspect}
-            index={index}
-          />
+          <TypographicPanel client={c.client} index={index} />
         )}
       </div>
 
