@@ -49,7 +49,17 @@ Green is for one of three things, never more:
 2. **Status dots** (1.5–2px pulsing dots, not 8px blobs).
 3. **Hover state transitions** (text colour shift, underline colour shift).
 
-Never use green as a background fill block. Never use green for chunky CTA buttons. Never use it twice in the same vertical fold.
+Green as a full-bleed panel is reserved for statement moments (the Studio cover and closing CTA). Otherwise no green fill blocks and no chunky green buttons.
+
+### Two-tone palette
+
+The bold colour comes from the two-tone pairs in `lib/palette.ts` (first used on the Insights tiles; Sam loves them). Every pair passes WCAG AA for `ink` on `bg`.
+
+1. **One pair per block.** A tile, card, quote canvas or band takes one pair; text and graphics in it use only that pair's `ink`.
+2. **Never mix inks across pairs**, and never put a pair's ink on the off-white canvas.
+3. **Cool, not circus.** Use colour for moments (discipline tiles, insight covers, rule cards, a quote), with off-white and black doing the rest of the work. Alternate light and dark pairs in a row.
+4. **Brand green stays the primary accent** for keywords, status dots and hovers.
+5. **Colour is for brand and disciplines, not proof.** Case results live in the work, not as colour tiles in the hero.
 
 ---
 
