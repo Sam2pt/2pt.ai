@@ -222,15 +222,16 @@ function Cover() {
           className="mt-8 md:mt-10 font-semibold tracking-[-0.035em] leading-[0.92] [text-wrap:balance] max-w-[1300px]"
           style={{ fontSize: "clamp(44px, 8vw, 148px)", ...rise(120) }}
         >
-          The integrated innovation studio for the{" "}
-          <span className="text-[var(--2pt-green)]">intelligent age.</span>
+          Marketing should be{" "}
+          <span className="text-[var(--2pt-green)]">an&nbsp;asset.</span>{" "}
+          <span className="block text-[var(--2pt-white)]/45">Not an&nbsp;expense.</span>
         </h1>
         <div
           className="mt-10 md:mt-14 flex flex-col md:flex-row md:items-end md:justify-between gap-8"
           style={rise(320)}
         >
           <p className="text-[17px] md:text-[22px] leading-[1.45] text-[var(--2pt-white)]/75 max-w-[560px] font-medium [text-wrap:balance]">
-            Marketers, creatives and engineers. One studio. New&nbsp;York and London since 2017.
+            So we build it like one. Strategy, creative, media and the software underneath, owned by the brands we work for. New&nbsp;York and London since 2017.
           </p>
           <a
             href="#who"

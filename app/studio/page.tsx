@@ -6,7 +6,7 @@ const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/studio`
 
 export const metadata: Metadata = {
-  title: "Studio. The integrated innovation studio for the intelligent age.",
+  title: "Studio. Marketing should be an asset.",
   description:
     "Two Point Technologies is a studio of marketers, creatives and engineers. New York and London since 2017. Member of the Anthropic Claude Partner Network.",
   alternates: { canonical: PAGE_URL },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: "website",
     url: PAGE_URL,
     title: "Studio · Two Point Technologies",
-    description: "The integrated innovation studio for the intelligent age. New York and London.",
+    description: "Marketing should be an asset, not an expense. A studio of marketers, creatives and engineers in New York and London.",
     images: ["/opengraph-image"],
   },
 }
