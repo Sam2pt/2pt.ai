@@ -102,7 +102,7 @@ export default function FAQPage() {
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-12 pt-32 md:pt-44 pb-32 md:pb-48">
           {/* Eyebrow */}
           <div className="flex items-center gap-3 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+            <span className="w-1.5 h-1.5 bg-[var(--2pt-accent)]" />
             <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
               FAQ
             </span>
@@ -114,7 +114,7 @@ export default function FAQPage() {
               Straight answers.{" "}
               <span className="text-[var(--2pt-black)]/55">
                 How we take brands from brief to{" "}
-                <span className="text-[var(--2pt-green)]">in-market.</span>
+                <span className="text-[var(--2pt-accent)]">in-market.</span>
               </span>
             </h1>
             <p className="mt-8 text-[16px] md:text-[18px] leading-[1.55] text-[var(--2pt-black)]/65 max-w-[600px]">

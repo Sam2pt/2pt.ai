@@ -81,12 +81,12 @@ export default function GlossaryPage() {
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 pt-32 md:pt-44 pb-24 md:pb-36">
           <header className="max-w-[900px] mb-16 md:mb-24">
             <p className="flex items-center gap-3 mb-8 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              <span className="w-1.5 h-1.5 bg-[var(--2pt-accent)]" />
               Glossary
             </p>
             <h1 className="text-[42px] md:text-[72px] font-medium tracking-[-0.035em] leading-[1.0] text-[var(--2pt-black)] [text-wrap:balance]">
               The language of{" "}
-              <span className="text-[var(--2pt-green)]">market activation.</span>
+              <span className="text-[var(--2pt-accent)]">market activation.</span>
             </h1>
             <p className="mt-8 text-[16px] md:text-[18px] leading-[1.6] text-[var(--2pt-black)]/65 max-w-[620px] [text-wrap:pretty]">
               The terms the studio uses every day, defined plainly. Each entry
@@ -149,7 +149,7 @@ export default function GlossaryPage() {
                     className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-12 py-12 md:py-16 scroll-mt-28"
                   >
                     <div className="md:col-span-4">
-                      <span className="block mb-3 text-[10px] font-mono tracking-[0.25em] tabular-nums text-[var(--2pt-green)]">
+                      <span className="block mb-3 text-[10px] font-mono tracking-[0.25em] tabular-nums text-[var(--2pt-accent)]">
                         {pad(indexOf.get(t.id) ?? 0)}
                       </span>
                       <h3 className="text-[24px] md:text-[28px] font-medium tracking-[-0.025em] leading-[1.15] text-[var(--2pt-black)] [text-wrap:balance]">

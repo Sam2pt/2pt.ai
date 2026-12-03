@@ -1,18 +1,20 @@
 import { ImageResponse } from "next/og"
+import { readFile } from "fs/promises"
+import path from "path"
+import { TONES } from "@/lib/palette"
+import { SERVICES } from "@/lib/services"
+import { serviceTone } from "@/lib/work-tones"
 
-/**
- * Dynamic Open Graph image for the root URL.
- *
- * Rendered at request time (cached at the edge by Netlify/Vercel) so we never
- * have to maintain a static .png. Branded black canvas with the wordmark
- * lockup and the deploy claim. 1200×630 — the standard OG size.
- */
-
-export const alt = "Two Point Technologies. The agency built for the AI era."
+// Social card for the root URL: black with the palette glow, the
+// headline, the five discipline chips and the official 2pt mark.
+export const alt = "Two Point Technologies. The integrated innovation studio for the intelligent age."
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 export default async function Image() {
+  const mark = await readFile(path.join(process.cwd(), "public/brand/2pt-box-white.svg"))
+  const markSrc = `data:image/svg+xml;base64,${mark.toString("base64")}`
+
   return new ImageResponse(
     (
       <div
@@ -23,14 +25,16 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          backgroundColor: "#0A0A0A",
-          backgroundImage:
-            "radial-gradient(ellipse 80% 60% at 80% 80%, rgba(74,222,128,0.18) 0%, rgba(74,222,128,0.04) 40%, transparent 70%)",
-          color: "#FAFAFA",
+          backgroundColor: "#08080A",
+          backgroundImage: [
+            `radial-gradient(circle at 82% 18%, ${TONES.cobaltPink.bg}cc 0%, transparent 45%)`,
+            `radial-gradient(circle at 12% 92%, ${TONES.oxbloodLilac.bg} 0%, transparent 50%)`,
+            `radial-gradient(circle at 60% 78%, ${TONES.tealPeach.bg}cc 0%, transparent 42%)`,
+          ].join(", "),
+          color: "#F4F1EC",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
-        {/* Top chrome — masthead label + LIVE pulse */}
         <div
           style={{
             display: "flex",
@@ -38,99 +42,68 @@ export default async function Image() {
             justifyContent: "space-between",
             width: "100%",
             fontSize: 18,
-            letterSpacing: "0.32em",
+            letterSpacing: "0.3em",
             textTransform: "uppercase",
-            color: "rgba(250,250,250,0.55)",
+            color: "rgba(244,241,236,0.6)",
             fontFamily: "ui-monospace, SFMono-Regular, monospace",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 5,
-                background: "#4ADE80",
-              }}
-            />
-            <span style={{ color: "#4ADE80" }}>Live</span>
-            <span>Two Point Technologies · Vol I · Issue 001</span>
-          </div>
-          <div>NYC · LDN</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={markSrc} width={64} height={64} alt="2pt" />
+          <div style={{ display: "flex" }}>New York + London</div>
         </div>
 
-        {/* Headline — the deploy claim */}
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
             fontWeight: 600,
-            fontSize: 92,
-            lineHeight: 1.0,
-            letterSpacing: "-0.04em",
+            fontSize: 76,
+            lineHeight: 1.02,
+            letterSpacing: "-0.035em",
+            maxWidth: 1056,
           }}
         >
-          <span style={{ color: "#FAFAFA" }}>The agency built</span>
-          <span style={{ color: "#4ADE80", marginTop: 4 }}>
-            for the AI era.
-          </span>
+          The integrated innovation studio for the intelligent age.
         </div>
 
-        {/* Bottom chrome — brand wordmark + URL */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            width: "100%",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
+          <div style={{ display: "flex", gap: 10 }}>
+            {SERVICES.map((svc) => {
+              const t = serviceTone(svc.slug)
+              return (
+                <div
+                  key={svc.slug}
+                  style={{
+                    display: "flex",
+                    padding: "12px 16px",
+                    backgroundColor: t.bg,
+                    color: t.ink,
+                    fontSize: 16,
+                    letterSpacing: "0.18em",
+                    textTransform: "uppercase",
+                    fontFamily: "ui-monospace, SFMono-Regular, monospace",
+                  }}
+                >
+                  {svc.name}
+                </div>
+              )
+            })}
+          </div>
           <div
             style={{
               display: "flex",
-              alignItems: "baseline",
-              gap: 18,
-            }}
-          >
-            <span
-              style={{
-                fontStyle: "italic",
-                fontSize: 32,
-                fontWeight: 600,
-                letterSpacing: "-0.02em",
-                color: "#FAFAFA",
-              }}
-            >
-              2pt
-            </span>
-            <span
-              style={{
-                fontSize: 14,
-                letterSpacing: "0.32em",
-                textTransform: "uppercase",
-                color: "rgba(250,250,250,0.55)",
-                fontFamily: "ui-monospace, SFMono-Regular, monospace",
-              }}
-            >
-              The agency built for the AI era
-            </span>
-          </div>
-          <span
-            style={{
-              fontSize: 16,
+              fontSize: 18,
               letterSpacing: "0.28em",
               textTransform: "uppercase",
-              color: "#4ADE80",
+              color: "rgba(244,241,236,0.7)",
               fontFamily: "ui-monospace, SFMono-Regular, monospace",
             }}
           >
             2pt.ai
-          </span>
+          </div>
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   )
 }

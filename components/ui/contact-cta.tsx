@@ -17,13 +17,13 @@ type Variant = "light" | "dark" | "ghost-white" | "ghost-dark"
 
 const VARIANTS: Record<Variant, string> = {
   light:
-    "bg-white text-black hover:bg-[var(--2pt-green)] hover:text-[var(--2pt-black)]",
+    "bg-white text-black hover:bg-[var(--2pt-accent)] hover:text-[var(--2pt-accent-soft)]",
   dark:
-    "bg-[var(--2pt-black)] text-[var(--2pt-white)] hover:bg-[var(--2pt-green)] hover:text-[var(--2pt-black)]",
+    "bg-[var(--2pt-black)] text-[var(--2pt-white)] hover:bg-[var(--2pt-accent)] hover:text-[var(--2pt-accent-soft)]",
   "ghost-white":
-    "border border-white/30 text-white hover:border-[var(--2pt-green)] hover:bg-[var(--2pt-green)] hover:text-[var(--2pt-black)]",
+    "border border-white/30 text-white hover:border-[var(--2pt-accent)] hover:bg-[var(--2pt-accent)] hover:text-[var(--2pt-accent-soft)]",
   "ghost-dark":
-    "border border-[var(--2pt-black)]/25 text-[var(--2pt-black)] hover:border-[var(--2pt-green)] hover:bg-[var(--2pt-green)]",
+    "border border-[var(--2pt-black)]/25 text-[var(--2pt-black)] hover:border-[var(--2pt-accent)] hover:bg-[var(--2pt-accent)]",
 }
 
 export function ContactCTA({

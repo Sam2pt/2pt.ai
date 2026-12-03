@@ -64,7 +64,7 @@ export function CursorGlow() {
       className="fixed top-0 left-0 w-[520px] h-[520px] pointer-events-none z-[9999]"
       style={{
         background:
-          "radial-gradient(circle, rgba(74,222,128,0.14) 0%, rgba(74,222,128,0.06) 30%, transparent 65%)",
+          "radial-gradient(circle, rgba(36,51,224,0.10) 0%, rgba(36,51,224,0.04) 30%, transparent 65%)",
         mixBlendMode: "screen",
         willChange: "transform",
       }}

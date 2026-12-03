@@ -112,14 +112,14 @@ export function ContactModal() {
             open ? "translate-y-0" : "translate-y-3"
           }`}
         >
-          <div className="bg-[var(--2pt-black)] border border-white/15 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6),0_0_0_1px_rgba(74,222,128,0.06)]">
+          <div className="bg-[var(--2pt-black)] border border-white/15 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6),0_0_0_1px_rgba(36,51,224,0.06)]">
             {/* Header */}
             <div className="flex items-start justify-between gap-4 px-6 md:px-8 pt-6 pb-4 border-b border-white/10">
               <div>
-                <div className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-green)] mb-2 flex items-center gap-2">
+                <div className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-accent-soft)] mb-2 flex items-center gap-2">
                   <span className="relative inline-flex w-1.5 h-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
-                    <span className="absolute inset-0 rounded-full bg-[var(--2pt-green)] animate-ping opacity-60" />
+                    <span className="w-1.5 h-1.5 bg-[var(--2pt-accent-soft)]" />
+                    
                   </span>
                   Start a project
                 </div>
@@ -151,7 +151,7 @@ export function ContactModal() {
                   If it&rsquo;s urgent, email{" "}
                   <a
                     href="mailto:info@twopointtechnologies.com"
-                    className="text-white/85 underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors"
+                    className="text-white/85 underline underline-offset-4 hover:text-[var(--2pt-accent-soft)] transition-colors"
                   >
                     info@twopointtechnologies.com
                   </a>
@@ -160,7 +160,7 @@ export function ContactModal() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="mt-8 inline-flex items-center gap-2 px-4 h-11 bg-[var(--2pt-green)] text-[var(--2pt-black)] hover:brightness-95 transition"
+                  className="mt-8 inline-flex items-center gap-2 px-4 h-11 bg-[var(--2pt-accent)] text-[var(--2pt-accent-soft)] hover:brightness-95 transition"
                 >
                   <span className="text-[11px] font-mono tracking-[0.22em] uppercase">
                     Close
@@ -224,7 +224,7 @@ export function ContactModal() {
                 <button
                   type="submit"
                   disabled={state === "submitting"}
-                  className="w-full inline-flex items-center justify-center gap-2 h-12 bg-white text-black hover:bg-[var(--2pt-green)] transition-colors duration-500 disabled:opacity-60"
+                  className="w-full inline-flex items-center justify-center gap-2 h-12 bg-white text-black hover:bg-[var(--2pt-accent-soft)] transition-colors duration-500 disabled:opacity-60"
                 >
                   <span className="text-[11px] font-mono tracking-[0.22em] uppercase">
                     {state === "submitting" ? "Sending…" : "Send"}
@@ -263,14 +263,14 @@ function ContactField({
     <label className="block">
       <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-white/50 mb-1.5">
         {label}
-        {required ? <span className="text-[var(--2pt-green)] ml-0.5">*</span> : null}
+        {required ? <span className="text-[var(--2pt-accent-soft)] ml-0.5">*</span> : null}
       </span>
       <input
         name={name}
         type={type}
         required={required}
         autoComplete={autoComplete}
-        className="w-full h-11 px-3 bg-white/[0.04] border border-white/15 focus:border-[var(--2pt-green)] focus:bg-white/[0.06] outline-none text-white text-[14px] transition-colors"
+        className="w-full h-11 px-3 bg-white/[0.04] border border-white/15 focus:border-[var(--2pt-accent-soft)] focus:bg-white/[0.06] outline-none text-white text-[14px] transition-colors"
       />
     </label>
   )
@@ -293,14 +293,14 @@ function ContactArea({
     <label className="block">
       <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-white/50 mb-1.5">
         {label}
-        {required ? <span className="text-[var(--2pt-green)] ml-0.5">*</span> : null}
+        {required ? <span className="text-[var(--2pt-accent-soft)] ml-0.5">*</span> : null}
       </span>
       <textarea
         name={name}
         required={required}
         rows={rows}
         placeholder={placeholder}
-        className="w-full px-3 py-2.5 bg-white/[0.04] border border-white/15 focus:border-[var(--2pt-green)] focus:bg-white/[0.06] outline-none text-white text-[14px] leading-[1.5] transition-colors resize-none"
+        className="w-full px-3 py-2.5 bg-white/[0.04] border border-white/15 focus:border-[var(--2pt-accent-soft)] focus:bg-white/[0.06] outline-none text-white text-[14px] leading-[1.5] transition-colors resize-none"
       />
     </label>
   )

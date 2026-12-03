@@ -150,7 +150,7 @@ export function InsightsSection() {
         <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 md:mb-20">
           <div>
             <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55 mb-5 flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              <span className="w-1.5 h-1.5 bg-[var(--2pt-accent)]" />
               Insights
             </p>
             <h2

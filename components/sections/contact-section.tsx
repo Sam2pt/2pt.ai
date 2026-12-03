@@ -47,7 +47,7 @@ export function ContactSection() {
               isInView ? "opacity-100" : "opacity-0"
             }`}
           >
-            <span className="w-1.5 h-1.5 bg-[var(--2pt-green)] rounded-full animate-pulse" />
+            <span className="w-1.5 h-1.5 bg-[var(--2pt-accent)]" />
             <span className="text-[10px] tracking-[0.3em] text-[var(--2pt-black)]/50 font-mono uppercase">
               Start a project
             </span>
@@ -94,7 +94,7 @@ export function ContactSection() {
             <button
               type="button"
               onClick={() => openContactModal()}
-              className="hover-plate group inline-flex items-center gap-3 px-5 h-12 bg-[var(--2pt-black)] text-[var(--2pt-white)] hover:bg-[var(--2pt-green)] hover:text-[var(--2pt-black)] transition-colors duration-500"
+              className="hover-plate group inline-flex items-center gap-3 px-5 h-12 bg-[var(--2pt-black)] text-[var(--2pt-white)] hover:bg-[var(--2pt-accent)] hover:text-[var(--2pt-accent-soft)] transition-colors duration-500"
             >
               <span className="text-[11px] font-mono tracking-[0.22em] uppercase">
                 Send us a message
@@ -120,7 +120,7 @@ export function ContactSection() {
         className="relative bg-[var(--2pt-black)] text-[var(--2pt-white)] overflow-hidden"
         style={{
           boxShadow:
-            "0 -1px 0 rgba(74,222,128,0.25), 0 -18px 36px -18px rgba(10,10,10,0.18)",
+            "0 -1px 0 rgba(36,51,224,0.25), 0 -18px 36px -18px rgba(10,10,10,0.18)",
         }}
       >
         {/* Faint dot grid */}
@@ -139,7 +139,7 @@ export function ContactSection() {
             className="absolute top-1/2 left-1/2 w-[60vw] h-[60vw] max-w-[700px] max-h-[700px] -translate-x-1/2 -translate-y-1/2 animate-drift animate-morph"
             style={{
               background:
-                "radial-gradient(circle at 45% 50%, rgba(74,222,128,0.18) 0%, rgba(74,222,128,0.05) 50%, transparent 75%)",
+                "radial-gradient(circle at 45% 50%, rgba(36,51,224,0.18) 0%, rgba(36,51,224,0.05) 50%, transparent 75%)",
               filter: "blur(10px)",
             }}
           />
@@ -177,7 +177,7 @@ export function ContactSection() {
             >
               Two Point
               <br />
-              Technologies<span className="text-[var(--2pt-green)]">.</span>
+              Technologies<span className="text-[var(--2pt-accent-soft)]">.</span>
             </h3>
             <p className="mt-8 text-[15px] md:text-[18px] text-[var(--2pt-white)]/60 font-medium">
               The integrated innovation studio for the intelligent age.
@@ -189,7 +189,7 @@ export function ContactSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-10 pb-12 border-b border-[var(--2pt-white)]/10">
             {/* New York */}
             <div>
-              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-green)] font-mono uppercase mb-4">
+              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-accent-soft)] font-mono uppercase mb-4">
                 New York
               </div>
               <div className="text-base text-[var(--2pt-white)] leading-relaxed">447 Broadway</div>
@@ -198,7 +198,7 @@ export function ContactSection() {
 
             {/* London */}
             <div>
-              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-green)] font-mono uppercase mb-4">
+              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-accent-soft)] font-mono uppercase mb-4">
                 London
               </div>
               <div className="text-base text-[var(--2pt-white)] leading-relaxed">45 Fitzroy Street</div>
@@ -207,12 +207,12 @@ export function ContactSection() {
 
             {/* Contact */}
             <div>
-              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-green)] font-mono uppercase mb-4">
+              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-accent-soft)] font-mono uppercase mb-4">
                 Contact
               </div>
               <a
                 href="mailto:info@twopointtechnologies.com"
-                className="block text-[15px] text-[var(--2pt-white)] hover:text-[var(--2pt-green)] transition-colors duration-500 leading-relaxed [overflow-wrap:anywhere]"
+                className="block text-[15px] text-[var(--2pt-white)] hover:text-[var(--2pt-accent-soft)] transition-colors duration-500 leading-relaxed [overflow-wrap:anywhere]"
               >
                 info@twopointtechnologies.com
               </a>
@@ -220,14 +220,14 @@ export function ContactSection() {
 
             {/* Partnership */}
             <div>
-              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-green)] font-mono uppercase mb-4">
+              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-accent-soft)] font-mono uppercase mb-4">
                 Partnership
               </div>
               <a
                 href="https://www.anthropic.com/partners"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 text-base text-[var(--2pt-white)] hover:text-[var(--2pt-green)] transition-colors duration-500"
+                className="group inline-flex items-center gap-1.5 text-base text-[var(--2pt-white)] hover:text-[var(--2pt-accent-soft)] transition-colors duration-500"
               >
                 Anthropic
                 <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500" />
@@ -254,7 +254,7 @@ export function ContactSection() {
               <a
                 key={href}
                 href={href}
-                className="hover:text-[var(--2pt-green)] transition-colors duration-500"
+                className="hover:text-[var(--2pt-accent-soft)] transition-colors duration-500"
               >
                 {label}
               </a>
@@ -264,15 +264,14 @@ export function ContactSection() {
           {/* Colophon strip — print-style detail bar */}
           <div className="pt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
             <div className="flex items-center gap-5">
-              <span className="text-xl font-semibold italic text-[var(--2pt-white)] tracking-tight">
-                2pt
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/2pt-box-white.svg" alt="2pt" className="w-8 h-8" />
               <span className="text-[10px] tracking-[0.25em] text-[var(--2pt-white)]/40 font-mono uppercase">
                 &copy; {new Date().getFullYear()} Two Point Technologies · All rights reserved
               </span>
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 bg-[var(--2pt-green)] rounded-full animate-pulse" />
+              <span className="w-1.5 h-1.5 bg-[var(--2pt-accent-soft)]" />
               <span className="text-[10px] tracking-[0.3em] text-[var(--2pt-white)]/45 font-mono uppercase">
                 Founded 2017 · New York + London
               </span>

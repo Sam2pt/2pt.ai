@@ -67,14 +67,14 @@ export default function PlaybookPage() {
           {/* Masthead */}
           <header className="mb-14 md:mb-20">
             <div className="flex items-center gap-3 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
+              <span className="w-1.5 h-1.5 bg-[var(--2pt-accent)]" />
               <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
                 The 2pt Playbook · Vol I
               </span>
             </div>
             <h1 className="text-[36px] md:text-[56px] lg:text-[64px] font-semibold tracking-[-0.025em] leading-[1.02] text-[var(--2pt-black)] max-w-[920px]">
               How we take brands from brief to{" "}
-              <span className="text-[var(--2pt-green)]">in-market.</span>
+              <span className="text-[var(--2pt-accent)]">in-market.</span>
             </h1>
             <p className="mt-6 md:mt-8 text-[15px] md:text-[17px] leading-[1.65] text-[var(--2pt-black)]/70 max-w-[720px]">
               Two Point Technologies is the integrated innovation studio for
@@ -668,11 +668,11 @@ export default function PlaybookPage() {
                 <P>
                   Bring us the brief. The fastest route is the contact form
                   on the main site,{" "}
-                  <Link href="/" className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors">2pt.ai</Link>.
+                  <Link href="/" className="underline underline-offset-4 hover:text-[var(--2pt-accent)] transition-colors">2pt.ai</Link>.
                   Otherwise email{" "}
                   <a
                     href="mailto:info@twopointtechnologies.com"
-                    className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors"
+                    className="underline underline-offset-4 hover:text-[var(--2pt-accent)] transition-colors"
                   >
                     info@twopointtechnologies.com
                   </a>.
@@ -681,28 +681,28 @@ export default function PlaybookPage() {
                   The work lives at{" "}
                   <Link
                     href="/work"
-                    className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors"
+                    className="underline underline-offset-4 hover:text-[var(--2pt-accent)] transition-colors"
                   >
                     /work
                   </Link>
                   , the studio at{" "}
                   <Link
                     href="/studio"
-                    className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors"
+                    className="underline underline-offset-4 hover:text-[var(--2pt-accent)] transition-colors"
                   >
                     /studio
                   </Link>
                   , FAQ at{" "}
                   <Link
                     href="/faq"
-                    className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors"
+                    className="underline underline-offset-4 hover:text-[var(--2pt-accent)] transition-colors"
                   >
                     /faq
                   </Link>
                   , glossary at{" "}
                   <Link
                     href="/glossary"
-                    className="underline underline-offset-4 hover:text-[var(--2pt-green)] transition-colors"
+                    className="underline underline-offset-4 hover:text-[var(--2pt-accent)] transition-colors"
                   >
                     /glossary
                   </Link>
@@ -741,7 +741,7 @@ function Disciplines() {
           key={d.name}
           className="grid grid-cols-[28px_1fr] md:grid-cols-[28px_200px_1fr] gap-x-4 gap-y-1 py-3.5 border-b border-[var(--2pt-black)]/10"
         >
-          <span className="text-[10px] font-mono tabular-nums text-[var(--2pt-green)] pt-1">
+          <span className="text-[10px] font-mono tabular-nums text-[var(--2pt-accent)] pt-1">
             {(i + 1).toString().padStart(2, "0")}
           </span>
           <span className="text-[15px] md:text-[16px] font-semibold tracking-[-0.01em] text-[var(--2pt-black)]">
@@ -821,8 +821,8 @@ function Steps({ children }: { children: React.ReactNode }) {
 
 function RuleOfThumb({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-4 border-l-2 border-[var(--2pt-green)] pl-4 md:pl-5 py-1">
-      <div className="text-[10px] font-mono tracking-[0.24em] uppercase text-[var(--2pt-green)] mb-2">
+    <div className="my-4 border-l-2 border-[var(--2pt-accent)] pl-4 md:pl-5 py-1">
+      <div className="text-[10px] font-mono tracking-[0.24em] uppercase text-[var(--2pt-accent)] mb-2">
         Rule of thumb
       </div>
       <p className="text-[14px] md:text-[15px] leading-[1.65] text-[var(--2pt-black)]/78">
@@ -942,7 +942,7 @@ function Stage({
 }) {
   return (
     <div className="grid grid-cols-[auto_1fr] gap-4 md:gap-6 pt-4 md:pt-5 border-t border-[var(--2pt-black)]/10 first:border-t-0 first:pt-0">
-      <div className="text-[10px] font-mono tracking-[0.28em] tabular-nums text-[var(--2pt-green)] pt-1">
+      <div className="text-[10px] font-mono tracking-[0.28em] tabular-nums text-[var(--2pt-accent)] pt-1">
         {n}
       </div>
       <div>
