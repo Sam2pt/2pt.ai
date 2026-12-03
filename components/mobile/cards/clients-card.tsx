@@ -13,11 +13,11 @@ const CLIENTS = [
   "Yamaha",
   "Walmart",
   "Marriott",
-  "NCR",
-  "Pedigree",
-  "Cesar",
-  "Sprouts",
-  "Instacart",
+  "Lucozade",
+  "Huel",
+  "TikTok",
+  "Fortnum & Mason",
+  "HSBC",
 ]
 
 export function ClientsCard({ index }: { index: number }) {
@@ -36,7 +36,7 @@ export function ClientsCard({ index }: { index: number }) {
           <span className="absolute inset-0 w-1.5 h-1.5 bg-[var(--2pt-green)] rounded-full animate-ping opacity-60" />
         </span>
         <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/55">
-          Deployed inside
+          Clients include
         </span>
       </div>
 

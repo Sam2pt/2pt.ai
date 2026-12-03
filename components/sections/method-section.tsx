@@ -110,11 +110,8 @@ export function MethodSection() {
             style={{ fontSize: "clamp(28px, 3.6vw, 52px)" }}
           >
             Solid plans the leadership can commit to.{" "}
-            <span className="text-[var(--2pt-white)]/55">
-              Flexible tech that adapts underneath.
-            </span>{" "}
             <span className="text-[var(--2pt-green)]">
-              That is the point.
+              Flexible tech that adapts underneath.
             </span>
           </p>
           <p className="mt-6 text-[15px] md:text-[17px] leading-[1.55] text-[var(--2pt-white)]/60 max-w-[700px]">

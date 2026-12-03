@@ -49,7 +49,7 @@ export function ContactSection() {
           >
             <span className="w-1.5 h-1.5 bg-[var(--2pt-green)] rounded-full animate-pulse" />
             <span className="text-[10px] tracking-[0.3em] text-[var(--2pt-black)]/50 font-mono uppercase">
-              <span className="text-[var(--2pt-black)]/30 mr-2">III.</span>Deploy with us
+              Start a project
             </span>
           </div>
 
@@ -61,7 +61,7 @@ export function ContactSection() {
               }`}
               style={{ transitionDelay: "150ms" }}
             >
-              See what your future
+              Bring us the brief.
             </span>
             <span
               className={`block text-[var(--2pt-black)]/55 transition-all duration-[1200ms] ease-out ${
@@ -69,7 +69,7 @@ export function ContactSection() {
               }`}
               style={{ transitionDelay: "350ms" }}
             >
-              marketing function looks like.
+              We&rsquo;ll take it to market.
             </span>
           </h2>
 
@@ -80,8 +80,8 @@ export function ContactSection() {
             }`}
             style={{ transitionDelay: "550ms" }}
           >
-            The AI consultancy for marketing departments. Strategy, implementation and operation. Owned by you.{" "}
-            <span className="text-[var(--2pt-black)]">Book a call. We&rsquo;ll show you what&rsquo;s already running for teams like yours.</span>
+            Strategy, creative, media and the software underneath. One studio across New York and London.{" "}
+            <span className="text-[var(--2pt-black)]">Tell us what you&rsquo;re launching and when. We reply within one business day.</span>
           </p>
 
           {/* CTA */}
@@ -179,43 +179,9 @@ export function ContactSection() {
               <br />
               Technologies<span className="text-[var(--2pt-green)]">.</span>
             </h3>
-          </div>
-
-          {/* Live broadcast band — three ticking counters */}
-          <div className="grid grid-cols-3 gap-px bg-[var(--2pt-white)]/10 border-y border-[var(--2pt-white)]/10 mb-16 md:mb-20">
-            <div className="bg-[var(--2pt-black)] py-7 px-6">
-              <div className="flex items-center gap-1.5 mb-2.5">
-                <span className="w-1 h-1 bg-[var(--2pt-green)] rounded-full animate-pulse" />
-                <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-white)]/45">
-                  Systems running now
-                </span>
-              </div>
-              <div className="text-3xl md:text-4xl font-medium text-[var(--2pt-white)] tabular-nums tracking-tight">
-                {142 + Math.floor((time?.getSeconds() ?? 0) / 14)}
-              </div>
-            </div>
-            <div className="bg-[var(--2pt-black)] py-7 px-6">
-              <div className="flex items-center gap-1.5 mb-2.5">
-                <span className="w-1 h-1 bg-[var(--2pt-green)] rounded-full animate-pulse" />
-                <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-white)]/45">
-                  Years operating
-                </span>
-              </div>
-              <div className="text-3xl md:text-4xl font-medium text-[var(--2pt-white)] tabular-nums tracking-tight">
-                {new Date().getFullYear() - 2017}
-              </div>
-            </div>
-            <div className="bg-[var(--2pt-black)] py-7 px-6">
-              <div className="flex items-center gap-1.5 mb-2.5">
-                <span className="w-1 h-1 bg-[var(--2pt-green)] rounded-full animate-pulse" />
-                <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-white)]/45">
-                  Cities deployed
-                </span>
-              </div>
-              <div className="text-3xl md:text-4xl font-medium text-[var(--2pt-white)] tabular-nums tracking-tight">
-                02
-              </div>
-            </div>
+            <p className="mt-8 text-[15px] md:text-[18px] text-[var(--2pt-white)]/60 font-medium">
+              The integrated innovation studio for the intelligent age.
+            </p>
           </div>
 
           {/* Publication colophon — single column on mobile so long values
@@ -277,24 +243,22 @@ export function ContactSection() {
             aria-label="Reference"
             className="pt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[10px] tracking-[0.28em] font-mono uppercase text-[var(--2pt-white)]/45"
           >
-            <a
-              href="/faq"
-              className="hover:text-[var(--2pt-green)] transition-colors duration-500"
-            >
-              FAQ
-            </a>
-            <a
-              href="/glossary"
-              className="hover:text-[var(--2pt-green)] transition-colors duration-500"
-            >
-              Glossary
-            </a>
-            <a
-              href="/llms.txt"
-              className="hover:text-[var(--2pt-green)] transition-colors duration-500"
-            >
-              llms.txt
-            </a>
+            {[
+              ["Work", "/work"],
+              ["Services", "/services"],
+              ["Studio", "/studio"],
+              ["Insights", "/insights"],
+              ["FAQ", "/faq"],
+              ["Glossary", "/glossary"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="hover:text-[var(--2pt-green)] transition-colors duration-500"
+              >
+                {label}
+              </a>
+            ))}
           </nav>
 
           {/* Colophon strip — print-style detail bar */}
@@ -310,7 +274,7 @@ export function ContactSection() {
             <div className="flex items-center gap-2.5">
               <span className="w-1.5 h-1.5 bg-[var(--2pt-green)] rounded-full animate-pulse" />
               <span className="text-[10px] tracking-[0.3em] text-[var(--2pt-white)]/45 font-mono uppercase">
-                Founded 2017 · Always deploying
+                Founded 2017 · New York + London
               </span>
             </div>
           </div>

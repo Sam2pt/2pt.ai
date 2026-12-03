@@ -11,17 +11,23 @@ const BRANDS = [
   "Dreamies",
   "Cesar",
   "Whiskas",
-  "Yazoo",
   "Perfect Fit",
+  "Yazoo",
+  "Lucozade",
+  "Ribena",
+  "FrieslandCampina",
+  "Huel",
+  "TikTok",
+  "HSBC",
   "Yamaha",
   "Walmart",
   "Marriott",
-  "Instacart",
-  "Sprouts",
   "Fortnum & Mason",
+  "NCR",
   "Barker Beds",
   "Harken Sweets",
-  "NCR",
+  "Packit",
+  "Jolly Pets",
   "Declaration Partners",
 ]
 
@@ -74,25 +80,16 @@ export function TypographicHero() {
       </div>
 
       {/* Main stack, bottom-anchored */}
-      <div className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-12 lg:px-16 pb-14 md:pb-20 lg:pb-24 max-w-[1800px] mx-auto w-full">
-        {/* Headline */}
+      <div className="relative z-10 flex-1 flex flex-col justify-end px-6 md:px-16 lg:px-24 pt-32 md:pt-40 pb-16 md:pb-24 lg:pb-28 max-w-[1800px] mx-auto w-full">
         <h1
-          className="font-semibold tracking-[-0.045em] leading-[0.86] text-[var(--2pt-white)] [text-wrap:balance] max-w-[1600px]"
-          style={{ fontSize: "clamp(44px, 8.4vw, 168px)" }}
+          className="font-semibold tracking-[-0.035em] leading-[1.02] text-[var(--2pt-white)] [text-wrap:balance] max-w-[1100px]"
+          style={{ fontSize: "clamp(36px, 5vw, 92px)" }}
         >
-          The integrated innovation studio{" "}
-          <span className="text-[var(--2pt-white)]/55">for</span>{" "}
-          <span className="text-[var(--2pt-green)]">market activation.</span>
+          The integrated innovation studio for the{" "}
+          <span className="text-[var(--2pt-green)]">intelligent age.</span>
         </h1>
 
-        {/* Supporting promise — treated bigger than the credentials */}
-        <p className="mt-10 md:mt-14 text-[18px] md:text-[26px] lg:text-[32px] leading-[1.3] text-[var(--2pt-white)]/85 max-w-[1100px] font-medium [text-wrap:balance]">
-          We take marketing from brief to in-market. Treat it like a capital
-          investment. <span className="text-[var(--2pt-green)]">Owned by you.</span>
-        </p>
-
-        {/* Credentials row — smaller, inline */}
-        <div className="mt-10 md:mt-14 flex flex-wrap items-center gap-x-8 md:gap-x-10 gap-y-5 text-[11px] md:text-[13px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-white)]/70">
+        <div className="mt-12 md:mt-16 flex flex-wrap items-center gap-x-8 md:gap-x-10 gap-y-5 text-[11px] md:text-[13px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-white)]/70">
           <span className="inline-flex items-center gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
             <span className="text-[var(--2pt-white)]/85">New York</span>
@@ -132,15 +129,15 @@ export function TypographicHero() {
           </Link>
         </div>
 
-        <div className="mt-12 md:mt-16 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">
+        <div className="mt-20 md:mt-28 border-t border-[var(--2pt-white)]/15 pt-8 md:pt-10">
           <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/50 mb-5">
             Clients include
           </p>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-8">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-8">
             {BRANDS.map((name) => (
               <li
                 key={name}
-                className="border-t border-[var(--2pt-white)]/10 py-3 md:py-3.5 font-medium tracking-[-0.02em] text-[var(--2pt-white)]/85 whitespace-nowrap overflow-hidden text-ellipsis"
+                className="border-t border-[var(--2pt-white)]/10 py-3 md:py-3.5 font-medium tracking-[-0.02em] leading-[1.2] text-[var(--2pt-white)]/85"
                 style={{ fontSize: "clamp(15px, 1.25vw, 20px)" }}
               >
                 {name}

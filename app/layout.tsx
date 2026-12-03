@@ -30,12 +30,12 @@ const instrumentSerif = Instrument_Serif({
 const SITE_URL = "https://2pt.ai"
 const SITE_NAME = "2PT"
 const ORG_NAME = "Two Point Technologies"
-const TAGLINE = "The integrated innovation studio for market activation."
+const TAGLINE = "The integrated innovation studio for the intelligent age."
 const SUMMARY =
-  "Two Point Technologies is the integrated innovation studio for market activation. We take marketing from brief to in-market: strategy, creative, media and the software underneath. Forward-deployed pods of marketers, AI engineers and data engineers sit inside the client's stack. The client owns the system."
+  "Two Point Technologies is the integrated innovation studio for the intelligent age. We take brands from brief to in-market: strategy, creative, media and the software underneath. Forward-deployed pods of marketers, AI engineers and data engineers sit inside the client's stack. The client owns the system."
 // Kept under 158 chars so it renders whole in Google snippets and social cards.
 const SHORT_SUMMARY =
-  "The integrated innovation studio for market activation. Brief to in-market: strategy, creative, media and the software underneath. Owned by you."
+  "The integrated innovation studio for the intelligent age. Market activation from brief to in-market: strategy, creative, media and software. Owned by you."
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Metadata — comprehensive, market-leading. Includes title template, OG,
@@ -45,7 +45,7 @@ const SHORT_SUMMARY =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | The integrated innovation studio for market activation`,
+    default: `${SITE_NAME} | The integrated innovation studio for the intelligent age`,
     template: `%s | ${SITE_NAME} · ${ORG_NAME}`,
   },
   description: SHORT_SUMMARY,

@@ -2,47 +2,17 @@
 
 /**
  * ContactCard — conversion CTA on a dark canvas with a giant tappable
- * button that opens the shared ContactModal. Three live counters across
- * the bottom that animate up once the card is in view.
+ * button that opens the shared ContactModal.
  */
 
 import { openContactModal } from "@/components/ui/contact-modal"
 
 import { ArrowRight } from "lucide-react"
-import { useEffect, useState } from "react"
 import { useInView } from "@/components/mobile/use-in-view"
 
 export function ContactCard({ index }: { index: number }) {
-  const { ref, visible } = useInView<HTMLElement>(0.5)
+  const { ref } = useInView<HTMLElement>(0.5)
 
-  // Three counters that animate up when visible.
-  const [systems, setSystems] = useState(0)
-  const [years, setYears] = useState(0)
-  const [cities, setCities] = useState(0)
-
-  useEffect(() => {
-    if (!visible) return
-    const animate = (target: number, set: (n: number) => void, duration = 900) => {
-      const start = performance.now()
-      let raf = 0
-      const tick = (t: number) => {
-        const p = Math.min(1, (t - start) / duration)
-        const eased = 1 - Math.pow(1 - p, 3)
-        set(Math.round(target * eased))
-        if (p < 1) raf = requestAnimationFrame(tick)
-      }
-      raf = requestAnimationFrame(tick)
-      return () => cancelAnimationFrame(raf)
-    }
-    const c1 = animate(142, setSystems, 1200)
-    const c2 = animate(9, setYears, 900)
-    const c3 = animate(2, setCities, 800)
-    return () => {
-      c1?.()
-      c2?.()
-      c3?.()
-    }
-  }, [visible])
 
   return (
     <section
@@ -67,7 +37,7 @@ export function ContactCard({ index }: { index: number }) {
           <span className="absolute inset-0 w-1.5 h-1.5 bg-[var(--2pt-green)] rounded-full animate-ping opacity-60" />
         </span>
         <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-white)]/55">
-          <span className="text-[var(--2pt-white)]/30 mr-2">III.</span>Deploy with us
+          Start a project
         </span>
       </div>
 
@@ -80,10 +50,10 @@ export function ContactCard({ index }: { index: number }) {
           }}
         >
           <span className="block text-[var(--2pt-white)]">
-            See what your future
+            Bring us the brief.
           </span>
           <span className="block text-[var(--2pt-white)]/55">
-            marketing function looks like.
+            We&rsquo;ll take it to market.
           </span>
         </h2>
         <p
@@ -92,7 +62,7 @@ export function ContactCard({ index }: { index: number }) {
             transition: "opacity 800ms ease-out 420ms",
           }}
         >
-          The AI consultancy for marketing departments. Strategy, implementation and operation. Owned by you.
+          Strategy, creative, media and the software underneath. Tell us what you&rsquo;re launching and when.
         </p>
       </div>
 
@@ -124,26 +94,6 @@ export function ContactCard({ index }: { index: number }) {
         >
           or email info@twopointtechnologies.com
         </a>
-      </div>
-
-      {/* Counters at the bottom */}
-      <div className="relative z-10 mt-auto pb-12 px-6">
-        <div className="grid grid-cols-3 gap-3 border-y border-[var(--2pt-white)]/10 py-5">
-          {[
-            { label: "Systems running", value: systems },
-            { label: "Years operating", value: years },
-            { label: "Cities", value: cities, pad: 2 },
-          ].map((c) => (
-            <div key={c.label} className="flex flex-col">
-              <span className="text-[9px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-white)]/45 mb-2 leading-tight">
-                {c.label}
-              </span>
-              <span className="text-[28px] font-semibold tabular-nums tracking-[-0.02em] leading-none text-[var(--2pt-white)]">
-                {c.pad ? String(c.value).padStart(c.pad, "0") : c.value}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   )

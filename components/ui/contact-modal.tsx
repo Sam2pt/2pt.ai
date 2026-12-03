@@ -121,13 +121,13 @@ export function ContactModal() {
                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--2pt-green)]" />
                     <span className="absolute inset-0 rounded-full bg-[var(--2pt-green)] animate-ping opacity-60" />
                   </span>
-                  Deploy with us
+                  Start a project
                 </div>
                 <h2
                   id="contact-modal-title"
                   className="text-[20px] md:text-[24px] font-medium tracking-[-0.02em] leading-[1.2] text-white"
                 >
-                  Tell us what you&rsquo;re trying to solve.
+                  Tell us what you&rsquo;re launching.
                 </h2>
               </div>
               <button
@@ -201,11 +201,11 @@ export function ContactModal() {
                   required
                 />
                 <ContactArea
-                  label="What are you trying to solve?"
+                  label="What are you working on?"
                   name="message"
                   required
                   rows={4}
-                  placeholder="A few lines is plenty. What's the problem, the shape of your team, and any deadline we should know about."
+                  placeholder="A few lines is plenty. The product or brand, the market, and when it needs to land."
                 />
 
                 {state === "error" ? (

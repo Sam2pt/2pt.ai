@@ -2,7 +2,7 @@
 
 /**
  * FooterCard — minimal closing card. Wordmark, address colophon, copyright,
- * "always deploying" footer line. Black canvas to match the contact card.
+ * site links. Black canvas to match the contact card.
  */
 
 import { ArrowUpRight } from "lucide-react"
@@ -91,15 +91,22 @@ export function FooterCard({ index }: { index: number }) {
         aria-label="Reference"
         className="px-6 pt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-white)]/45"
       >
-        <a href="/faq" className="hover:text-[var(--2pt-green)]">
-          FAQ
-        </a>
-        <a href="/glossary" className="hover:text-[var(--2pt-green)]">
-          Glossary
-        </a>
-        <a href="/llms.txt" className="hover:text-[var(--2pt-green)]">
-          llms.txt
-        </a>
+        {[
+              ["Work", "/work"],
+              ["Services", "/services"],
+              ["Studio", "/studio"],
+              ["Insights", "/insights"],
+              ["FAQ", "/faq"],
+              ["Glossary", "/glossary"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="hover:text-[var(--2pt-green)] "
+              >
+                {label}
+              </a>
+            ))}
       </nav>
 
       {/* Bottom footer line */}
@@ -115,7 +122,7 @@ export function FooterCard({ index }: { index: number }) {
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 bg-[var(--2pt-green)] rounded-full animate-pulse" />
           <span className="text-[9px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-white)]/55">
-            Founded 2017 · Always deploying
+            Founded 2017 · New York + London
           </span>
         </div>
       </div>

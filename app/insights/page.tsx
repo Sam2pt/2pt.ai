@@ -49,7 +49,7 @@ export default function InsightsPage() {
               </div>
               <div className="md:col-span-7 space-y-6 text-[16px] md:text-[18px] leading-[1.7] text-[var(--2pt-black)]/75 [text-wrap:pretty]">
                 <p>
-                  The three POVs on this page are a sample. The full
+                  The twelve positions on this page are the short version. The full
                   Playbook lays out nine positions the studio has taken on
                   marketing in the AI era, each with the reason, the
                   evidence and what a team should do about it.

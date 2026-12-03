@@ -1,23 +1,18 @@
+import type { CSSProperties } from "react"
 import Link from "next/link"
+import { GLYPHS, type GlyphKey } from "@/components/insights/insight-glyphs"
 
-/**
- * Insights — positions the studio takes publicly.
- *
- * Twelve POVs, each rendered as a typographic cover tile on a tinted
- * canvas. Hook at display scale is the primary visual, body paragraph
- * sits underneath on light. Each tile carries a monochrome accent so
- * the wall reads as a set of distinct positions, not twelve variations
- * of grey. Deep-link into the Playbook for the full argument.
- */
-
+// Each tile is strictly two-tone: one background, one ink. Every pairing is
+// checked at WCAG AA (4.5:1 or better) because body text sits in the ink too.
 type Insight = {
   index: string
   hook: string
   body: string
   source: string
   hash: string
-  /** Tile hero colour. Keep a small palette for coherence. */
-  tone: "green" | "ink" | "bone" | "clay" | "sky" | "plum"
+  bg: string
+  ink: string
+  glyph: GlyphKey
 }
 
 const INSIGHTS: Insight[] = [
@@ -27,7 +22,9 @@ const INSIGHTS: Insight[] = [
     body: "Advantage+, Performance Max, broad by default. Anyone can target. NCSolutions and Nielsen put creative at 49% of incremental sales and targeting at 11%. Most marketing orgs invest in the reverse ratio.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "green",
+    bg: "#2B0F3A",
+    ink: "#C6FF3D",
+    glyph: "creative-leverage",
   },
   {
     index: "02",
@@ -35,7 +32,9 @@ const INSIGHTS: Insight[] = [
     body: "Amazon, Walmart, Instacart, Kroger. The ad, the shelf and the till are the same system, so the job is disambiguation, not persuasion. Most brands upload a product cut-out and a headline written by whoever had the file open.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "clay",
+    bg: "#FFD9DE",
+    ink: "#B02314",
+    glyph: "retail-shelf",
   },
   {
     index: "03",
@@ -43,7 +42,9 @@ const INSIGHTS: Insight[] = [
     body: "A tool someone else operates for you is a tool you cannot change. A system your team runs is a system that gets better every week. This is why every engagement ends in ownership.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "ink",
+    bg: "#0E3B2C",
+    ink: "#9BF2C9",
+    glyph: "owned-rented",
   },
   {
     index: "04",
@@ -51,7 +52,9 @@ const INSIGHTS: Insight[] = [
     body: "DTC has been declared dead three times in six years while US e-commerce hit $1.234 trillion. When a channel gets called dead, look at the number it produced that year. Most declared-dead things are declared hard with a stronger adjective.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "bone",
+    bg: "#FFF0A0",
+    ink: "#1F3FD1",
+    glyph: "hard-not-dead",
   },
   {
     index: "05",
@@ -59,7 +62,9 @@ const INSIGHTS: Insight[] = [
     body: "Cheap ads, cheap capital, and 'we'll sort margin later' do not survive a rate cycle. That is not a channel dying, it is a subsidy ending. The channel is now a normal business that has to be good at things.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "sky",
+    bg: "#0B1A3D",
+    ink: "#FF8A3D",
+    glyph: "subsidy-ending",
   },
   {
     index: "06",
@@ -67,7 +72,9 @@ const INSIGHTS: Insight[] = [
     body: "In 2012 the country was in four feeds and sent things to each other. That room is gone. Feeds are personalised at scale, so reach is now assembled from many small audiences. Creative volume is a structural requirement, not a fashion.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "plum",
+    bg: "#D7F25C",
+    ink: "#3D0B4F",
+    glyph: "many-audiences",
   },
   {
     index: "07",
@@ -75,7 +82,9 @@ const INSIGHTS: Insight[] = [
     body: "Fatigue is not solved by cutdowns. Four reasons to buy is four experiments. Forty aspect ratios is one experiment. Diversity of idea beats diversity of format.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "green",
+    bg: "#4A0E17",
+    ink: "#D9B8FF",
+    glyph: "forty-versions",
   },
   {
     index: "08",
@@ -83,7 +92,9 @@ const INSIGHTS: Insight[] = [
     body: "Bot and crawler traffic is a meaningful share of the top of every funnel. Model it and price it out of the media plan. The waste is real and the fix is operational.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "ink",
+    bg: "#BFE3FF",
+    ink: "#9E1B12",
+    glyph: "not-a-person",
   },
   {
     index: "09",
@@ -91,7 +102,9 @@ const INSIGHTS: Insight[] = [
     body: "Last-click, MMM, MTA, incrementality tests. All useful. None of them decide the year. Cash into the business minus cash out of it does. Trust the bank statement.",
     source: "From the Playbook",
     hash: "seeing",
-    tone: "clay",
+    bg: "#111111",
+    ink: "#FF5A36",
+    glyph: "watch-the-pnl",
   },
   {
     index: "10",
@@ -99,7 +112,9 @@ const INSIGHTS: Insight[] = [
     body: "Every weak campaign we audit starts with a weak brief. The strategic noun is missing. The success measure is a vibe. The brand constraints are implicit. Half the studio's work is making sure the brief is the sharpest document in the room.",
     source: "From the studio",
     hash: "seeing",
-    tone: "bone",
+    bg: "#0F5454",
+    ink: "#FFC9A8",
+    glyph: "the-brief",
   },
   {
     index: "11",
@@ -107,7 +122,9 @@ const INSIGHTS: Insight[] = [
     body: "The alternative to rolling your own is renting someone else's roadmap. We build systems inside the client stack so the IP, the data and the decisions stay with the team that answers for the number.",
     source: "From the studio",
     hash: "seeing",
-    tone: "sky",
+    bg: "#2433E0",
+    ink: "#FFD1E8",
+    glyph: "who-owns-the-stack",
   },
   {
     index: "12",
@@ -115,51 +132,11 @@ const INSIGHTS: Insight[] = [
     body: "The team that ships campaigns is the team that ships software now. Version control, rollback, live monitoring, incident review. The vocabulary of operations applies to media as cleanly as it applies to product.",
     source: "From the studio",
     hash: "seeing",
-    tone: "plum",
+    bg: "#FF9ACB",
+    ink: "#0B3D20",
+    glyph: "engineering",
   },
 ]
-
-const TONES: Record<
-  Insight["tone"],
-  { bg: string; ink: string; accent: string; label: string }
-> = {
-  green: {
-    bg: "#0F1511",
-    ink: "rgba(255,255,255,0.95)",
-    accent: "var(--2pt-green)",
-    label: "rgba(255,255,255,0.6)",
-  },
-  ink: {
-    bg: "#0A0A0A",
-    ink: "rgba(255,255,255,0.95)",
-    accent: "var(--2pt-green)",
-    label: "rgba(255,255,255,0.55)",
-  },
-  bone: {
-    bg: "#EEEBE4",
-    ink: "rgba(10,10,10,0.9)",
-    accent: "#4a3f2a",
-    label: "rgba(10,10,10,0.5)",
-  },
-  clay: {
-    bg: "#F2E0D4",
-    ink: "rgba(30,15,5,0.92)",
-    accent: "#8a3b1e",
-    label: "rgba(30,15,5,0.55)",
-  },
-  sky: {
-    bg: "#D9E6EC",
-    ink: "rgba(10,25,35,0.92)",
-    accent: "#1f4b6e",
-    label: "rgba(10,25,35,0.55)",
-  },
-  plum: {
-    bg: "#2a1a2e",
-    ink: "rgba(255,255,255,0.95)",
-    accent: "#c08dd8",
-    label: "rgba(255,255,255,0.55)",
-  },
-}
 
 export function InsightsSection() {
   return (
@@ -211,63 +188,40 @@ export function InsightsSection() {
 }
 
 function InsightTile({ insight }: { insight: Insight }) {
-  const t = TONES[insight.tone]
+  const Glyph = GLYPHS[insight.glyph]
+  const vars = { "--bg": insight.bg, "--ink": insight.ink } as CSSProperties
   return (
     <Link
       href={`/playbook#${insight.hash}`}
-      className="group block border border-[var(--2pt-black)]/10 bg-[var(--2pt-white)] hover:border-[var(--2pt-black)]/30 transition-colors duration-500"
+      style={vars}
+      className="group flex flex-col h-full p-6 md:p-7 bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors duration-500"
     >
-      {/* Cover tile */}
-      <div
-        className="relative aspect-[5/4] p-6 md:p-7 flex flex-col justify-between overflow-hidden"
-        style={{ backgroundColor: t.bg }}
-      >
-        <div className="flex items-center justify-between">
-          <span
-            className="text-[10px] font-mono tabular-nums tracking-[0.25em]"
-            style={{ color: t.label }}
-          >
-            {insight.index}
-          </span>
-          <span
-            className="text-[10px] font-mono tracking-[0.25em] uppercase"
-            style={{ color: t.label }}
-          >
-            {insight.source}
-          </span>
-        </div>
-        <h3
-          className="font-semibold tracking-[-0.025em] leading-[1.05] [text-wrap:balance]"
-          style={{
-            fontSize: "clamp(22px, 2.3vw, 34px)",
-            color: t.ink,
-          }}
-        >
-          {insight.hook}
-        </h3>
-        {/* Accent rule */}
-        <div
-          aria-hidden
-          className="absolute bottom-0 left-0 h-[3px] transition-[width] duration-700"
-          style={{
-            width: "32%",
-            backgroundColor: t.accent,
-          }}
-        />
+      <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.25em] uppercase">
+        <span className="tabular-nums">{insight.index}</span>
+        <span>{insight.source}</span>
       </div>
 
-      {/* Body */}
-      <div className="p-6 md:p-7">
-        <p className="text-[14px] md:text-[15px] leading-[1.6] text-[var(--2pt-black)]/70 [text-wrap:pretty]">
-          {insight.body}
-        </p>
-        <span className="mt-5 inline-flex items-baseline gap-2 text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/50 group-hover:text-[var(--2pt-black)] transition-colors duration-500">
-          Read the argument
-          <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">
-            →
-          </span>
-        </span>
+      <div className="mt-8 h-[110px] md:h-[120px]">
+        <Glyph />
       </div>
+
+      <h3
+        className="mt-8 font-semibold tracking-[-0.025em] leading-[1.05] [text-wrap:balance]"
+        style={{ fontSize: "clamp(22px, 2.1vw, 32px)" }}
+      >
+        {insight.hook}
+      </h3>
+
+      <p className="mt-5 text-[14px] md:text-[15px] leading-[1.55] [text-wrap:pretty]">
+        {insight.body}
+      </p>
+
+      <span className="mt-auto pt-7 inline-flex items-baseline gap-2 text-[10px] font-mono tracking-[0.25em] uppercase">
+        Read the argument
+        <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">
+          →
+        </span>
+      </span>
     </Link>
   )
 }

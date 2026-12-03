@@ -98,19 +98,15 @@ export function HeroCard({ index }: { index: number }) {
       </div>
 
       {/* Headline — matches the desktop positioning. */}
-      <div className="relative z-10 mt-10 px-6">
-        <h1 className="text-[34px] font-semibold tracking-[-0.035em] leading-[1.02] text-[var(--2pt-white)] [text-wrap:balance]">
-          The integrated innovation studio for{" "}
-          <span className="text-[var(--2pt-green)]">market activation.</span>
+      <div className="relative z-10 mt-20 px-6">
+        <h1 className="text-[30px] font-semibold tracking-[-0.03em] leading-[1.08] text-[var(--2pt-white)] [text-wrap:balance]">
+          The integrated innovation studio for the{" "}
+          <span className="text-[var(--2pt-green)]">intelligent age.</span>
         </h1>
-        <p className="mt-5 text-[15px] leading-[1.4] text-[var(--2pt-white)]/80 font-medium [text-wrap:pretty]">
-          We take marketing from brief to in-market. Treat it like a capital
-          investment. <span className="text-[var(--2pt-green)]">Owned by you.</span>
-        </p>
       </div>
 
       {/* Credentials — smaller inline row */}
-      <div className="relative z-10 mt-6 px-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[9px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-white)]/65">
+      <div className="relative z-10 mt-10 px-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[9px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-white)]/65">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-1 h-1 rounded-full bg-[var(--2pt-green)]" />
           <span className="text-[var(--2pt-white)]/80">New York + London</span>
