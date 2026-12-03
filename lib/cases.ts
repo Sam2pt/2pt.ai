@@ -322,10 +322,11 @@ const ALL_CASES: CaseStudy[] = [
       "Embedded engineers alongside each brand's growth lead",
     ],
     tools: ["Customer intelligence", "Technology"],
-    // Named. Real portfolio client. Imagery to be sourced from Box.
     featured: false,
     accent: "cyan",
     primitive: "mesh",
+    imageSrc: "/images/work/declaration-partners/declaration-mockup.jpg",
+    imagePosition: "center",
   },
   {
     slug: "yazoo",
@@ -356,8 +357,9 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "slate",
     primitive: "spire",
-    imageSrc: "/images/work/yazoo/yazoo-strawberry.png",
-    secondaryImageSrc: "/images/work/yazoo/yazoo-vanilla.png",
+    imageSrc: "/images/work/yazoo/yazoo-splatter.png",
+    imagePosition: "center",
+    secondaryImageSrc: "/images/work/yazoo/yazoo-strawberry.png",
   },
 
   // ───────────────── Mini-cases pulled from the bench ─────────────────
@@ -393,6 +395,8 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "amber",
     primitive: "contour",
+    imageSrc: "/images/work/fortnum-mason/fortnum-hamper.jpg",
+    imagePosition: "center",
   },
   {
     slug: "ncr",
@@ -422,6 +426,8 @@ const ALL_CASES: CaseStudy[] = [
     featured: false,
     accent: "slate",
     primitive: "wedge",
+    imageSrc: "/images/work/ncr/ncr-tiktok-banner.png",
+    imagePosition: "center",
   },
 ]
 
