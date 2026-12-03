@@ -39,13 +39,13 @@ export async function generateMetadata({
   if (!c) return { title: "Work · Two Point Technologies" }
   const url = `${SITE_URL}/work/${c.slug}`
   return {
-    title: `${c.client} — ${c.title} · 2pt case study`,
+    title: `${c.client}. ${c.title} · 2pt case study`,
     description: c.lead,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
-      title: `${c.client} — ${c.title}`,
+      title: `${c.client}. ${c.title}`,
       description: c.lead,
       images: ["/opengraph-image"],
     },
@@ -197,7 +197,7 @@ export default async function CasePage({
                   <span className="text-[var(--2pt-green)]">&rdquo;</span>
                 </p>
                 <footer className="mt-8 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/50">
-                  — {c.quote.attribution}
+                  {c.quote.attribution}
                 </footer>
               </blockquote>
             </section>

@@ -219,7 +219,7 @@ export default function StudioPage() {
                   <span
                     className="text-[11px] font-mono tabular-nums tracking-[0.25em] text-[var(--2pt-black)]/40 pt-2 shrink-0"
                   >
-                    — {p.index}
+                    {p.index}
                   </span>
                   <div>
                     <h3 className="text-[22px] md:text-[28px] font-medium tracking-[-0.02em] leading-[1.15] text-[var(--2pt-black)] [text-wrap:balance]">

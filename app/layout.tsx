@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME} | The integrated innovation studio for the intelligent age`,
-    template: `%s | ${SITE_NAME} — ${ORG_NAME}`,
+    template: `%s | ${SITE_NAME} · ${ORG_NAME}`,
   },
   description: SHORT_SUMMARY,
   applicationName: SITE_NAME,
@@ -104,14 +104,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${TAGLINE}`,
+    title: `${SITE_NAME}. ${TAGLINE}`,
     description: SHORT_SUMMARY,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${ORG_NAME} — ${TAGLINE}`,
+        alt: `${ORG_NAME}. ${TAGLINE}`,
         type: "image/png",
       },
     ],
@@ -399,7 +399,7 @@ const howToSchema = {
     {
       "@type": "HowToStep",
       position: 1,
-      name: "Diagnose — strategy & diagnostics",
+      name: "Diagnose. Strategy and diagnostics.",
       text:
         "Map the marketing function: where systems break, where AI lands, what to ship first. Output is a roadmap the CFO can read. Typical duration 2–4 weeks.",
       url: `${SITE_URL}/#deploy`,
@@ -407,7 +407,7 @@ const howToSchema = {
     {
       "@type": "HowToStep",
       position: 2,
-      name: "Build — custom deployment",
+      name: "Build. Custom deployment.",
       text:
         "Embedded engineers build the AI system inside the client's stack. Production-grade from day one. No demos. No pilots. Typical duration 6–12 weeks.",
       url: `${SITE_URL}/#deploy`,
@@ -415,7 +415,7 @@ const howToSchema = {
     {
       "@type": "HowToStep",
       position: 3,
-      name: "Deploy — enterprise integration",
+      name: "Deploy. Enterprise integration.",
       text:
         "System is wired into retail media, CRM, brand and creative workflows. Runs alongside the team and starts moving the metric. Typical duration 2–4 weeks.",
       url: `${SITE_URL}/#deploy`,
@@ -423,7 +423,7 @@ const howToSchema = {
     {
       "@type": "HowToStep",
       position: 4,
-      name: "Transfer — adoption & transfer",
+      name: "Transfer. Adoption and transfer.",
       text:
         "The client's team takes ownership. We document, train, hand off. No subscription lock-in. The IP belongs to the client.",
       url: `${SITE_URL}/#deploy`,
@@ -436,7 +436,7 @@ const nyOfficeSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}#office-ny`,
-  name: `${ORG_NAME} — New York`,
+  name: `${ORG_NAME}, New York`,
   parentOrganization: { "@id": `${SITE_URL}#organization` },
   url: `${SITE_URL}#offices`,
   image: `${SITE_URL}/opengraph-image`,
@@ -471,7 +471,7 @@ const londonOfficeSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}#office-london`,
-  name: `${ORG_NAME} — London`,
+  name: `${ORG_NAME}, London`,
   parentOrganization: { "@id": `${SITE_URL}#organization` },
   url: `${SITE_URL}#offices`,
   image: `${SITE_URL}/opengraph-image`,

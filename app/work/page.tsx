@@ -35,8 +35,10 @@ export const metadata: Metadata = {
 }
 
 export default function WorkIndexPage() {
-  const featured = CASES.filter((c) => c.featured)
-  const rest = CASES.filter((c) => !c.featured)
+  // On /work we show the full bench — no featured/archive split.
+  // The homepage CaseStack still filters by `featured` for the three
+  // hero-grade slides, but here the work speaks for itself end to end.
+  const cases = CASES
 
   return (
     <>
@@ -72,29 +74,12 @@ export default function WorkIndexPage() {
             </p>
           </header>
 
-          {/* Featured grid */}
+          {/* One grid, every case named. */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-            {featured.map((c, i) => (
+            {cases.map((c, i) => (
               <CasePanel key={c.slug} case={c} n={i + 1} />
             ))}
           </div>
-
-          {/* Archive band */}
-          {rest.length > 0 ? (
-            <>
-              <div className="mt-24 mb-8 flex items-center gap-4">
-                <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/55">
-                  Archive · {rest.length.toString().padStart(2, "0")}
-                </span>
-                <span className="flex-1 h-px bg-[var(--2pt-black)]/15" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-                {rest.map((c, i) => (
-                  <CasePanel key={c.slug} case={c} n={featured.length + i + 1} small />
-                ))}
-              </div>
-            </>
-          ) : null}
 
           {/* CTA band */}
           <section className="mt-28 md:mt-36 border-t border-[var(--2pt-black)]/12 pt-16 md:pt-20">

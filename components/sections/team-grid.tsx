@@ -82,7 +82,7 @@ export function TeamGrid() {
           style={{ fontFamily: "var(--font-serif)" }}
         >
           {TEAM.length} engineers, strategists and deployment leads. We don&rsquo;t
-          ship a tool and leave — we embed, deploy, and hand the system over.
+          ship a tool and leave. We embed, deploy, and hand the system over.
         </p>
 
         {/* Grid header — counts + disciplines, mono publication chrome */}

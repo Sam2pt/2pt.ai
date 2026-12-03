@@ -362,6 +362,98 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/yazoo/yazoo-strawberry.png",
     secondaryImageSrc: "/images/work/yazoo/yazoo-vanilla.png",
   },
+
+  // ───────────────── Mini-cases pulled from the bench ─────────────────
+  // Lighter entries added from the Box archive so /work reads as a real
+  // portfolio, not six tiles. No fabricated numbers; scope and discipline
+  // framing only.
+
+  {
+    slug: "fortnum-mason",
+    client: "Fortnum & Mason",
+    sector: "Luxury retail · Heritage",
+    year: "2021-2023",
+    title: "Coronation to Christmas, in the feed.",
+    lead:
+      "Campaign-after-campaign for a 318-year-old brand that still breaks the shelf.",
+    services: ["Brand", "Creative", "Media"],
+    challenge:
+      "Fortnum & Mason moves through the calendar on moments: Mother's Day, Platinum Pudding, Hong Kong Lunar New Year, Coronation, Christmas. Each one needs modern digital work that respects the heritage and travels across markets.",
+    approach:
+      "An always-on studio relationship that ships campaign-by-campaign through the Fortnum's year. Brand-safe, modern, format-fluent, and tuned to the moment.",
+    metrics: [
+      { value: "318 years", label: "Of brand, held in modern format" },
+      { value: "5+ campaigns", label: "Shipped per year" },
+      { value: "UK → HK", label: "Markets in one calendar" },
+    ],
+    deliverables: [
+      "Coronation Campaign activation",
+      "Platinum Pudding national competition",
+      "Mother's Day and Christmas campaign systems",
+      "Hong Kong Lunar New Year rollout",
+    ],
+    tools: ["Brand", "Creative", "Media"],
+    featured: false,
+    accent: "amber",
+    primitive: "contour",
+  },
+  {
+    slug: "ncr",
+    client: "NCR",
+    sector: "Enterprise tech · Talent",
+    year: "2021-2022",
+    title: "TikTok recruitment, before the HR industry caught on.",
+    lead:
+      "Recruitment creative for a platform most of its target talent had never heard of.",
+    services: ["Strategy", "Creative", "Media"],
+    challenge:
+      "NCR needed to hire engineering and design talent at scale. The brand was not top-of-mind with the audience it needed. The industry was not yet using TikTok for recruitment. Someone had to go first.",
+    approach:
+      "Treat recruitment like brand media. Build a TikTok content system that shows what working at NCR actually feels like. Pair it with a data and AI design workshop so the hiring work compounds into capability.",
+    metrics: [
+      { value: "2021", label: "Shipped before the TikTok-for-HR moment" },
+      { value: "1 workshop", label: "Data and AI for design, Dec 2021" },
+      { value: "Early", label: "Mover on talent-brand creative on TikTok" },
+    ],
+    deliverables: [
+      "TikTok recruitment creative system",
+      "NCR proposition content library",
+      "How to use TikTok for recruitment, operator playbook",
+      "Data and AI for design workshop",
+    ],
+    tools: ["Strategy", "Creative", "Media"],
+    featured: false,
+    accent: "slate",
+    primitive: "wedge",
+  },
+  {
+    slug: "rws",
+    client: "RWS",
+    sector: "Enterprise services · Translation",
+    year: "2020",
+    title: "Credentials work for a group most clients never see.",
+    lead:
+      "Brand and credentials surface for a translation group spanning 80 languages and 60 markets.",
+    services: ["Brand", "Creative"],
+    challenge:
+      "RWS runs translation and localisation at a scale that is hard to communicate. Enterprise clients knew the sell-in without understanding the scope. The group needed credentials work that made the full capability legible.",
+    approach:
+      "Rebuild the credentials surface from the ground up. Clear capability spine, modern visual system, consistent tone. Shipped as a toolkit the sales team could cut into pitch-by-pitch.",
+    metrics: [
+      { value: "80+", label: "Languages inside the capability" },
+      { value: "60+", label: "Markets represented" },
+      { value: "1 system", label: "Credentials, modular, sales-ready" },
+    ],
+    deliverables: [
+      "Credentials deck and modular toolkit",
+      "Brand system refresh",
+      "Sales enablement pitch surfaces",
+    ],
+    tools: ["Brand", "Creative"],
+    featured: false,
+    accent: "cyan",
+    primitive: "spire",
+  },
 ]
 
 export const CASES: CaseStudy[] = ALL_CASES.filter((c) => c.enabled !== false)
