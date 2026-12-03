@@ -1,4 +1,6 @@
+import { BrandTicker } from "@/components/sections/brand-ticker"
 import { CaseStack } from "@/components/sections/case-stack"
+import { ImpactStrip } from "@/components/sections/impact-strip"
 import { MethodSection } from "@/components/sections/method-section"
 import { PullQuote } from "@/components/sections/pull-quote"
 import { ServicesSection } from "@/components/sections/services-section"
@@ -15,6 +17,8 @@ export default function Home() {
       <main className="min-h-screen [overflow-x:clip]">
         <div className="hidden md:contents">
           <CaseStack />
+          <BrandTicker />
+          <ImpactStrip />
           <ServicesSection />
           <PullQuote />
           <MethodSection />
