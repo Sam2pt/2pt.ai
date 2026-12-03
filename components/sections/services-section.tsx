@@ -64,7 +64,7 @@ const SERVICES: Service[] = [
   {
     index: "04",
     name: "Brand",
-    lead: "Voice, compliance and localisation for the AI era of output.",
+    lead: "Voice, compliance and localisation at volume.",
     capabilities: [
       "Brand platform and voice",
       "Claims, legal and regulatory review",

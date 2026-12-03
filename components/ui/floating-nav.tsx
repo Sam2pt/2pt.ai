@@ -30,14 +30,11 @@ const NAV_ITEMS = [
  */
 export function FloatingNav(_props: { forceDark?: boolean } = {}) {
   const pathname = usePathname()
-  const isHome = pathname === "/"
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     setMenuOpen(false)
   }, [pathname])
-
-  const showMobile = !isHome
 
   const isActive = (href: string) =>
     href === "/"
@@ -56,7 +53,7 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
           {/* Logo — top left */}
           <Link
             href="/"
-            className="pointer-events-auto absolute left-6 md:left-8 top-5 inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[var(--2pt-white)]/90 backdrop-blur-md text-[20px] font-semibold italic tracking-tight text-[var(--2pt-black)] hover:text-[var(--2pt-green)] transition-colors duration-500"
+            className="pointer-events-auto absolute left-6 md:left-8 top-5 inline-flex items-center justify-center gap-0.5 w-10 h-10 bg-[var(--2pt-white)] border border-[var(--2pt-black)]/10 text-[16px] font-semibold italic tracking-tight text-[var(--2pt-black)] hover:text-[var(--2pt-green)] transition-colors duration-500"
             aria-label="Two Point Technologies — home"
           >
             2pt
@@ -119,12 +116,11 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
       </div>
 
       {/* Mobile — single floating burger */}
-      {showMobile ? (
         <>
           <div className="md:hidden fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 pt-4">
             <Link
               href="/"
-              className="inline-flex items-center h-10 px-4 rounded-full bg-[var(--2pt-white)]/90 backdrop-blur-md text-[18px] font-semibold italic tracking-tight text-[var(--2pt-black)]"
+              className="inline-flex items-center justify-center w-10 h-10 bg-[var(--2pt-white)] border border-[var(--2pt-black)]/10 text-[16px] font-semibold italic tracking-tight text-[var(--2pt-black)]"
             >
               2pt
             </Link>
@@ -177,7 +173,6 @@ export function FloatingNav(_props: { forceDark?: boolean } = {}) {
             </div>
           </div>
         </>
-      ) : null}
     </>
   )
 }

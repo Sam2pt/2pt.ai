@@ -103,7 +103,7 @@ export function ContactSection() {
             </button>
             <a
               href="mailto:info@twopointtechnologies.com"
-              className="group inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-black)]/60 hover:text-[var(--2pt-black)] transition-colors duration-500 break-all"
+              className="group inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.18em] uppercase text-[var(--2pt-black)]/60 hover:text-[var(--2pt-black)] transition-colors duration-500"
             >
               <span className="border-b border-[var(--2pt-black)]/25 group-hover:border-[var(--2pt-black)] pb-0.5 transition-colors duration-500">
                 or email info@twopointtechnologies.com

@@ -112,7 +112,7 @@ function Spread({
   return (
     <article
       ref={ref}
-      className={`grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 py-20 md:py-28 items-center`}
+      className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 py-14 md:py-28 items-center"
     >
       {/* Typography stack */}
       <div className={`md:col-span-7 ${reverse ? "md:order-2" : ""}`}>
@@ -180,10 +180,10 @@ function Spread({
       </div>
 
       {/* Image panel — contained, not full-bleed. No title-bar chrome. */}
-      <div className={`md:col-span-5 ${reverse ? "md:order-1" : ""}`}>
+      <div className={`md:col-span-5 -order-1 ${reverse ? "md:order-1" : "md:order-none"}`}>
         <div className="relative w-full border border-[var(--2pt-black)]/12 bg-[var(--2pt-white)]">
           {c.imageSrc ? (
-            <div className="relative w-full" style={{ aspectRatio: "4/5" }}>
+            <div className="relative w-full aspect-[3/2] md:aspect-[4/5]">
               <Image
                 src={c.imageSrc}
                 alt={c.client}
@@ -196,8 +196,7 @@ function Spread({
             </div>
           ) : (
             <div
-              className="relative w-full flex flex-col justify-between p-6 bg-[var(--2pt-offwhite)]"
-              style={{ aspectRatio: "4/5" }}
+              className="relative w-full aspect-[3/2] md:aspect-[4/5] flex flex-col justify-between p-6 bg-[var(--2pt-offwhite)]"
             >
               <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/35">
                 Image to follow
