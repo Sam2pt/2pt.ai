@@ -91,6 +91,12 @@ export type CaseStudy = {
   timeline?: { when: string; what: string }[]
   /** The one idea the work turned on, set large on the case page. */
   insight?: string
+  /** Optional full-bleed image band with a big line over it, shown after the headline numbers. */
+  spotlight?: { src: string; alt: string; position?: string; kicker: string; line: string }
+  /** Optional animated diagram: several sources feeding one target (e.g. ad platforms into one metric). */
+  flow?: { kicker: string; title: string; sources: string[]; target: string; targetNote?: string; caption: string }
+  /** Optional marquee of outlets that covered the work. Names only. */
+  press?: { label: string; outlets: string[] }
   /** What happened: a results paragraph plus extra proof points beyond the headline three. */
   results?: { title: string; body: string; points?: { value: string; label: string }[] }
   /** Optional client logo, shown in place of the typed name on the homepage. */
@@ -375,6 +381,27 @@ const ALL_CASES: CaseStudy[] = [
     imagePosition: "center 35%",
     secondaryImageSrc: "/images/work/moments-of-space/mos-gp-ripple.jpg",
     insight: "Celebrity buys attention everywhere at once. The hard part is knowing which attention turns into a download.",
+    // Launch shoot image is the client's (Box 257424524584); coverage list confirmed by web research.
+    spotlight: {
+      src: "/images/work/moments-of-space/mos-gwyneth-shoot.jpg",
+      alt: "Gwyneth Paltrow on the Moments of Space launch shoot",
+      position: "center 30%",
+      kicker: "Launch day",
+      line: "Gwyneth Paltrow joins as co-owner. The app goes live everywhere at once.",
+    },
+    flow: {
+      kicker: "What we built",
+      title: "Five ad platforms. One number that mattered.",
+      sources: ["Meta", "Google Ads", "TikTok", "Apple Search Ads", "Google Play"],
+      target: "App downloads",
+      targetNote: "North star",
+      caption:
+        "One Looker Studio dashboard read every launch channel against the same number, so spend could follow the channels and creative that were turning attention into downloads.",
+    },
+    press: {
+      label: "The launch, as covered by",
+      outlets: ["The Guardian", "The Telegraph", "The Drum", "TechRadar", "Elle", "InStyle", "Grazia"],
+    },
     results: {
       title: "Every channel, one number.",
       body:
@@ -1642,7 +1669,7 @@ const ALL_CASES: CaseStudy[] = [
 export const CASES: CaseStudy[] = ALL_CASES.filter((c) => c.enabled !== false)
 export const CASES_BY_SLUG = new Map(CASES.map((c) => [c.slug, c]))
 // Homepage order. Cases not yet in the list are skipped.
-const FEATURED_ORDER = ["yamaha", "pedigree", "harken-sweets", "accenture"]
+const FEATURED_ORDER = ["yamaha", "moments-of-space", "pedigree", "harken-sweets", "accenture"]
 export const FEATURED_CASES = FEATURED_ORDER.map((slug) => CASES.find((c) => c.slug === slug)).filter(
   (c): c is CaseStudy => Boolean(c),
 )

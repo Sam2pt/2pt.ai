@@ -9,6 +9,9 @@ import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 import { SiteScroll } from "@/components/work/site-scroll"
 import { VideoReel } from "@/components/work/video-reel"
+import { CaseSpotlight } from "@/components/work/case-spotlight"
+import { CaseFlow } from "@/components/work/case-flow"
+import { CasePress } from "@/components/work/case-press"
 import { SITE_URL } from "@/lib/site"
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld"
 
@@ -179,6 +182,8 @@ export default async function CasePage({
           </div>
         </section>
 
+        {c.spotlight ? <CaseSpotlight spotlight={c.spotlight} tone={tone} /> : null}
+
         <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
           {/* Brief + Approach */}
           <section className="py-20 md:py-28">
@@ -218,6 +223,8 @@ export default async function CasePage({
           </section>
         ) : null}
 
+        {c.flow ? <CaseFlow flow={c.flow} tone={tone} /> : null}
+
         {/* How it ran: the engagement, step by step */}
         {c.timeline?.length ? (
           <section aria-label="How it ran" className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 pb-20 md:pb-28">
@@ -254,6 +261,8 @@ export default async function CasePage({
             {c.reel ? <VideoReel reel={c.reel} tone={tone} client={c.client} /> : null}
           </div>
         ) : null}
+
+        {c.press ? <CasePress press={c.press} tone={tone} /> : null}
 
         {/* What happened: results narrative and extra proof points */}
         {c.results ? (
