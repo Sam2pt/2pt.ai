@@ -27,8 +27,8 @@ export const TONES = {
   kyndrylRed: { bg: "#FF462D", ink: "#1C0904" },
   // Accenture purple with white ink (5.3:1).
   accentureViolet: { bg: "#A100FF", ink: "#FFFFFF" },
-  // Fielden cream with whisky brown ink.
-  creamWhisky: { bg: "#F1E6CF", ink: "#6B3A12" },
+  // Fielden: peat-dark with whisky amber ink.
+  whiskyNight: { bg: "#24150A", ink: "#E2A64B" },
   // proSapient midnight with cyan ink.
   midnightCyan: { bg: "#071C2C", ink: "#59E1FF" },
   // Motive report grey with gold ink.

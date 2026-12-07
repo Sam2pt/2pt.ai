@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { caseTone, caseUsesDuotone } from "@/lib/work-tones"
+import { caseIsGraphic, caseTone, caseUsesDuotone } from "@/lib/work-tones"
 
 type Variant = "card" | "masthead" | "secondary" | "thumb"
 
@@ -16,6 +16,14 @@ const FRAME: Record<Variant, string> = {
   masthead: "top-[9%] right-[10%] bottom-0 left-[14%]",
   secondary: "top-[12%] right-[8%] bottom-[12%] left-[8%]",
   thumb: "top-[10%] right-[10%] bottom-0 left-[10%]",
+}
+
+// Sheet window for screens and documents: square, hard-edged, inset.
+const SHEET: Record<Variant, string> = {
+  card: "top-[16%] right-[10%] bottom-[10%] left-[16%]",
+  masthead: "top-[14%] right-[9%] bottom-[9%] left-[17%]",
+  secondary: "top-[10%] right-[9%] bottom-[12%] left-[7%]",
+  thumb: "top-[14%] right-[10%] bottom-[10%] left-[14%]",
 }
 
 const SHAPE: Record<Variant, string> = {
@@ -107,6 +115,46 @@ export function CaseVisual({
         }}
       />
     ) : null
+
+  if (caseIsGraphic(slug) && src) {
+    const sheet = SHEET[variant]
+    return (
+      <div
+        className={`group/cv relative w-full overflow-hidden ${aspectClassName ?? ASPECT[variant]} ${className}`}
+        style={{ backgroundColor: tone.bg }}
+      >
+        {showGlyph ? (
+          <span
+            aria-hidden
+            className="absolute -left-[0.04em] -top-[0.12em] font-semibold leading-none tracking-[-0.06em] select-none"
+            style={{ color: tone.ink, fontSize: variant === "thumb" ? "120px" : "clamp(140px, 22vw, 360px)" }}
+          >
+            {glyph}
+          </span>
+        ) : null}
+        {/* Offset ink block gives the sheet a hard edge */}
+        <div
+          aria-hidden
+          className={`absolute ${sheet} translate-x-[4%] translate-y-[4%] transition-transform duration-700 ease-out group-hover:translate-x-[2.5%] group-hover:translate-y-[2.5%] group-hover/cv:translate-x-[2.5%] group-hover/cv:translate-y-[2.5%] motion-reduce:transition-none`}
+          style={{ backgroundColor: tone.ink }}
+        />
+        <div
+          className={`absolute ${sheet} overflow-hidden bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)]`}
+        >
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={imgSizes}
+            priority={priority}
+            quality={90}
+            className="object-cover"
+            style={{ objectPosition: position ?? "center top" }}
+          />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div

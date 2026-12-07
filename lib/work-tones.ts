@@ -15,7 +15,7 @@ const CASE_TONE_NAMES: Record<string, ToneName> = {
   this: "skyChocolate",
   kyndryl: "kyndrylRed",
   accenture: "accentureViolet",
-  fielden: "creamWhisky",
+  fielden: "whiskyNight",
   prosapient: "midnightCyan",
   "motive-partners": "paperGold",
   "shandy-shack": "mintCoral",
@@ -44,4 +44,21 @@ const FULL_COLOUR_CASES = new Set<string>()
 
 export function caseUsesDuotone(slug: string): boolean {
   return !FULL_COLOUR_CASES.has(slug)
+}
+
+// Cases whose images are screens, documents or UI rather than photography.
+// They sit full colour on a hard-edged sheet instead of the duotone arch,
+// which only flatters photos.
+const GRAPHIC_CASES = new Set<string>([
+  "accenture",
+  "motive-partners",
+  "kyndryl",
+  "declaration-partners",
+  "moments-of-space",
+  "ncr",
+  "complyadvantage",
+])
+
+export function caseIsGraphic(slug: string): boolean {
+  return GRAPHIC_CASES.has(slug)
 }

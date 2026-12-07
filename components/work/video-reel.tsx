@@ -18,8 +18,8 @@ function accentOnDark(tone: Tone) {
 }
 
 /**
- * A drifting strip of vertical films, as they ran in feed. The strip is
- * doubled so the CSS marquee loops seamlessly. Videos play only while the
+ * A drifting strip of films, as they ran. Four or more clips drift in a
+ * doubled CSS marquee; three or fewer sit still in a row. Videos play only while the
  * reel is on screen, everything pauses on hover, and reduced motion gets
  * a still, scrollable row of posters.
  */
@@ -46,7 +46,9 @@ export function VideoReel({ reel, tone, client }: Props) {
     })
   }, [playing, reduced])
 
-  // Short reels repeat so one set is wide enough to fill a 2560px screen.
+  // Three films or fewer sit still in a row: looping them reads as repetition.
+  const isStatic = reel.clips.length <= 3
+  // Longer reels repeat so one set is wide enough to fill a 2560px screen.
   const set = Array.from({ length: Math.max(1, Math.ceil(6 / reel.clips.length)) }, () => reel.clips).flat()
   const strip = reduced ? reel.clips : [...set, ...set]
   const aspect = reel.aspect ?? "9/16"
@@ -76,6 +78,34 @@ export function VideoReel({ reel, tone, client }: Props) {
         </div>
       </div>
 
+      {isStatic ? (
+        <div
+          ref={ref}
+          className={`max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 pb-20 md:pb-28 grid gap-4 md:gap-6 ${
+            reel.clips.length === 3 ? "grid-cols-1 sm:grid-cols-3" : reel.clips.length === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+          } ${aspect === "9/16" ? "max-w-[900px]" : ""}`}
+        >
+          {reel.clips.map((clip) => (
+            <figure key={clip.src}>
+              <div className="relative overflow-hidden bg-white/[0.04] border border-white/10" style={{ aspectRatio: aspect }}>
+                <video
+                  src={clip.src}
+                  poster={clip.poster}
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  aria-label={clip.label}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-[10px] font-mono tracking-[0.22em] uppercase text-white/45 truncate">
+                {clip.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
       <div ref={ref} className={`group relative pb-20 md:pb-28 ${reduced ? "overflow-x-auto" : ""}`}>
         <div
           className={`flex gap-4 md:gap-6 w-max ${
@@ -106,6 +136,7 @@ export function VideoReel({ reel, tone, client }: Props) {
           Hover to pause
         </p>
       </div>
+      )}
     </section>
   )
 }
