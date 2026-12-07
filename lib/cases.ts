@@ -278,10 +278,11 @@ const ALL_CASES: CaseStudy[] = [
     // pulled from the Yamaha Always On April 2025 Organic Performance
     // Report (Box file 1881783841455). Asterisk removed — this is real.
     // Box 1743445527642 (Q3 report: 81.5m impressions, 16 countries), 1729651079100 (608,646 YouTube views vs 429,692 forecast), 1881783841455 (2.2M organic, global account). The 2.2M is the global account, not the online school, hence the broader framing.
+    // Box: IWD 2024 campaign report 1506232655804 (96.2M impressions, 64.2M unique reach, 18 markets, 11.4M YouTube views at ~$0.0025, 950.5K clicks at 2.74% CTR), Q3 report 1743445527642, IDPD 1729651079100, April 2025 1881783841455.
     metrics: [
+      { value: "96.2M", label: "Impressions in one campaign month, 18 markets" },
+      { value: "11.4M", label: "YouTube views at a quarter of a cent each" },
       { value: "81.5M", label: "Impressions from one quarter of boosting" },
-      { value: "+42%", label: "YouTube views above forecast" },
-      { value: "2.2M", label: "Monthly organic reach, no paid support" },
     ],
     deliverables: [
       "Always-on social content and community for Yamaha Music Global",
@@ -319,20 +320,20 @@ const ALL_CASES: CaseStudy[] = [
     },
     insight: "One global account, sixteen markets. India for scale, Western markets for intent.",
     results: {
-      title: "A quarter that ran every day.",
+      title: "A global account that moves millions.",
       body:
-        "Moving boosting from four days a week to every day changed the account. In one quarter, paid support delivered 81.5 million impressions, 4.3 million engagements and 224,000 clicks across 16 markets, with Instagram carrying 80% of the engagement. The International Day of Persons with Disabilities film beat its YouTube forecast by 42%, with 608,646 views. Organic reach held at 2.2 million a month with no paid support at all.",
+        "The International Women’s Day campaign reached 64.2 million people across 18 markets in a single month, with 96.2 million impressions on Meta and YouTube. YouTube views came in at about a quarter of a cent each, and the Meta traffic campaign drove 950,500 clicks. Day to day, moving boosting from four days a week to every day delivered 81.5 million impressions in a quarter, and the International Day of Persons with Disabilities film beat its YouTube forecast by 42%. Organic reach held at 2.2 million a month with no paid support.",
       points: [
-        { value: "4.3M", label: "Engagements in one quarter" },
-        { value: "224K", label: "Clicks in the same quarter" },
-        { value: "608K", label: "YouTube views on the IDPD film" },
-        { value: "80%", label: "Of the quarter’s engagement from Instagram" },
+        { value: "64.2M", label: "People reached in one campaign month" },
+        { value: "950.5K", label: "Clicks from the Meta traffic campaign" },
+        { value: "+42%", label: "YouTube views above forecast on the IDPD film" },
+        { value: "2.2M", label: "Monthly organic reach, no paid support" },
       ],
     },
     timeline: [
       { when: "Always on", what: "A global content calendar, from the factory floor to the artists." },
       { when: "Every day", what: "Boosting moved from four days a week to every day, split by market." },
-      { when: "Campaigns", what: "Moments like the International Day of Persons with Disabilities on Meta and YouTube." },
+      { when: "Campaigns", what: "International Women’s Day across 18 markets: 96.2 million impressions in a month." },
       { when: "Launch", what: "Search and AI discovery for Yamaha Music School Online, in English and Japanese." },
     ],
   },
@@ -568,6 +569,7 @@ const ALL_CASES: CaseStudy[] = [
       "YouTube and Display activation under one coordinated media model",
       "Chatbot strategy and UX in Figma, with landing page and journey guidance",
       "Full-funnel growth playbook with test-and-learn guardrails",
+      "Kyndryl Institute paid social concepts and wireframes",
     ],
     tools: ["Strategy", "Creative", "Media", "SEM"],
     featured: false,
@@ -726,15 +728,16 @@ const ALL_CASES: CaseStudy[] = [
       ],
     },
     insight: "Boost only what organic has already proved.",
+    // Box: Sep 2023 report 1342960051137 (137.8K likes, 7.1K followers, 1.9M IG / 1.2M FB reach, +260% FB engagement), March 2024 report 1492886603984.
     results: {
       title: "Small budgets, big numbers.",
       body:
-        "Trend-led posts went out every week. The ones the audience picked up got a small boost, never a big one. By March the TikTok channel had 57,800 followers and 727,200 likes. The Intro Dance post reached 194,300 views on a $317 boost at a $1.66 CPM, and The best drink reached 149,800 on the same budget. When Yazoo took social in-house, we handed over every account clean.",
+        "Trend-led posts went out every week, about 15 a month across three platforms. The ones the audience picked up got a small boost, never a big one. Three boosted TikToks added 137,800 likes and 7,100 new followers in a single month. Instagram reached 1.9 million people and Facebook 1.2 million in one month, and Facebook engagement rose 260% over 90 days. By March the TikTok channel had 57,800 followers and 727,200 likes, and the Intro Dance post reached 194,300 views on a $317 boost. When Yazoo took social in-house, we handed over every account clean.",
       points: [
+        { value: "137.8K", label: "Likes from three boosted TikToks in one month" },
+        { value: "1.9M", label: "Instagram reach in a single month" },
+        { value: "+260%", label: "Facebook engagement over 90 days" },
         { value: "57.8K", label: "TikTok followers" },
-        { value: "727K", label: "TikTok likes" },
-        { value: "150K", label: "Views on a second $317 boost" },
-        { value: "$2.20", label: "CPM on that boost" },
       ],
     },
     timeline: [
@@ -1015,21 +1018,25 @@ const ALL_CASES: CaseStudy[] = [
       ],
     },
     insight: "People who finished the quiz bought like customers, not browsers. So the quiz became the front door for paid media.",
+    // Box: Nov 2025 report 2083878380677, Dec 2025 report 2153789245676, Feb 2026 report 2213498247706. Barker's own awards are client-supplied: not claimed.
     results: {
-      title: "The perfect month.",
+      title: "From decline to growth.",
       body:
-        "By February the rebuilt engine was running at full speed. Shopify growth hit 74% year on year, with more orders and bigger baskets, and media came in under budget and on target. Meta reach grew more than five-fold from October to January as costs per thousand fell, and engagement peaked at over 723,000 in February. A puppy bundle and wider keyword coverage were lined up next.",
+        "Before we started, average daily sales had been down 22% to 48% year on year, every month from January to July. From August they turned: up 16%, then up 38% in November and 10% in December. Black Friday weekend brought in $418k, up 58% on the year, with units up 85%, so the growth came from volume, not discounting. New customers made up 68% of November orders. By February, growth was 74% year on year, under budget and on target.",
       points: [
-        { value: "$134k", label: "Media spend, against a $150k budget" },
+        { value: "$418k", label: "Black Friday weekend revenue, +58% year on year" },
+        { value: "+85%", label: "Units over Black Friday weekend" },
+        { value: "68%", label: "Of November orders from new customers" },
+        { value: "3.43x", label: "Amazon ROAS, up from 2.89x" },
         { value: "1.42%", label: "Conversion rate, against a 1% benchmark" },
-        { value: "723k+", label: "Meta engagements in February" },
-        { value: "5x", label: "Meta reach, October to January" },
+        { value: "$134k", label: "Media spend, against a $150k budget" },
       ],
     },
     timeline: [
       { when: "Week 1", what: "Performance audit and a visualised digital buyer journey." },
       { when: "Week 3", what: "Google, Meta and Amazon restructured, with the quiz wired into paid media." },
-      { when: "Weeks 4 to 10", what: "Daily monitoring, weekly insight sessions and creative built on seasonal themes." },
+      { when: "August", what: "Daily sales turn positive, up 16% year on year after seven months of decline." },
+      { when: "Black Friday", what: "$418k weekend, up 58%, on volume, not discounting." },
       { when: "February", what: "74% year-on-year growth, under budget and on target." },
     ],
   },
@@ -1259,10 +1266,11 @@ const ALL_CASES: CaseStudy[] = [
       "A year-long paid media launch across Meta, Google and Amazon, run from a live dashboard. Awareness and lead gen launched together in May. Two audiences tested side by side: Urban Trendsetters and Whisky Connoisseurs. Every month we tested the story, from How We Farm films to Regenerative Farming carousels, and fed weekly insight back into the creative. Bold statics with a clear offer beat video for sign-ups.",
     services: ["Strategy", "Media", "Customer intelligence"],
     // Box: SOW 1452161884360; 5,610 leads at £0.81 CPL (= $1.02 at ~1.26) 1631856923033; 1.4M impressions in 11 days 1550180379802.
+    // Box: Lead Gen Forecast 1448990716587 (May forecast 195 leads conservative, 1,000 stretch; Food & Drink benchmark CPL $12.91); 5,610 leads at GBP 0.81 (= $1.02 at ~1.26) 1631856923033; 1.4M impressions in 11 days 1550180379802.
     metrics: [
       { value: "5,610", label: "Leads from the launch lead gen campaign" },
-      { value: "1.4M", label: "Impressions in the first 11 days" },
-      { value: "$1.02", label: "Cost per lead, launch month" },
+      { value: "28x", label: "The conservative lead forecast" },
+      { value: "$1.02", label: "Cost per lead, 92% below the category benchmark" },
     ],
     deliverables: [
       "Paid media strategy, channel plan and KPI forecast",
@@ -1281,14 +1289,14 @@ const ALL_CASES: CaseStudy[] = [
     secondaryImageSrc: "/images/work/fielden/fielden-ad-movement.jpg",
     insight: "Bold statics with a clear offer beat video for sign-ups.",
     results: {
-      title: "A direct community, built from almost nothing.",
+      title: "Twenty-eight times the forecast.",
       body:
-        "The launch went live in May. In the first 11 days the campaigns delivered 1.4 million impressions at a $0.98 CPM against a $1.89 forecast, and lead gen ran at about a third of its forecast cost per lead. By the end of the month, 5,610 people had signed up at $1.02 each. Over the summer, How We Farm films drove link click-through rates above 3%, and Regenerative Farming carousels passed a million impressions.",
+        "The plan forecast 195 sign-ups in the launch month on a conservative read, and 1,000 at a stretch. The campaign delivered 5,610, at $1.02 a lead against a category benchmark of $12.91. In the first 11 days it served 1.4 million impressions at a $0.98 CPM, half the $1.89 forecast. Over the summer, How We Farm films drove link click-through above 3%, and Regenerative Farming carousels passed a million impressions.",
       points: [
+        { value: "5.6x", label: "The stretch forecast" },
+        { value: "1.4M", label: "Impressions in the first 11 days" },
         { value: "$0.98", label: "CPM in launch week, against a $1.89 forecast" },
         { value: "3.25%", label: "Link click-through on How We Farm films" },
-        { value: "1.02M", label: "Impressions on Regenerative Farming carousels" },
-        { value: "2", label: "Audiences tested: Urban Trendsetters, Whisky Connoisseurs" },
       ],
     },
     // Our launch lead gen test, Movement vs Revolution (Box folder 279926619697).
