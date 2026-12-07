@@ -35,6 +35,10 @@ export const TONES = {
   paperGold: { bg: "#ECE9E2", ink: "#7A5A00" },
   // Shandy Shack mint with coral-brick ink.
   mintCoral: { bg: "#9FD3C7", ink: "#7A2318" },
+  // ComplyAdvantage yellow with carbon ink.
+  goldCarbon: { bg: "#F5D33D", ink: "#16130A" },
+  // Moments of Space blush with plum ink.
+  blushPlum: { bg: "#F4DCD6", ink: "#4E2346" },
 } satisfies Record<string, Tone>
 
 export type ToneName = keyof typeof TONES

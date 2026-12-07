@@ -700,19 +700,19 @@ const ALL_CASES: CaseStudy[] = [
     client: "Motive Partners",
     sector: "Private equity · Financial technology",
     year: "2019-2022",
-    title: "One partner for a fintech investor’s whole story.",
+    title: "One partnership behind a fintech investor’s whole story.",
     lead:
-      "Research reports, films, website and careers for a specialist fintech investment firm.",
+      "Three years as Motive Partners’ creative and digital team, from research to recruitment.",
     challenge:
-      "Motive Partners invests in and builds financial technology companies. Its thinking lived in decks and long reports. Its website no longer matched the business it had become. It needed one creative and digital partner who could turn research into publications, explain new ventures on film, and rebuild the front door on a modern stack.",
+      "Motive Partners invests in and builds financial technology companies. Its thinking lived in decks and long reports. Its website no longer matched the business it had become. It did not want a roster of agencies. It wanted one team that could carry the whole story, from research to film to the front door.",
     approach:
-      "We started with Motive Labs research, designing the reports that carried the firm’s thinking on banking, payments and insurance. Then film: an intro for Motive Create and an AGM video. Then the website, a five-phase, 16-week build from moodboard to migration, with keyword analysis, SEO across every page and an SEM plan. Careers and a newsletter followed.",
+      "It ran as one partnership, not a string of jobs. We designed the Motive Labs research reports on banking, payments and insurance. We made the Motive Create intro film and the AGM video. We rebuilt the website in a five-phase, 16-week programme from moodboard to migration, with SEO across every page and an SEM plan. Careers and a newsletter followed. One team, one voice, every touchpoint.",
     services: ["Strategy", "Creative", "Technology", "SEO"],
     // Box: website SOW 904797935277 (5 phases, 16 weeks); report layouts 711398330340, 711397744498; Motive Create film 861272687305; careers SOW 958379182665; 2019 (711400934381) to Nov 2022 (1072716044190). Dashboards unconfirmed: not counted.
     metrics: [
-      { value: "16 weeks", label: "Website and SEO, moodboard to migration" },
-      { value: "6", label: "Workstreams, from research to recruitment" },
-      { value: "3+ years", label: "As Motive’s creative and digital partner" },
+      { value: "3+ years", label: "One partnership, research to recruitment" },
+      { value: "6", label: "Workstreams run by one team" },
+      { value: "16 weeks", label: "Website rebuild, moodboard to migration" },
     ],
     deliverables: [
       "Motive Labs research report design: banking, payments and insurance",
@@ -738,11 +738,11 @@ const ALL_CASES: CaseStudy[] = [
     year: "2020-2023",
     title: "Retail media for a challenger beer, before SHS bought it.",
     lead:
-      "Brand exploration, social training and retail media for the mid-strength beer SHS Drinks went on to buy.",
+      "Digital activation concepts and retail media for the mid-strength beer SHS Drinks went on to buy.",
     challenge:
       "A young mid-strength beer brand up against the big lagers. It needed a look that stood out on shelf, a voice for social, and a way to win the moment people actually shop. Sainsbury’s search did not even show the brand for the word shandy.",
     approach:
-      "We explored the identity, labels and packaging. We trained the team on TikTok. Then we used the brand as a test bed for Sainsbury’s retail media through Nectar360: search, cross-sell, below-grid and checkout placements, run side by side. We fixed the search gap so Shandy Shack showed for shandy, found which flavours converted, and wrote the playbook on where retail media pays.",
+      "As part of an innovation project, we developed digital activation concepts for the brand: identity, labels and packaging built to work on screen as hard as on shelf. We trained the team on TikTok. Then we used the brand as a test bed for Sainsbury’s retail media through Nectar360, running search, cross-sell, below-grid and checkout placements side by side. We fixed the search gap so Shandy Shack showed for shandy, found which flavours converted, and wrote the playbook on where retail media pays.",
     services: ["Creative", "Media", "Customer intelligence"],
     // Acquisition by SHS Drinks announced 5 Dec 2024, terms undisclosed (just-drinks.com, foodmanufacture.co.uk, thegrocer.co.uk). We don't claim we caused it. Box 1351604814425: 819,763 impressions, record daily sales via Check Out Before You Go. Identity work 2020 was exploration (Box 711753376908).
     metrics: [
@@ -751,7 +751,8 @@ const ALL_CASES: CaseStudy[] = [
       { value: "Record", label: "Daily sales via the Nectar360 checkout placement" },
     ],
     deliverables: [
-      "Identity, label and packaging exploration",
+      "Digital activation concepts as part of an innovation project",
+      "Identity, label and packaging concepts",
       "TikTok best-practice training for the team",
       "Sainsbury’s retail media test across six placements",
       "Search-term fix so the brand ranked for shandy",
@@ -765,6 +766,81 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/shandy-shack/shandy-label.jpg",
     imagePosition: "center",
     secondaryImageSrc: "/images/work/shandy-shack/shandy-shirt.jpg",
+  },
+  {
+    slug: "complyadvantage",
+    industry: "Technology & finance",
+    client: "ComplyAdvantage",
+    sector: "Regtech · Fraud and AML",
+    year: "2021",
+    title: "The front door for a Goldman-backed fincrime fighter.",
+    lead:
+      "Website redesign and migration for an AI fraud and AML platform, as Goldman Sachs came on board.",
+    challenge:
+      "ComplyAdvantage sells AI that spots financial crime. Ontario Teachers’ had just led a $50M Series C, and Goldman Sachs was adding $20M more. The website had to look the part for the banks and fintechs it was winning, beat established players for US buyers, and move to a new build without losing hard-won search rankings.",
+    approach:
+      "We started with stakeholder interviews and a US competitor analysis. Then annotated wireframes, a homepage built around one clear claim, and design rounds through to sign-off. Content analytics went in with Parse.ly. A dedicated SEO plan protected rankings through the migration. After launch we kept shipping: product pages like ComplyData and motion for product filters.",
+    services: ["Strategy", "Creative", "Technology", "SEO"],
+    // Client context, not our results: $50M Series C led by Ontario Teachers' (TechCrunch, Jul 2020), $20M extension from Goldman Sachs Asset
+    // Management, 20 May 2021 (Yahoo Finance, IBS Intelligence), 3,000+ enterprises in 75 countries (ComplyAdvantage, self-reported).
+    // Our work, Box: proposal 814143674371 (24 May 2021), interviews 825780106178 / 825774779442 / 825776112696, SEO plan 878042673159.
+    metrics: [
+      { value: "$70M", label: "Series C, topped up by Goldman Sachs as our brief landed" },
+      { value: "3,000+", label: "Firms in 75 countries on the platform today" },
+      { value: "3", label: "Stakeholder interviews before a pixel" },
+    ],
+    deliverables: [
+      "Stakeholder interviews and US competitor analysis",
+      "Annotated wireframes and homepage blueprint",
+      "Website design through to final sign-off",
+      "SEO migration plan to protect rankings",
+      "Parse.ly content analytics integration",
+      "Post-launch product pages and motion",
+    ],
+    tools: ["Strategy", "Creative", "Technology", "SEO"],
+    featured: false,
+    accent: "amber",
+    primitive: "spire",
+    slideLayout: "split",
+    imageSrc: "/images/work/complyadvantage/comply-thumbnail.jpg",
+    imagePosition: "center",
+    secondaryImageSrc: "/images/work/complyadvantage/comply-homepage.jpg",
+  },
+  {
+    slug: "moments-of-space",
+    industry: "Technology & finance",
+    client: "Moments of Space",
+    sector: "Wellness tech · App launch",
+    year: "2024",
+    title: "One dashboard for Gwyneth Paltrow’s meditation app launch.",
+    lead:
+      "Launch analytics across five ad platforms for the eyes-open meditation app Gwyneth Paltrow co-owns.",
+    challenge:
+      "Moments of Space was relaunching as an eyes-open meditation app, with Gwyneth Paltrow joining as co-owner. The launch would run across five ad platforms at once. The team needed one view of what was driving downloads, and a clear read on where to put the next dollar.",
+    approach:
+      "We built a single launch dashboard in Looker Studio that pulls Meta, Google Ads, TikTok, Apple Search Ads and Google Play into one view, with app downloads as the north star. Then we wrote an actionable insight report on what each channel was delivering and what to do next.",
+    services: ["Customer intelligence", "Technology"],
+    // Box: invoice 2171389972771 (Dashboard Development and Actionable Insight Report), dashboard spec 1488195681408. Paltrow co-owner, launch 13 Mar 2024: PR Newswire.
+    // No download figures are public or in Box: none claimed. App Store screenshots are the client's product, used as the visual.
+    metrics: [
+      { value: "5", label: "Ad platforms in one launch dashboard" },
+      { value: "1", label: "North star: app downloads" },
+      { value: "1", label: "Actionable insight report for the launch team" },
+    ],
+    deliverables: [
+      "Launch dashboard spec and build in Looker Studio",
+      "Meta, Google Ads, TikTok, Apple Search Ads and Google Play in one view",
+      "Download-led KPI framework",
+      "Actionable insight report",
+    ],
+    tools: ["Customer intelligence"],
+    featured: false,
+    accent: "rose",
+    primitive: "orb",
+    slideLayout: "split",
+    imageSrc: "/images/work/moments-of-space/mos-paths.jpg",
+    imagePosition: "center 20%",
+    secondaryImageSrc: "/images/work/moments-of-space/mos-walking-mode.jpg",
   },
   {
     slug: "yazoo",

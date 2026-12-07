@@ -19,6 +19,8 @@ const CASE_TONE_NAMES: Record<string, ToneName> = {
   prosapient: "midnightCyan",
   "motive-partners": "paperGold",
   "shandy-shack": "mintCoral",
+  complyadvantage: "goldCarbon",
+  "moments-of-space": "blushPlum",
 }
 
 const SERVICE_TONE_NAMES: Record<string, ToneName> = {
