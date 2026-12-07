@@ -110,7 +110,9 @@ Prestige shops like Huge, R/GA, Instrument and Code and Theory mostly don't rank
 
 - **GA4:** account "Two Point Technologies", property "2pt.ai", web stream `https://www.2pt.ai`, measurement ID `G-R0KGMZYY56`. Time zone New York, currency USD. Optional data sharing with Google is off.
 - **Search Console:** URL-prefix property `https://www.2pt.ai/`, verified by HTML meta tag.
-- **Bing Webmaster Tools:** import the site from Search Console. No tag is needed.
+- **Bing Webmaster Tools:** `www.2pt.ai` imported from Search Console with its sitemap, under sam@twopointtechnologies.com. No tag was needed.
+- **Who owns what:** sam@twopointtechnologies.com is an Owner of the Search Console property and an Administrator of the GA4 account. samjgormley@gmail.com created both and is still the verified owner.
+- **Search Console is linked to GA4,** so search queries show up in Analytics.
 
 The GA4 ID and the Search Console token are public by design, since they ship in every page. They live in code (`components/seo/analytics.tsx` and `app/layout.tsx`). The env vars `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` override them if they're ever needed.
 
