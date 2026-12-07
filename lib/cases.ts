@@ -1679,7 +1679,15 @@ const ALL_CASES: CaseStudy[] = [
 export const CASES: CaseStudy[] = ALL_CASES.filter((c) => c.enabled !== false)
 export const CASES_BY_SLUG = new Map(CASES.map((c) => [c.slug, c]))
 // Homepage order. Cases not yet in the list are skipped.
-const FEATURED_ORDER = ["yamaha", "moments-of-space", "pedigree", "harken-sweets", "accenture"]
+const FEATURED_ORDER = ["yamaha", "pedigree", "harken-sweets", "accenture"]
+
+/** The case shown full width at the top of /work, ahead of the grid. */
+export const WORK_SPOTLIGHT = {
+  slug: "moments-of-space",
+  image: "/images/work/moments-of-space/mos-gwyneth-shoot.jpg",
+  imagePosition: "center 28%",
+  validator: "Co-owned by Gwyneth Paltrow",
+}
 export const FEATURED_CASES = FEATURED_ORDER.map((slug) => CASES.find((c) => c.slug === slug)).filter(
   (c): c is CaseStudy => Boolean(c),
 )

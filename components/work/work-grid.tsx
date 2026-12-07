@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { INDUSTRIES, cardMetric, type CaseStudy, type Industry } from "@/lib/cases"
+import Image from "next/image"
+import { INDUSTRIES, WORK_SPOTLIGHT, cardMetric, type CaseStudy, type Industry } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 
@@ -38,7 +39,10 @@ export function WorkGrid({ cases }: { cases: CaseStudy[] }) {
     return m
   }, [cases])
 
-  const shown = filter === "All" ? cases : cases.filter((c) => c.industry === filter)
+  const filtered = filter === "All" ? cases : cases.filter((c) => c.industry === filter)
+  // The spotlight case leads full width whenever it's in the current filter.
+  const spotlight = filtered.find((c) => c.slug === WORK_SPOTLIGHT.slug)
+  const shown = spotlight ? filtered.filter((c) => c !== spotlight) : filtered
   const gridRef = useRef<HTMLDivElement>(null)
   useCardParallax(gridRef, filter)
   const options: Filter[] = ["All", ...INDUSTRIES.filter((i) => counts.get(i))]
@@ -76,8 +80,10 @@ export function WorkGrid({ cases }: { cases: CaseStudy[] }) {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {shown.length} {shown.length === 1 ? "case" : "cases"} shown
+        {filtered.length} {filtered.length === 1 ? "case" : "cases"} shown
       </p>
+
+      {spotlight ? <SpotlightPanel key={`spot-${filter}`} case={spotlight} /> : null}
 
       {/* With an odd count, the last card spans both tablet columns so no row is ragged. */}
       <div ref={gridRef} key={filter} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 min-[1920px]:gap-8 animate-[fadeIn_0.5s_ease-out]">
@@ -122,6 +128,72 @@ function useCardParallax(ref: React.RefObject<HTMLDivElement | null>, key: strin
       window.removeEventListener("resize", onScroll)
     }
   }, [ref, key])
+}
+
+/** Full-width featured card. The face does the validating; the copy stays short. */
+function SpotlightPanel({ case: c }: { case: CaseStudy }) {
+  const tone = caseTone(c.slug)
+  const metrics = c.metrics.slice(0, 3)
+  return (
+    <Link
+      href={`/work/${c.slug}`}
+      aria-label={`Open the ${c.client} case study`}
+      className="group mb-5 md:mb-6 min-[1920px]:mb-8 grid grid-cols-1 lg:grid-cols-12 overflow-hidden border border-[var(--2pt-black)]/10 bg-[var(--2pt-white)] transition-transform duration-500 ease-out hover:-translate-y-1 motion-reduce:transition-none animate-[fadeIn_0.5s_ease-out]"
+    >
+      <div className="relative lg:col-span-7 aspect-[4/3] md:aspect-[16/9] lg:aspect-auto lg:min-h-[560px] overflow-hidden bg-[var(--2pt-black)]">
+        <div className="absolute inset-0 case-ken-burns">
+          <Image
+            src={WORK_SPOTLIGHT.image}
+            alt={`${WORK_SPOTLIGHT.validator.replace("Co-owned by ", "")} for ${c.client}`}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            quality={88}
+            className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+            style={{ objectPosition: WORK_SPOTLIGHT.imagePosition }}
+          />
+        </div>
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+        <span className="absolute top-5 left-5 md:top-6 md:left-6 inline-flex items-center gap-2 px-3 py-1.5 text-[10px] font-mono tracking-[0.25em] uppercase" style={{ backgroundColor: tone.bg, color: tone.ink }}>
+          Featured case
+        </span>
+        <p className="absolute bottom-5 left-5 md:bottom-7 md:left-7 text-white text-[13px] md:text-[15px] font-medium tracking-[-0.01em]">
+          {WORK_SPOTLIGHT.validator}
+        </p>
+      </div>
+
+      <div className="lg:col-span-5 flex flex-col p-6 md:p-10 min-[1920px]:p-12">
+        <p className="flex items-center gap-2.5 text-[10px] font-mono tracking-[0.28em] uppercase text-[var(--2pt-black)]/50">
+          <span aria-hidden className="w-2 h-2" style={{ backgroundColor: tone.bg }} />
+          {c.sector}
+        </p>
+        <h3 className="mt-6 font-semibold tracking-[-0.035em] leading-[0.98] text-[var(--2pt-black)]" style={{ fontSize: "clamp(36px, 4vw, 64px)" }}>
+          {c.client}
+        </h3>
+        <p className="mt-4 text-[17px] md:text-[20px] leading-[1.35] tracking-[-0.01em] text-[var(--2pt-black)]/70 [text-wrap:balance]">
+          {c.title}
+        </p>
+
+        <dl className="mt-auto pt-10 grid grid-cols-3 gap-4 md:gap-6 border-t border-[var(--2pt-black)]/10">
+          {metrics.map((m) => (
+            <div key={m.label} className="pt-6">
+              <dt className="sr-only">{m.label}</dt>
+              <dd className="text-[22px] md:text-[30px] font-medium tracking-[-0.03em] leading-none tabular-nums text-[var(--2pt-black)] whitespace-nowrap">
+                {m.value}
+              </dd>
+              <p aria-hidden className="mt-2 text-[9px] md:text-[10px] font-mono tracking-[0.16em] uppercase leading-[1.4] text-[var(--2pt-black)]/50">
+                {m.label}
+              </p>
+            </div>
+          ))}
+        </dl>
+
+        <span aria-hidden className="mt-8 inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/50 group-hover:text-[var(--2pt-black)] transition-[color,transform] duration-500 group-hover:translate-x-1">
+          Read the case →
+        </span>
+      </div>
+    </Link>
+  )
 }
 
 function CasePanel({ case: c, feature = false }: { case: CaseStudy; feature?: boolean }) {
