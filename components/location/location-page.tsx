@@ -2,15 +2,14 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
-import { CaseVisual } from "@/components/work/case-visual"
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld"
-import { cardMetric, getCase, INDUSTRIES, CASES, type CaseStudy } from "@/lib/cases"
+import { INDUSTRIES, CASES } from "@/lib/cases"
+import { CaseList, FaqList, PAGE_UPDATED, SectionHead, eyebrow, faqSchema, heading as h2 } from "@/components/location/blocks"
 import { serviceTone } from "@/lib/work-tones"
 import { SITE_URL, ORG_NAME } from "@/lib/site"
 import type { Location } from "@/lib/locations"
+import { TOPICS } from "@/lib/topics"
 
-/** Bump when the page content changes. Shown on the page and in schema. */
-export const LOCATION_UPDATED = { iso: "2026-12-07", label: "December 2026" }
 
 const STAGES = [
   { name: "Discover", when: "Weeks 1 to 2", line: "We audit the function, the stack and the market until the real picture is clear." },
@@ -50,12 +49,9 @@ export function locationMetadata(loc: Location): Metadata {
   }
 }
 
-const eyebrow = "text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/50"
-const h2 = "font-semibold tracking-[-0.035em] leading-[0.98] text-[var(--2pt-black)] [text-wrap:balance]"
 
 export function LocationPage({ loc }: { loc: Location }) {
   const url = `${SITE_URL}/${loc.slug}`
-  const cases = loc.caseSlugs.map(getCase).filter(Boolean) as CaseStudy[]
   const byIndustry = INDUSTRIES.map((ind) => ({
     name: ind,
     cases: CASES.filter((c) => c.industry === ind).slice(0, 4),
@@ -73,7 +69,7 @@ export function LocationPage({ loc }: { loc: Location }) {
             url,
             name: loc.title,
             description: loc.description,
-            dateModified: LOCATION_UPDATED.iso,
+            dateModified: PAGE_UPDATED.iso,
             about: { "@id": `${SITE_URL}#${loc.officeId}` },
             isPartOf: { "@id": `${SITE_URL}#website` },
           },
@@ -96,15 +92,7 @@ export function LocationPage({ loc }: { loc: Location }) {
             hasMap: loc.mapsUrl,
             knowsAbout: loc.offer.map((o) => o.name),
           },
-          {
-            "@type": "FAQPage",
-            "@id": `${url}#faq`,
-            mainEntity: loc.faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          },
+          faqSchema(`${url}#faq`, loc.faqs),
           breadcrumbs([["Home", "/"], [loc.city, `/${loc.slug}`]]),
         ]}
       />
@@ -140,10 +128,7 @@ export function LocationPage({ loc }: { loc: Location }) {
 
           {/* What we do */}
           <section className="border-t border-[var(--2pt-black)]/12 pt-14 md:pt-20 pb-20 md:pb-28">
-            <p className={`${eyebrow} mb-5`}>What we do in {loc.short}</p>
-            <h2 className={`${h2} mb-12 md:mb-16 max-w-[900px]`} style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}>
-              Five disciplines, run by one team.
-            </h2>
+            <SectionHead kicker={`What we do in ${loc.short}`} title={`Five disciplines, run by one team.`} />
             <ul className="divide-y divide-[var(--2pt-black)]/10 border-y border-[var(--2pt-black)]/10">
               {loc.offer.map((o) => (
                 <li key={o.service}>
@@ -167,46 +152,29 @@ export function LocationPage({ loc }: { loc: Location }) {
             </ul>
           </section>
 
+          {/* Specialisms */}
+          <nav aria-label="Specialisms" className="-mt-8 md:-mt-12 pb-20 md:pb-28 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <span className={eyebrow}>Specialisms</span>
+            {TOPICS.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/${t.slug}`}
+                className="text-[13px] md:text-[14px] border border-[var(--2pt-black)]/15 px-3.5 py-2 hover:bg-[var(--2pt-black)] hover:text-[var(--2pt-white)] transition-colors duration-300"
+              >
+                {t.name}
+              </Link>
+            ))}
+          </nav>
+
           {/* Selected work */}
           <section className="pb-20 md:pb-28">
-            <p className={`${eyebrow} mb-5`}>Selected work</p>
-            <h2 className={`${h2} mb-12 md:mb-16 max-w-[900px]`} style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}>
-              Results for brands you know.
-            </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-[var(--2pt-black)]/10">
-              {cases.map((c) => {
-                const m = cardMetric(c)
-                return (
-                  <li key={c.slug} className="border-b border-[var(--2pt-black)]/10">
-                    <Link
-                      href={`/work/${c.slug}`}
-                      className="group grid grid-cols-[72px_1fr] md:grid-cols-[96px_1fr] gap-5 md:gap-7 items-center py-6"
-                    >
-                      <CaseVisual src={c.imageSrc} alt={c.client} slug={c.slug} variant="thumb" position={c.imagePosition} sizes="96px" />
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/45 mb-1.5">{c.client}</p>
-                        <p className="text-[17px] md:text-[19px] font-medium tracking-[-0.015em] leading-[1.25] group-hover:underline underline-offset-4 decoration-1 [text-wrap:balance]">
-                          {c.title}
-                        </p>
-                        {m ? (
-                          <p className="mt-2 text-[13px] text-[var(--2pt-black)]/60">
-                            <span className="font-semibold text-[var(--2pt-black)]">{m.value}</span> {m.label.toLowerCase()}
-                          </p>
-                        ) : null}
-                      </div>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
+            <SectionHead kicker={`Selected work`} title={`Results for brands you know.`} />
+            <CaseList slugs={loc.caseSlugs} />
           </section>
 
           {/* Why a studio */}
           <section className="border-t border-[var(--2pt-black)]/12 pt-14 md:pt-20 pb-20 md:pb-28">
-            <p className={`${eyebrow} mb-5`}>Why brands choose 2PT</p>
-            <h2 className={`${h2} mb-12 md:mb-16 max-w-[1000px]`} style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}>
-              Not a traditional {loc.city} agency.
-            </h2>
+            <SectionHead kicker={`Why brands choose 2PT`} title={`Not a traditional ${loc.city} agency.`} wide />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
               {PRINCIPLES.map((p) => (
                 <div key={p.title} className="border-t border-[var(--2pt-black)]/15 pt-6">
@@ -219,10 +187,7 @@ export function LocationPage({ loc }: { loc: Location }) {
 
           {/* Industries */}
           <section className="border-t border-[var(--2pt-black)]/12 pt-14 md:pt-20 pb-20 md:pb-28">
-            <p className={`${eyebrow} mb-5`}>Industries</p>
-            <h2 className={`${h2} mb-12 md:mb-16 max-w-[900px]`} style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}>
-              Where we do our best work.
-            </h2>
+            <SectionHead kicker={`Industries`} title={`Where we do our best work.`} />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
               {byIndustry.map((ind) => (
                 <div key={ind.name} className="border-t border-[var(--2pt-black)]/15 pt-6">
@@ -243,10 +208,7 @@ export function LocationPage({ loc }: { loc: Location }) {
 
           {/* How we work */}
           <section className="border-t border-[var(--2pt-black)]/12 pt-14 md:pt-20 pb-20 md:pb-28">
-            <p className={`${eyebrow} mb-5`}>How we work</p>
-            <h2 className={`${h2} mb-12 md:mb-16 max-w-[900px]`} style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}>
-              Brief to in-market in about ten weeks.
-            </h2>
+            <SectionHead kicker={`How we work`} title={`Brief to in-market in about ten weeks.`} />
             <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
               {STAGES.map((s, i) => (
                 <li key={s.name} className="border-t border-[var(--2pt-black)]/15 pt-6">
@@ -293,20 +255,10 @@ export function LocationPage({ loc }: { loc: Location }) {
 
           {/* FAQ */}
           <section className="border-t border-[var(--2pt-black)]/12 pt-14 md:pt-20 pb-20 md:pb-28">
-            <p className={`${eyebrow} mb-5`}>Questions</p>
-            <h2 className={`${h2} mb-12 md:mb-16 max-w-[900px]`} style={{ fontSize: "clamp(32px, 4.4vw, 68px)" }}>
-              About 2PT in {loc.city}.
-            </h2>
-            <dl className="divide-y divide-[var(--2pt-black)]/10 border-y border-[var(--2pt-black)]/10">
-              {loc.faqs.map((f) => (
-                <div key={f.q} className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-10 py-7 md:py-9">
-                  <dt className="md:col-span-5 text-[18px] md:text-[21px] font-semibold tracking-[-0.015em] leading-[1.3]">{f.q}</dt>
-                  <dd className="md:col-span-7 text-[15px] md:text-[17px] leading-[1.6] text-[var(--2pt-black)]/72">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
+            <SectionHead kicker={`Questions`} title={`About 2PT in ${loc.city}.`} />
+            <FaqList faqs={loc.faqs} />
             <p className="mt-8 text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--2pt-black)]/40">
-              Updated <time dateTime={LOCATION_UPDATED.iso}>{LOCATION_UPDATED.label}</time> · More answers in the{" "}
+              Updated <time dateTime={PAGE_UPDATED.iso}>{PAGE_UPDATED.label}</time> · More answers in the{" "}
               <Link href="/faq" className="underline underline-offset-4 hover:text-[var(--2pt-black)]">FAQ</Link>
             </p>
           </section>

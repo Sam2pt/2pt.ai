@@ -150,13 +150,17 @@ These move rankings and AI answers more than anything on the page.
 7. **Wikidata entry and a complete LinkedIn page.** Don't write our own Wikipedia article.
 8. **Monthly AI prompt check.** Run about 20 prompts logged out, e.g. "best AI creative agency in New York" and "creative agency NYC for CPG brands". Use ChatGPT, Perplexity, Gemini, AI Overviews and Claude, and log who gets named and which sources they cite.
 
-## 7. Content to build next (dev and content)
+## 7. Content
 
-Only where we have case evidence, so none of these are thin doorway pages:
+**Shipped:** four topic pages, each built only on case proof, with Service and FAQPage schema. Each is linked from the city pages, the homepage footer and llms.txt.
 
-1. **Retail media agency** (Walmart Connect, Amazon, Sainsbury's Nectar360). Proof: Harken Sweets, Barker Beds, Shandy Shack.
-2. **AI creative agency and Claude partner.** Proof: the Claude Partner Network, Chedder, Lumen, Kyndryl.
-3. **CPG and food and drink marketing.** Proof: Mars Petcare, Fortnum & Mason, Yazoo, Extra, Fielden.
-4. **Paid social agency.** Proof: Fortnum & Mason, Barker Beds, Yazoo, Extra, Fielden.
-5. **"How to choose an AI creative agency in New York"**: a buyer's guide refreshed quarterly. We should say plainly that we wrote it.
-6. **FAQ and glossary rewritten answer-first.** The first sentence of each answer should stand on its own as a quotable answer.
+- `/retail-media-agency`: Walmart Connect, Amazon, Nectar360. Proof: Harken Sweets, Barker Beds, Shandy Shack.
+- `/ai-creative-agency`: Claude Partner Network, generative variant pipelines, creative scoring, Chedder and Lumen. Proof: Kyndryl, Moments of Space, Accenture, Yamaha.
+- `/cpg-marketing-agency`: food, drink and pet care. Proof: Fortnum & Mason, Pedigree, Extra, Yazoo, Fielden, Harken.
+- `/paid-social-agency`: Meta and TikTok. Proof: Fortnum & Mason, Barker Beds, Fielden, Extra, Yazoo, THIS.
+
+**Next:**
+
+1. **"How to choose an AI creative agency in New York"**: a buyer's guide refreshed quarterly. We should say plainly that we wrote it.
+2. **FAQ and glossary rewritten answer-first.** The first sentence of each answer should stand on its own as a quotable answer.
+3. **When a city page or topic page changes,** bump `PAGE_UPDATED` in `components/location/blocks.tsx` so the visible "updated" date stays fresh.

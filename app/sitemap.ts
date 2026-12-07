@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { CASES } from "@/lib/cases"
 import { SERVICES } from "@/lib/services"
+import { TOPICS } from "@/lib/topics"
 import { SITE_URL } from "@/lib/site"
 
 
@@ -10,6 +11,7 @@ import { SITE_URL } from "@/lib/site"
  * Routes:
  *  • /                     — homepage
  *  • /new-york, /london    — city landing pages
+ *  • /retail-media-agency etc. — topic landing pages (lib/topics.ts)
  *  • /work                 — case index
  *  • /work/[slug]          — individual case pages
  *  • /services             — service hub
@@ -32,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/insights`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/faq`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
+    ...TOPICS.map((t) => ({
+      url: `${SITE_URL}/${t.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     ...CASES.map((c) => ({
       url: `${SITE_URL}/work/${c.slug}`,
       lastModified: now,
