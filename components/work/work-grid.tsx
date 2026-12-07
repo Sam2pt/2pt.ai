@@ -176,7 +176,7 @@ function SpotlightPanel({ case: c, spot, reverse }: { case: CaseStudy; spot: Wor
           {c.client}
         </h3>
         <p className="mt-4 text-[17px] md:text-[20px] leading-[1.35] tracking-[-0.01em] text-[var(--2pt-black)]/70 [text-wrap:balance]">
-          {c.title}
+          {spot.headline ?? c.title}
         </p>
 
         {/* One hero number, two supporting ones */}

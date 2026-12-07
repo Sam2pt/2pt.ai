@@ -4,7 +4,7 @@ import { CaseVisual } from "@/components/work/case-visual"
 import { caseTone } from "@/lib/work-tones"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
-import { FEATURED_CASES, cardMetric, type CaseStudy } from "@/lib/cases"
+import { CASES, FEATURED_CASES, cardMetric, type CaseStudy } from "@/lib/cases"
 
 /**
  * EditorialCases — case presentation as editorial spreads.
@@ -43,9 +43,11 @@ export function EditorialCases() {
           </div>
           <Link
             href="/work"
-            className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/60 hover:text-[var(--2pt-black)] transition-colors duration-500 border-b border-[var(--2pt-black)]/20 hover:border-[var(--2pt-black)] pb-1"
+            className="group shrink-0 inline-flex items-center gap-3 h-11 md:h-12 px-5 md:px-6 bg-[var(--2pt-black)] text-white text-[11px] md:text-[12px] font-mono tracking-[0.2em] uppercase hover:bg-[#2433E0] transition-colors duration-500"
           >
-            All work →
+            <span className="hidden sm:inline">See all {CASES.length} case studies</span>
+            <span className="sm:hidden">All {CASES.length} cases</span>
+            <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">→</span>
           </Link>
         </header>
 
@@ -55,6 +57,30 @@ export function EditorialCases() {
             <Spread key={c.slug} case={c} index={i + 1} reverse={i % 2 === 1} />
           ))}
         </div>
+
+        {/* Closing prompt: the four above are a sample, not the set */}
+        <Link
+          href="/work"
+          className="group mt-16 md:mt-24 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10 border-y border-[var(--2pt-black)]/12 py-10 md:py-14 hover:bg-[var(--2pt-white)] transition-colors duration-500"
+        >
+          <div>
+            <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/50 mb-4">
+              {FEATURED_CASES.length} of {CASES.length} shown
+            </p>
+            <p className="font-semibold tracking-[-0.035em] leading-[0.98] text-[var(--2pt-black)] [text-wrap:balance]" style={{ fontSize: "clamp(32px, 4.6vw, 72px)" }}>
+              See all {CASES.length} case studies.
+            </p>
+            <p className="mt-3 text-[15px] md:text-[17px] text-[var(--2pt-black)]/60">
+              Mars Petcare, Accenture, Kyndryl, Fortnum &amp; Mason, Clifford Chance and more.
+            </p>
+          </div>
+          <span
+            aria-hidden
+            className="shrink-0 inline-flex items-center justify-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-[var(--2pt-black)] text-white text-[24px] md:text-[32px] transition-all duration-500 group-hover:bg-[#2433E0] group-hover:translate-x-2"
+          >
+            →
+          </span>
+        </Link>
       </div>
     </section>
   )

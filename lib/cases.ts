@@ -1688,6 +1688,8 @@ export type WorkSpotlight = {
   imagePosition: string
   alt: string
   validator: string
+  /** Optional line under the client name, when the case title would repeat the hero number. */
+  headline?: string
   /** Optional override for the card's numbers. The first one is shown large. Defaults to the case metrics. */
   metrics?: { value: string; label: string }[]
 }
@@ -1711,6 +1713,19 @@ export const WORK_SPOTLIGHTS: WorkSpotlight[] = [
       { value: "4+ years", label: "As the firm’s digital partner, from first site to handover" },
       { value: "$1.9B", label: "Assets under management at the firm" },
       { value: "14", label: "Podcast episodes launched" },
+    ],
+  },
+  {
+    slug: "yamaha",
+    image: "/images/work/yamaha/yamaha-saxophone.jpg",
+    imagePosition: "center",
+    alt: "Yamaha saxophone",
+    validator: "Global social for Yamaha Music, 16 markets",
+    headline: "Always on for Yamaha Music, from launch campaigns to the online school.",
+    metrics: [
+      { value: "96.2M", label: "Impressions in one campaign month, across 18 markets" },
+      { value: "64.2M", label: "People reached that month" },
+      { value: "11.4M", label: "YouTube views at a quarter of a cent each" },
     ],
   },
 ]
