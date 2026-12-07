@@ -4,7 +4,7 @@ import { CaseVisual } from "@/components/work/case-visual"
 import { caseTone } from "@/lib/work-tones"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
-import { FEATURED_CASES, type CaseStudy } from "@/lib/cases"
+import { FEATURED_CASES, cardMetric, type CaseStudy } from "@/lib/cases"
 
 /**
  * EditorialCases — case presentation as editorial spreads.
@@ -69,7 +69,7 @@ function Spread({
   index: number
   reverse: boolean
 }) {
-  const metric = c.metrics[0]
+  const metric = cardMetric(c)
   const tone = caseTone(c.slug)
   const ref = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)

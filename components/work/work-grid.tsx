@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
-import { INDUSTRIES, type CaseStudy, type Industry } from "@/lib/cases"
+import { INDUSTRIES, cardMetric, type CaseStudy, type Industry } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 
@@ -88,7 +88,7 @@ export function WorkGrid({ cases }: { cases: CaseStudy[] }) {
 }
 
 function CasePanel({ case: c, feature = false }: { case: CaseStudy; feature?: boolean }) {
-  const heroMetric = c.metrics[0]
+  const heroMetric = cardMetric(c)
   const tone = caseTone(c.slug)
   return (
     <Link

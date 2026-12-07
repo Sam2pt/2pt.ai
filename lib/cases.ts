@@ -130,7 +130,7 @@ const ALL_CASES: CaseStudy[] = [
     // Box 710540238998. Fragmented assets across three properties:
     // Box 710540464401 (Branding Findings).
     challenge:
-      "Accenture acquired Investit in 2017, and with it a research portal used by over 600 paid members. The user base was strong but usage was infrequent. Mobile was hard to use. Notifications confused people. There was little content to bring members back. The portal had to meet the bar of the Accenture brand without making regular members relearn it.",
+      "Accenture bought Investit, a London research and benchmarking firm for asset managers, and relaunched it as Investment Management Business Insights. With it came a research portal used by over 600 paid members. The user base was strong but usage was infrequent. Mobile was hard to use. Notifications confused people. There was little content to bring members back. The portal had to meet the bar of the Accenture brand without making regular members relearn it.",
     // Workshops, stripping non-essentials, discovery/search/taxonomy first,
     // then visual design to Accenture guidelines, multi-platform delivery:
     // Box 710540238998. WordPress build: Box 710540464401 ("portal.investit.com
@@ -266,9 +266,9 @@ const ALL_CASES: CaseStudy[] = [
     client: "Yamaha Music",
     sector: "Music · Global always-on and launch",
     year: "2022-2026",
-    title: "Always on for Yamaha Music, across 16 markets.",
+    title: "96 million impressions in a month for Yamaha Music.",
     lead:
-      "Global social, campaigns and the launch of Yamaha Music School Online.",
+      "Always-on global social across 16 markets, big campaign moments and the launch of Yamaha Music School Online.",
     services: ["Strategy", "Creative", "Media", "SEO"],
     challenge:
       "Yamaha Music talks to musicians in dozens of countries from one global account. Content had to travel across languages and cultures. Budget had to work in markets with very different costs. Then a trusted in-person school went online for the first time, in English and Japanese, and needed to be found from day one.",
@@ -353,10 +353,11 @@ const ALL_CASES: CaseStudy[] = [
     services: ["Customer intelligence", "Technology"],
     // Box: invoice 2171389972771 (Dashboard Development and Actionable Insight Report), dashboard spec 1488195681408. Paltrow co-owner, launch 13 Mar 2024: PR Newswire.
     // No download figures are public or in Box: none claimed. App Store screenshots are the client's product, used as the visual.
+    // Coverage confirmed: Guardian, Telegraph, TechRadar, Elle, InStyle, Grazia, The Drum (7+).
     // Paltrow co-owner with equity and a role in strategy: The Drum (3 Apr 2024); co-owner and global community director: The Guardian; launch 13 Mar 2024: PR Newswire.
     metrics: [
+      { value: "7+", label: "Titles covered the launch, from The Guardian to The Drum" },
       { value: "5", label: "Ad platforms read as one launch" },
-      { value: "5+", label: "Titles covered the launch, from The Guardian to The Drum" },
       { value: "1", label: "North star for every channel: app downloads" },
     ],
     deliverables: [
@@ -377,7 +378,7 @@ const ALL_CASES: CaseStudy[] = [
     results: {
       title: "Every channel, one number.",
       body:
-        "The launch landed with Gwyneth Paltrow front and centre, and coverage from The Guardian and The Drum to TechRadar and Grazia. Behind it, every platform reported into one view, so the team could see which channels and which creative were turning that attention into downloads, and act on it.",
+        "The launch landed with Gwyneth Paltrow front and centre, and coverage from The Guardian, The Telegraph and The Drum to TechRadar, Elle, InStyle and Grazia. Behind it, every platform reported into one view, so the team could see which channels and which creative were turning that attention into downloads, and act on it.",
       points: [
         { value: "3", label: "Creative routes read side by side: Open your eyes, Awareness of Sound, Any moment" },
       ],
@@ -409,10 +410,10 @@ const ALL_CASES: CaseStudy[] = [
     year: "2021-2023",
     title: "A $4.3M Christmas for Fortnum’s, sold in the feed.",
     lead:
-      "Full-funnel paid social for a 318-year-old brand, from Valentine’s to Christmas.",
+      "Full-funnel paid social for a brand more than 300 years old, from Valentine’s to Christmas.",
     services: ["Creative", "Media"],
     challenge:
-      "Fortnum’s owns Christmas. So does every other brand in December. The brand needed paid social that could stand up to the big festive campaigns, keep a 318-year-old voice intact and still sell hampers, advent calendars and crackers at volume. Every moment in the year, from Valentine’s to Christmas, had to pay its way.",
+      "Fortnum’s owns Christmas. So does every other brand in December. The brand needed paid social that could stand up to the big festive campaigns, keep a three-century-old voice intact and still sell hampers, advent calendars and crackers at volume. Every moment in the year, from Valentine’s to Christmas, had to pay its way.",
     approach:
       "One full-funnel Meta engine run across the Fortnum’s calendar. For Christmas, an advent calendar lead-gen campaign from August. Then Win Christmas and Makers of Merriment video, a free delivery push, and dynamic prospecting and retargeting through to New Year. Video won the attention. Retargeting closed the sale. For Valentine’s we cut upper-funnel spend by more than two thirds and purchases still rose, from 53 to 94. Reported every week.",
     // Box 1124899606230 (Christmas 2022 paid social report): £3.6m revenue on £296k spend (= $4.36M at the Dec 2022 rate of ~1.21, shown as $4.3M), retargeting ROAS 22.42, 9.6m reach 20 Oct to 31 Dec. Valentine's: Box 1174868009573.
@@ -618,14 +619,14 @@ const ALL_CASES: CaseStudy[] = [
     sector: "Dog food · Purpose partnership",
     // Box folder PET2503_Purpose Campaign_ Cesar x Trip Advisor (322083959183); exports May and June 2025.
     year: "2025",
-    title: "Selling a dog-friendly travel partnership in one film.",
+    title: "Telling Cesar and Tripadvisor’s dog-friendly travel story in one film.",
     lead:
-      "An engagement film for Cesar and Tripadvisor. One pet parent’s problem, solved on screen.",
+      "The engagement film for a Mars and Tripadvisor partnership. One pet parent’s problem, solved on screen.",
     // Box brief 1868969601358: convey the emotion behind the partnership; Cesar's purpose is a dog-friendly world;
     // show the user journey into the Tripadvisor hub; "pet friendly hotels" is the top pet parent search; brand goals
     // awareness and trust, engage young pet parents; 360 support plan as a helicopter view only.
     challenge:
-      "Cesar partnered with Tripadvisor to make travel easier for people with dogs. The brief was a film to win the room. Not a campaign walkthrough. It had to make people feel the problem, a pet parent leaving the dog behind, then show the fix. A quick look at the wider activation could follow, but only if it earned its place.",
+      "Cesar partnered with Tripadvisor to make travel easier for people with dogs. The gap was real. Almost three in four US Tripadvisor users own a pet, yet under 1% of US restaurants on the site were listed as pet-friendly. The brief was a film to win the room. Not a campaign walkthrough. It had to make people feel the problem, a pet parent leaving the dog behind, then show the fix. A quick look at the wider activation could follow, but only if it earned its place.",
     // Box script 1868970643144: six scenes. Problem, partnership, hub in action, 360 activation tiles
     // (CRM, in-store POS, influencers, PR, Amazon banners, website purpose tab), call to action, "Together is better".
     // Box 1876259687271 / 1877044432563 / 1877045432858 / 1876282376825: mobile hub walkthrough exports.
@@ -634,10 +635,13 @@ const ALL_CASES: CaseStudy[] = [
     services: ["Strategy", "Creative"],
     // Scope metrics. Script 1868970643144 (6 scenes); exports folder 323438325513 (V03 1880876687754, V04 1889171344425;
     // four hub walkthrough files).
+    // Partnership-level results, not ours alone: WARC, MMA Smarties North America Silver
+    // (https://www.warc.com/article/cesar-tripadvisor-promote-dog-friendly-travel-f181154ba8f64936b07ce8842b03a316).
+    // Context stats: Mars release 21 May 2024 (GWI 2023; 5,000 of 746,000 US restaurants pet-friendly).
     metrics: [
-      { value: "2", label: "Global brands in one story: Cesar and Tripadvisor" },
-      { value: "6", label: "Activation touchpoints in one film" },
-      { value: "1", label: "Pet parent journey, from goodbye to road trip" },
+      { value: "5M", label: "Pet parents reached by the partnership’s Tripadvisor hub" },
+      { value: "40k", label: "Trips planned through the hub" },
+      { value: "<1%", label: "Of US restaurants on Tripadvisor listed as pet-friendly" },
     ],
     deliverables: [
       "Script and scene-by-scene visual plan",
@@ -653,10 +657,14 @@ const ALL_CASES: CaseStudy[] = [
     // Box brief 1868969601358: "bringing the right emotions into the room".
     insight: "Lead with the dog left at home. The partnership sells itself after that.",
     results: {
-      title: "From a sad goodbye to a road trip.",
+      title: "A partnership that went on to win.",
       // No performance data in Box. Scope only. Exports: hub walkthrough 28 May 2025; V04 10 June 2025.
       body:
-        "The film follows the brief’s order. Problem first, then the fix, then a fast look at the wide activation. The hub walkthrough was made as a standalone mobile animation, so the partnership could show the product itself, not a slide about it. Final cut delivered in June.",
+        "The film follows the brief’s order. Problem first, then the fix, then a fast look at the wider activation. The hub walkthrough was made as a standalone mobile animation, so the partnership could show the product itself, not a slide about it. Final cut delivered in June. The partnership has since taken Silver at the MMA Smarties North America. Its reported results are below.",
+      points: [
+        { value: "14%", label: "Sales lift on a new product launched through Amazon" },
+        { value: "Silver", label: "MMA Smarties North America" },
+      ],
     },
     // Box 1868969601358 (brief), 1868970643144 (script), 1876259687271 (28 May), 1889171344425 (10 June).
     timeline: [
@@ -1197,7 +1205,7 @@ const ALL_CASES: CaseStudy[] = [
     client: "Barker Beds",
     sector: "DTC pet · Orthopedic dog beds",
     year: "2026",
-    title: "Growth without the compromise.",
+    title: "Taking a DTC dog bed brand from decline to 74% growth.",
     lead:
       "Ten-week rebuild of acquisition and retention for a DTC pet brand.",
     services: ["Strategy", "Media", "Creative", "Customer intelligence"],
@@ -1424,7 +1432,7 @@ const ALL_CASES: CaseStudy[] = [
     client: "proSapient",
     sector: "Expert networks · Private markets",
     year: "2026",
-    title: "A 90-second vision film for private markets, in 16 days.",
+    title: "An AI vision film for private markets, kickoff to final in 16 days.",
     lead:
       "An animated vision film that turns an AI roadmap into a story private equity buys.",
     challenge:
@@ -1640,4 +1648,18 @@ export function displayYear(year: string): string | null {
 
 export function getCase(slug: string): CaseStudy | undefined {
   return CASES_BY_SLUG.get(slug)
+}
+
+/**
+ * The metric to show on a case card. Skips a metric whose number is already
+ * in the title, so the card adds a second proof point instead of repeating it.
+ */
+export function cardMetric(c: CaseStudy): CaseStudy["metrics"][number] {
+  const title = c.title.replace(/,/g, "")
+  const repeated = (value: string) => {
+    const num = value.replace(/,/g, "").match(/\d+(\.\d+)?/)?.[0]
+    if (!num) return false
+    return title.includes(num) || title.includes(String(Math.trunc(Number(num))))
+  }
+  return c.metrics.find((m) => !repeated(m.value)) ?? c.metrics[0]
 }
