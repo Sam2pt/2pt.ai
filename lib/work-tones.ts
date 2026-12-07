@@ -17,7 +17,7 @@ const CASE_TONE_NAMES: Record<string, ToneName> = {
   accenture: "accentureViolet",
   fielden: "whiskyNight",
   prosapient: "midnightCyan",
-  "motive-partners": "paperGold",
+  "motive-partners": "navyGold",
   "shandy-shack": "mintCoral",
   complyadvantage: "goldCarbon",
   "moments-of-space": "blushPlum",

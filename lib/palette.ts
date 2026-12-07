@@ -33,6 +33,8 @@ export const TONES = {
   midnightCyan: { bg: "#071C2C", ink: "#59E1FF" },
   // Motive report grey with gold ink.
   paperGold: { bg: "#ECE9E2", ink: "#7A5A00" },
+  // Motive Labs report gold on deep navy.
+  navyGold: { bg: "#101828", ink: "#E8C547" },
   // Shandy Shack mint with coral-brick ink.
   mintCoral: { bg: "#9FD3C7", ink: "#7A2318" },
   // ComplyAdvantage yellow with carbon ink.

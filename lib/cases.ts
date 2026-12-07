@@ -1490,7 +1490,7 @@ const ALL_CASES: CaseStudy[] = [
     accent: "slate",
     primitive: "contour",
     slideLayout: "split",
-    imageSrc: "/images/work/motive-partners/motive-gallery-fintech-funding.jpg",
+    imageSrc: "/images/work/motive-partners/motive-card-personal-data.jpg",
     imagePosition: "center",
     secondaryImageSrc: "/images/work/motive-partners/motive-gallery-challenger-banks.jpg",
     insight: "One team that knows the whole business beats a roster that knows one brief.",
@@ -1513,7 +1513,7 @@ const ALL_CASES: CaseStudy[] = [
       caption: "Motive Labs reports on challenger banks, fintech funding and cyber insurance, designed to carry the firm’s point of view.",
       clips: [
         { src: "/images/work/motive-partners/motive-gallery-cyber-insurance.jpg", label: "Cyber and insurance" },
-        { src: "/images/work/motive-partners/motive-gallery-cyber-data.jpg", label: "Cyber, in data" },
+        { src: "/images/work/motive-partners/motive-gallery-fintech-funding.jpg", label: "Fintech funding, in data" },
       ],
     },
     timeline: [
