@@ -87,9 +87,16 @@ export function VideoReel({ reel, tone, client }: Props) {
       {isStatic ? (
         <div
           ref={ref}
-          className={`max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 pb-20 md:pb-28 grid gap-4 md:gap-6 ${
-            n === 3 && !allImages ? "grid-cols-1 sm:grid-cols-3" : cols
-          } ${aspect === "9/16" && n <= 3 ? "max-w-[900px]" : ""}`}
+          className={`${
+            // Portrait films get a narrower row so two or three phones don't fill the screen.
+            aspect === "9/16" && n <= 2
+              ? "max-w-[720px]"
+              : aspect === "9/16" && n === 3
+                ? "max-w-[980px]"
+                : "max-w-[1200px] min-[1920px]:max-w-[1440px]"
+          } mx-auto px-6 md:px-12 pb-20 md:pb-28 grid gap-4 md:gap-6 ${
+            n === 3 && !allImages ? "grid-cols-1 sm:grid-cols-3" : n === 2 && aspect === "9/16" ? "grid-cols-2" : cols
+          }`}
         >
           {reel.clips.map((clip) => (
             <figure key={clip.src}>

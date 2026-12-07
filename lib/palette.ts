@@ -39,6 +39,12 @@ export const TONES = {
   goldCarbon: { bg: "#F5D33D", ink: "#16130A" },
   // Moments of Space blush with plum ink.
   blushPlum: { bg: "#F4DCD6", ink: "#4E2346" },
+  // Extra blue with white ink.
+  extraBlue: { bg: "#0A5BD3", ink: "#FFFFFF" },
+  // Clifford Chance lilac with violet ink.
+  lilacViolet: { bg: "#EEE9FF", ink: "#3A1BD6" },
+  // Cesar x Tripadvisor green with deep green ink.
+  tripGreen: { bg: "#34E0A1", ink: "#00321F" },
 } satisfies Record<string, Tone>
 
 export type ToneName = keyof typeof TONES

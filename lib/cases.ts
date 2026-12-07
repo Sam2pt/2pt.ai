@@ -531,6 +531,237 @@ const ALL_CASES: CaseStudy[] = [
     ],
   },
   {
+    slug: "clifford-chance",
+    // Fit note: legal services. Closest of the three groups, but not a natural home.
+    industry: "Technology & finance",
+    client: "Clifford Chance",
+    sector: "Law firm · Sector films",
+    // Box: SOW 1768636677006 (4 Feb 2025); sector exports March 2025; rebrand mockups 2051347283764 (19 Nov 2025);
+    // Consumer Goods & Retail script 2044203183795 (Nov to Dec 2025). Earlier script work (Box 1607721940187) is dated 2024, so kept out of copy.
+    year: "2025",
+    title: "Putting a global law firm’s sector leads on film.",
+    lead:
+      "A film system for Clifford Chance’s sector strategy. Interviews with sector leads, cut a film per sector.",
+    // Box 1607721940187: CC@40 strategy, "We see the future faster and make it happen", sector leads across
+    // Energy & Resources, Infrastructure, Healthcare & Life Sciences, TMT, Financial Services, Real Estate, Industrials,
+    // Transport & Mobility, Entertainment & Sports, Consumer Goods & Retail (10 sectors).
+    challenge:
+      "Clifford Chance reorganised around ten sectors, from Energy & Resources to Consumer Goods & Retail. Each had a new sector lead. The firm needed people inside and out to know who they were and what each sector does. Lawyers are busy. The films had to be quick to make, easy to approve and consistent from one sector to the next.",
+    // Box 1607721940187: leadership script, FaceTime-call device. Box 1768636677006: pre-production and script refinement,
+    // one-day onsite London shoot, two-camera setup, 4-5 participants, V1 then three structured feedback rounds, 3-4 min final.
+    // Box 1798913680477 etc.: sector films cut from interviews (folder Exports/Interviews). Box 2051347283764: rebrand mockups.
+    approach:
+      "We wrote the scripts and built a repeatable format. Sector leads on camera, in their own words. One day onsite in London. Two cameras. Four or five people per shoot. Then a first cut and three set rounds of feedback, so sign-off never drifted. Each sector got its own film in the same look. When the brand changed, we mocked up the films in the new identity and kept the system going.",
+    services: ["Strategy", "Creative", "Brand"],
+    // Scope metrics, not results. Box Pending Approval folder 286673300736 holds six sector films:
+    // 1798922036473, 1798912938978, 1798909395915, 1795660077031, 1798913680477, 1795684648228. SOW 1768636677006.
+    metrics: [
+      { value: "6", label: "Sector films in the first wave" },
+      { value: "10", label: "Sectors, one film format for all" },
+      { value: "5", label: "Jobs, from internal comms to the rebrand" },
+    ],
+    deliverables: [
+      "Scripts and pre-production",
+      "Onsite interview shoots with sector leads",
+      "One film per sector, in a shared format",
+      "A 3 to 4 minute sector film from a single shoot day",
+      "Subtitled versions",
+      "Rebrand mockups for the film system",
+    ],
+    tools: ["Strategy", "Creative", "Brand"],
+    featured: false,
+    accent: "slate",
+    primitive: "spire",
+    slideLayout: "cinematic",
+    insight: "A format, not a one-off. Every new sector slots straight in.",
+    results: {
+      title: "One format. Ten sectors to cover.",
+      // No performance data in Box. Scope only. Subtitles folder 328625908615; rebrand folder 346582675096;
+      // Consumer Goods & Retail script 2044203183795.
+      body:
+        "Six sector films shipped in the first wave: Energy & Resources, Entertainment & Sports, Financial Services, Healthcare & Life Sciences, Infrastructure and TMT. Subtitled versions followed. When Clifford Chance refreshed its brand, we mocked the films up in the new identity. Work then moved on to the next sector, Consumer Goods & Retail.",
+      points: [
+        { value: "3 to 4 min", label: "Final film from one shoot day" },
+        { value: "4 to 5", label: "People on camera per shoot" },
+      ],
+    },
+    // Box 1768636677006 (SOW timeline); exports created 10 Mar; 2051347283764 (Nov); 2044203183795 (Dec).
+    timeline: [
+      { when: "February", what: "Scope signed. Kickoff and script refinement." },
+      { when: "Late February", what: "One-day onsite shoot in London." },
+      { when: "March", what: "Six sector films exported for approval." },
+      { when: "November", what: "Films mocked up in the new brand identity." },
+      { when: "December", what: "Script for the Consumer Goods & Retail film." },
+    ],
+    imageSrc: "/images/work/clifford-chance/cc-slogan-portrait.jpg",
+    imagePosition: "center",
+    secondaryImageSrc: "/images/work/clifford-chance/cc-hero-stamp.jpg",
+    // Cuts from our Sector Launch hero film V03 (Box 1807725829471), 360p preview.
+    reel: {
+      aspect: "16/9",
+      eyebrow: "The films",
+      title: "The secret’s in the sectors.",
+      caption: "Cuts from the sector launch hero film: the people, the strategy, and the sector films it opened.",
+      clips: [
+        { src: "/videos/work/clifford-chance/cc-shaping-our-future.mp4", poster: "/videos/work/clifford-chance/cc-shaping-our-future.jpg", label: "Shaping our future" },
+        { src: "/videos/work/clifford-chance/cc-teamwork.mp4", poster: "/videos/work/clifford-chance/cc-teamwork.jpg", label: "Teamwork" },
+        { src: "/videos/work/clifford-chance/cc-sector-focused.mp4", poster: "/videos/work/clifford-chance/cc-sector-focused.jpg", label: "Sector focused" },
+        { src: "/videos/work/clifford-chance/cc-sector-films.mp4", poster: "/videos/work/clifford-chance/cc-sector-films.jpg", label: "Every sector, on film" },
+      ],
+    },
+  },
+  {
+    slug: "cesar-tripadvisor",
+    industry: "Pet care",
+    client: "Cesar",
+    brand: "Mars Petcare",
+    sector: "Dog food · Purpose partnership",
+    // Box folder PET2503_Purpose Campaign_ Cesar x Trip Advisor (322083959183); exports May and June 2025.
+    year: "2025",
+    title: "Selling a dog-friendly travel partnership in one film.",
+    lead:
+      "An engagement film for Cesar and Tripadvisor. One pet parent’s problem, solved on screen.",
+    // Box brief 1868969601358: convey the emotion behind the partnership; Cesar's purpose is a dog-friendly world;
+    // show the user journey into the Tripadvisor hub; "pet friendly hotels" is the top pet parent search; brand goals
+    // awareness and trust, engage young pet parents; 360 support plan as a helicopter view only.
+    challenge:
+      "Cesar partnered with Tripadvisor to make travel easier for people with dogs. The brief was a film to win the room. Not a campaign walkthrough. It had to make people feel the problem, a pet parent leaving the dog behind, then show the fix. A quick look at the wider activation could follow, but only if it earned its place.",
+    // Box script 1868970643144: six scenes. Problem, partnership, hub in action, 360 activation tiles
+    // (CRM, in-store POS, influencers, PR, Amazon banners, website purpose tab), call to action, "Together is better".
+    // Box 1876259687271 / 1877044432563 / 1877045432858 / 1876282376825: mobile hub walkthrough exports.
+    approach:
+      "We wrote it as one journey. A sad goodbye at the door. A search for dog-friendly hotels. Then the Cesar hub on Tripadvisor, with hotels, restaurants, trails and beaches that welcome dogs. We built the hub walkthrough as a mobile screen animation, cut in black and white versions for the edit. The wider activation got one fast montage. The film closes on the line Together is better.",
+    services: ["Strategy", "Creative"],
+    // Scope metrics. Script 1868970643144 (6 scenes); exports folder 323438325513 (V03 1880876687754, V04 1889171344425;
+    // four hub walkthrough files).
+    metrics: [
+      { value: "2", label: "Global brands in one story: Cesar and Tripadvisor" },
+      { value: "6", label: "Activation touchpoints in one film" },
+      { value: "1", label: "Pet parent journey, from goodbye to road trip" },
+    ],
+    deliverables: [
+      "Script and scene-by-scene visual plan",
+      "Together Is Better engagement film",
+      "Mobile walkthrough of the Tripadvisor hub",
+      "Activation montage: CRM, in-store, influencers, PR, Amazon and web",
+    ],
+    tools: ["Strategy", "Creative"],
+    featured: false,
+    accent: "rose",
+    primitive: "orb",
+    slideLayout: "takeover",
+    // Box brief 1868969601358: "bringing the right emotions into the room".
+    insight: "Lead with the dog left at home. The partnership sells itself after that.",
+    results: {
+      title: "From a sad goodbye to a road trip.",
+      // No performance data in Box. Scope only. Exports: hub walkthrough 28 May 2025; V04 10 June 2025.
+      body:
+        "The film follows the brief’s order. Problem first, then the fix, then a fast look at the wide activation. The hub walkthrough was made as a standalone mobile animation, so the partnership could show the product itself, not a slide about it. Final cut delivered in June.",
+    },
+    // Box 1868969601358 (brief), 1868970643144 (script), 1876259687271 (28 May), 1889171344425 (10 June).
+    timeline: [
+      { when: "Brief", what: "Win the room. Emotion first, campaign detail second." },
+      { when: "Script", what: "Six scenes, from the pet parent problem to the rallying call." },
+      { when: "Late May", what: "Mobile hub walkthrough animated and exported." },
+      { when: "June", what: "Together Is Better final cut delivered." },
+    ],
+    imageSrc: "/images/work/cesar-tripadvisor/cesar-kv.jpg",
+    imagePosition: "78% center",
+    secondaryImageSrc: "/images/work/cesar-tripadvisor/cesar-banner.jpg",
+    // Cuts from our film V04 (Box 1889171344425) and Tripadvisor hub walkthroughs (Box 1876259687271, 1877044432563), 360p preview.
+    reel: {
+      aspect: "16/9",
+      eyebrow: "The film",
+      title: "Together is better.",
+      caption: "Cuts from the film and the Tripadvisor hub walkthroughs we made for it.",
+      clips: [
+        { src: "/videos/work/cesar-tripadvisor/cesar-pet-parents.mp4", poster: "/videos/work/cesar-tripadvisor/cesar-pet-parents.jpg", label: "No pets allowed" },
+        { src: "/videos/work/cesar-tripadvisor/cesar-dog-friendly.mp4", poster: "/videos/work/cesar-tripadvisor/cesar-dog-friendly.jpg", label: "A more dog-friendly world" },
+        { src: "/videos/work/cesar-tripadvisor/cesar-city-guides.mp4", poster: "/videos/work/cesar-tripadvisor/cesar-city-guides.jpg", label: "City guides" },
+        { src: "/videos/work/cesar-tripadvisor/cesar-hub-1.mp4", poster: "/videos/work/cesar-tripadvisor/cesar-hub-1.jpg", label: "Tripadvisor hub" },
+        { src: "/videos/work/cesar-tripadvisor/cesar-partnership.mp4", poster: "/videos/work/cesar-tripadvisor/cesar-partnership.jpg", label: "Cesar x Tripadvisor" },
+      ],
+    },
+  },
+  {
+    slug: "extra-refreshers",
+    industry: "Food & drink",
+    client: "Extra",
+    brand: "Mars Wrigley",
+    sector: "Confectionery · Gen Z social",
+    // Box 830368523041 (Osaka Labs report, 18/6/2021) and 890064602156 (efficacy report, 26/11/2021). Hidden by displayYear.
+    year: "2021",
+    title: "Launching Extra Refreshers to 300,000 more people than forecast.",
+    lead:
+      "Social campaigns for Extra Refreshers in Ireland, built on reactive content and weekly optimisation.",
+    // Box 830368523041 p10: grow category penetration and awareness, build a cool presence with Ireland's Gen Z,
+    // promote engagement, refresh the on-the-go occasion. 8 weeks of in-feed and Stories on Facebook and Instagram.
+    challenge:
+      "Mars Wrigley wanted Extra Refreshers to grow in Ireland. The job was penetration and awareness, and a brand Gen Z would think was cool. The brief also asked to refresh the on-the-go moment. It had to happen in eight weeks of in-feed and Stories on Facebook and Instagram, judged on reach, impressions, engagement and CPM.",
+    // Box 830368523041 p11-13: product content (Peppermint, Spearmint; listed as current assets) plus reactive content
+    // (Beach, Restaurant) made by us; media plan 29/03 to 23/05, weekly optimisation, frequency cut by excluding engagers.
+    // Box 890064602156: Autumn re-run, spend cap through Black Friday and early Christmas CPM inflation.
+    approach:
+      "We ran the brand’s product assets next to reactive content we made for the moment. Beach. Restaurant. Real occasions. We planned the media, then optimised it every week. When reactive content pulled ahead, we gave it more placements and made more of it. We cut frequency by excluding people who had already engaged. In the Autumn re-run we capped spend while CPMs rose ahead of Black Friday.",
+    services: ["Strategy", "Creative", "Media"],
+    // Box 830368523041 p14: "300k+ more reach than forecast", "509k+ engagements", "+733.09% reactive engagement after new in-feed placements".
+    metrics: [
+      { value: "300k+", label: "More people reached than forecast" },
+      { value: "509k+", label: "Engagements across the eight weeks" },
+      { value: "+733%", label: "Engagement on reactive content after new in-feed placements" },
+    ],
+    deliverables: [
+      "Eight-week Facebook and Instagram media plan",
+      "Reactive social content: Beach and Restaurant",
+      "In-feed and Stories campaign build and management",
+      "Weekly optimisation and frequency control",
+      "Campaign report and Autumn efficacy report",
+    ],
+    tools: ["Strategy", "Creative", "Media"],
+    featured: false,
+    accent: "green",
+    primitive: "arc",
+    slideLayout: "oversize-metric",
+    // Box 830368523041 p15: a mix of influencer and branded content works best; reactive, evolving content.
+    insight: "Reactive content beat product shots. So we made more of it.",
+    results: {
+      title: "Three quarters of the reach on two thirds of the budget.",
+      // Box 830368523041 p14: +602.24% reactive reach after extra placements and content; Instagram key for Gen Z.
+      // Box 890064602156: Autumn had 31% less budget and 50% of the timeline, reached 75% of the Summer audience;
+      // ~80% of Autumn audience re-engaged from Summer; spend cap saved ~EUR 2k (= ~$2.3k at ~1.14, Nov 2021);
+      // frequency 4 over 4 weeks vs 6 over 8 weeks in Summer.
+      body:
+        "The Summer campaign beat its reach forecast by more than 300,000 people and drew over 509,000 engagements. Reactive reach grew 602% once we added placements and content. Instagram did the heavy lifting with Gen Z. The Autumn re-run had 31% less budget and half the time. It still reached 75% of the Summer audience, and about 80% of it came back from Summer. A spend cap through Black Friday CPM inflation saved about $2,300.",
+      points: [
+        { value: "+602%", label: "Reach on reactive content after extra placements" },
+        { value: "75%", label: "Of the Summer audience reached in Autumn, on 31% less budget" },
+        { value: "~80%", label: "Of the Autumn audience re-engaged from Summer" },
+        { value: "~$2.3k", label: "Saved by capping spend through Black Friday CPM inflation" },
+      ],
+    },
+    // Box 830368523041 p13 (media plan dates); 890064602156 (Autumn re-run, 4 weeks).
+    timeline: [
+      { when: "Plan", what: "Goals, audience and an eight-week Facebook and Instagram media plan." },
+      { when: "Late March", what: "Launch with product assets and our reactive content." },
+      { when: "April to May", what: "Weekly optimisation. More placements and content for reactive." },
+      { when: "Autumn", what: "A four-week re-run on 31% less budget, with a spend cap." },
+    ],
+    imageSrc: "/images/work/extra-refreshers/extra-kv-portrait.jpg",
+    imagePosition: "center top",
+    secondaryImageSrc: "/images/work/extra-refreshers/extra-kv-landscape.jpg",
+    // Launch content from the job folders (Box 787298682199, 782626498299), 360p preview.
+    reel: {
+      aspect: "9/16",
+      eyebrow: "In feed",
+      title: "Freshen up, flavour up.",
+      caption: "Reactive and launch content from the summer push, cut for the feed.",
+      clips: [
+        { src: "/videos/work/extra-refreshers/extra-glam-date-night.mp4", poster: "/videos/work/extra-refreshers/extra-glam-date-night.jpg", label: "Glam date night" },
+        { src: "/videos/work/extra-refreshers/extra-6s-spearmint.mp4", poster: "/videos/work/extra-refreshers/extra-6s-spearmint.jpg", label: "Six seconds, Spearmint" },
+      ],
+    },
+  },
+  {
     slug: "kyndryl",
     industry: "Technology & finance",
     client: "Kyndryl",
@@ -752,7 +983,6 @@ const ALL_CASES: CaseStudy[] = [
   // Lighter entries added from the Box archive so /work reads as a real
   // portfolio, not six tiles. No fabricated numbers; scope and discipline
   // framing only.
-
   {
     slug: "complyadvantage",
     industry: "Technology & finance",
@@ -1391,6 +1621,7 @@ const ALL_CASES: CaseStudy[] = [
       { when: "Playbook", what: "Search fixed, winning flavours found, and where retail media pays." },
     ],
   },
+
 ]
 
 export const CASES: CaseStudy[] = ALL_CASES.filter((c) => c.enabled !== false)

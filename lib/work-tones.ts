@@ -21,6 +21,9 @@ const CASE_TONE_NAMES: Record<string, ToneName> = {
   "shandy-shack": "mintCoral",
   complyadvantage: "goldCarbon",
   "moments-of-space": "blushPlum",
+  "extra-refreshers": "extraBlue",
+  "clifford-chance": "lilacViolet",
+  "cesar-tripadvisor": "tripGreen",
 }
 
 const SERVICE_TONE_NAMES: Record<string, ToneName> = {
@@ -56,6 +59,8 @@ const GRAPHIC_CASES = new Set<string>([
   "declaration-partners",
   "ncr",
   "complyadvantage",
+  "extra-refreshers",
+  "clifford-chance",
 ])
 
 export function caseIsGraphic(slug: string): boolean {
