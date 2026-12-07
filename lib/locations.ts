@@ -17,8 +17,8 @@ export type Location = {
   description: string
   h1: [string, string]
   intro: string
-  /** building: floor and building name, shown above the street and joined into the schema streetAddress. */
-  address: { building?: string; street: string; locality: string; region?: string; postalCode: string; country: string; area: string }
+  /** building: floor and building name shown above the street (UK style); suite: floor shown after it (US style). Both join into the schema streetAddress. */
+  address: { building?: string; suite?: string; street: string; locality: string; region?: string; postalCode: string; country: string; area: string }
   mapsUrl: string
   /** What the team does from this office, in search language, linked to services. */
   offer: { name: string; service: string; line: string }[]
@@ -44,6 +44,7 @@ export const LOCATIONS: Location[] = [
       "Our headquarters is at 447 Broadway in SoHo: a studio of marketers, creatives and engineers. Strategy, creative, media and the software underneath, run as one team. Brands come to us to launch, to grow, and to build the AI tools their marketing runs on.",
     address: {
       street: "447 Broadway",
+      suite: "2nd Floor",
       locality: "New York",
       region: "NY",
       postalCode: "10013",
@@ -82,7 +83,7 @@ export const LOCATIONS: Location[] = [
     faqs: [
       {
         q: "Where is 2PT’s New York office?",
-        a: "At 447 Broadway, New York, NY 10013, in SoHo. New York is our headquarters. Our London studio is at 45 Fitzroy Street in Fitzrovia.",
+        a: "At 447 Broadway, 2nd Floor, New York, NY 10013, in SoHo. New York is our headquarters. Our London studio is at 45 Fitzroy Street in Fitzrovia.",
       },
       {
         q: "What kind of agency is 2PT?",

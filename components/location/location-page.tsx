@@ -83,7 +83,7 @@ export function LocationPage({ loc }: { loc: Location }) {
             parentOrganization: { "@id": `${SITE_URL}#organization` },
             address: {
               "@type": "PostalAddress",
-              streetAddress: a.building ? `${a.building}, ${a.street}` : a.street,
+              streetAddress: [a.building, a.street, a.suite].filter(Boolean).join(", "),
               addressLocality: a.locality,
               ...(a.region ? { addressRegion: a.region } : {}),
               postalCode: a.postalCode,
@@ -235,6 +235,7 @@ export function LocationPage({ loc }: { loc: Location }) {
                 <p className={`${eyebrow} mb-3`}>Address</p>
                 {a.building ? <p>{a.building}</p> : null}
                 <p>{a.street}</p>
+                {a.suite ? <p>{a.suite}</p> : null}
                 <p>{a.locality}{a.region ? `, ${a.region}` : ""} {a.postalCode}</p>
                 <p className="text-[var(--2pt-black)]/55">{a.area}</p>
                 <a href={loc.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--2pt-black)]/60 hover:text-[var(--2pt-black)]">

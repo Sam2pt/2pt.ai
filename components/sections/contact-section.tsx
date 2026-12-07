@@ -193,7 +193,8 @@ export function ContactSection() {
                 New York
               </a>
               <div className="text-base text-[var(--2pt-white)] leading-relaxed">447 Broadway</div>
-              <div className="text-sm text-[var(--2pt-white)]/55 leading-relaxed">NY 10013</div>
+              <div className="text-sm text-[var(--2pt-white)]/55 leading-relaxed">2nd Floor</div>
+              <div className="text-sm text-[var(--2pt-white)]/55 leading-relaxed">New York, NY 10013</div>
             </div>
 
             {/* London */}

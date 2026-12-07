@@ -224,7 +224,7 @@ const organizationSchema = {
     {
       "@type": "PostalAddress",
       name: "Headquarters",
-      streetAddress: "447 Broadway",
+      streetAddress: "447 Broadway, 2nd Floor",
       addressLocality: "New York",
       addressRegion: "NY",
       postalCode: "10013",
@@ -324,7 +324,7 @@ const nyOfficeSchema = {
   priceRange: "$$$$",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "447 Broadway",
+    streetAddress: "447 Broadway, 2nd Floor",
     addressLocality: "New York",
     addressRegion: "NY",
     postalCode: "10013",
