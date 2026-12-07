@@ -163,6 +163,21 @@ function ProgressRail() {
           style={{ transform: `scaleX(${progress})`, backgroundColor: ACCENT }}
         />
       </div>
+      {/* Phones and tablets: a quiet chapter ticker, so the scroll still reads as rooms. */}
+      <div
+        aria-hidden
+        className="lg:hidden fixed bottom-5 inset-x-0 z-50 flex justify-center pointer-events-none mix-blend-difference text-white"
+      >
+        <div className="flex items-center gap-3 text-[10px] font-mono tracking-[0.25em] uppercase">
+          <span className="tabular-nums opacity-70">{String(active + 1).padStart(2, "0")} / {String(CHAPTERS.length).padStart(2, "0")}</span>
+          <span className="flex gap-1.5">
+            {CHAPTERS.map((c, i) => (
+              <span key={c.id} className={`block h-px transition-all duration-500 ${i === active ? "w-6 bg-white" : "w-2.5 bg-white/40"}`} />
+            ))}
+          </span>
+          <span key={active} className="opacity-90 animate-[fadeIn_0.5s_ease-out]">{CHAPTERS[active].label}</span>
+        </div>
+      </div>
       <nav
         aria-label="Studio chapters"
         className="hidden lg:flex fixed right-8 top-1/2 -translate-y-1/2 z-50 flex-col gap-3 mix-blend-difference text-white"
@@ -211,10 +226,10 @@ function Eyebrow({ index, label, ink }: { index: string; label: string; ink: str
 // Hard-edged composition around the cover type: bars cropped by the frame,
 // a hairline grid, crop marks and the two office coordinates. No drift.
 const COVER_BARS = [
-  { tone: { bg: "#2E060D", ink: TONES.oxbloodLilac.ink }, style: { top: 0, left: 0, width: "clamp(12px, calc(9vw - 22px), 168px)", height: "44%" }, depth: 10, dir: [-1, -1] },
-  { tone: { bg: TONES.oxbloodLilac.ink, ink: "#2E060D" }, style: { top: "44%", left: 0, width: "clamp(6px, calc(3vw - 8px), 56px)", height: "18%" }, depth: 16, dir: [-1, 0] },
-  { tone: { bg: "#2E060D", ink: TONES.oxbloodLilac.ink }, style: { bottom: 0, right: 0, width: "clamp(14px, calc(12vw - 30px), 220px)", height: "38%" }, depth: -12, dir: [1, 1] },
-  { tone: { bg: TONES.oxbloodLilac.ink, ink: "#2E060D" }, style: { top: 0, right: "clamp(14px, calc(12vw - 30px), 220px)", width: "clamp(6px, calc(3vw - 8px), 56px)", height: "26%" }, depth: -18, dir: [1, -1] },
+  { tone: { bg: "#2E060D", ink: TONES.oxbloodLilac.ink }, style: { top: 0, left: 0, width: "clamp(28px, calc(9vw - 22px), 168px)", height: "44%" }, depth: 10, dir: [-1, -1] },
+  { tone: { bg: TONES.oxbloodLilac.ink, ink: "#2E060D" }, style: { top: "44%", left: 0, width: "clamp(12px, calc(3vw - 8px), 56px)", height: "18%" }, depth: 16, dir: [-1, 0] },
+  { tone: { bg: "#2E060D", ink: TONES.oxbloodLilac.ink }, style: { bottom: 0, right: 0, width: "clamp(32px, calc(12vw - 30px), 220px)", height: "38%" }, depth: -12, dir: [1, 1] },
+  { tone: { bg: TONES.oxbloodLilac.ink, ink: "#2E060D" }, style: { top: 0, right: "clamp(32px, calc(12vw - 30px), 220px)", width: "clamp(12px, calc(3vw - 8px), 56px)", height: "26%" }, depth: -18, dir: [1, -1] },
 ] as const
 
 function CoverComposition({ ink, lift, reduced }: { ink: string; lift: number; reduced: boolean }) {
@@ -679,6 +694,15 @@ function Offices() {
   const [ref, progress] = useSectionProgress<HTMLElement>()
   const reduced = useReducedMotion()
   const now = useNow()
+  // Portrait screens get their own geometry for the reveal (see below).
+  const [vp, setVp] = useState({ w: 1440, h: 900 })
+  useEffect(() => {
+    const measure = () => setVp({ w: window.innerWidth, h: window.innerHeight })
+    measure()
+    window.addEventListener("resize", measure)
+    return () => window.removeEventListener("resize", measure)
+  }, [])
+  const portrait = vp.h > vp.w
 
   const fmt = (tz: string) =>
     now
@@ -748,11 +772,16 @@ function Offices() {
   // Phases: full green panel shrinks to a chip; the two cities open out from it.
   const shrink = easeInOut(span(progress, 0.04, 0.34))
   const open = easeInOut(span(progress, 0.42, 0.82))
-  const panelInsetY = lerp(0, 45.5, shrink)
-  const panelInsetX = lerp(0, 41, shrink)
-  const labelScale = lerp(1, 0.2, shrink)
-  const tileInsetY = lerp(50, 0, open)
-  const tileInsetX = lerp(50, 0, open)
+  // Landscape: the chip is a wide bar and the cities open as a rectangle.
+  // Portrait: a roomier chip, and the cities open through a square aperture
+  // that grows to fill the screen, instead of a thin vertical slot.
+  const panelInsetY = lerp(0, portrait ? 46 : 45.5, shrink)
+  const panelInsetX = lerp(0, portrait ? 26 : 41, shrink)
+  const labelScale = lerp(1, portrait ? 0.42 : 0.2, shrink)
+  const side = lerp(0, Math.max(vp.w, vp.h), open)
+  const tileClip = portrait
+    ? `inset(${Math.max(0, (vp.h - side) / 2)}px ${Math.max(0, (vp.w - side) / 2)}px)`
+    : `inset(${lerp(50, 0, open)}% ${lerp(50, 0, open)}% ${lerp(50, 0, open)}% ${lerp(50, 0, open)}%)`
   const chipOpacity = 1 - easeOut(span(progress, 0.8, 0.92))
 
   return (
@@ -766,7 +795,7 @@ function Offices() {
         {/* Cities, opening from the centre */}
         <div
           className="absolute inset-0"
-          style={{ clipPath: `inset(${tileInsetY}% ${tileInsetX}% ${tileInsetY}% ${tileInsetX}%)` }}
+          style={{ clipPath: tileClip }}
         >
           {tiles}
         </div>
