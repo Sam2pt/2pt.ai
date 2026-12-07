@@ -97,6 +97,22 @@ export type CaseStudy = {
   flow?: { kicker: string; title: string; sources: string[]; target: string; targetNote?: string; caption: string }
   /** Optional marquee of outlets that covered the work. Names only. */
   press?: { label: string; outlets: string[] }
+  /** Optional bento grids of finished work (stills or short mp4 loops). */
+  galleries?: {
+    eyebrow: string
+    title: string
+    caption: string
+    items: {
+      src: string
+      alt: string
+      poster?: string
+      position?: string
+      span?: "wide" | "tall" | "square"
+      /** "contain" shows the whole frame on bg instead of cropping. */
+      fit?: "cover" | "contain"
+      bg?: string
+    }[]
+  }[]
   /** What happened: a results paragraph plus extra proof points beyond the headline three. */
   results?: { title: string; body: string; points?: { value: string; label: string }[] }
   /** Optional client logo, shown in place of the typed name on the homepage. */
@@ -514,60 +530,96 @@ const ALL_CASES: CaseStudy[] = [
     brand: "Mars Petcare",
     sector: "Global petcare · Cat treats",
     year: "2026",
-    title: "The Connect to Grow films Mars books back.",
+    title: "Building Dreamies a future-proof store on Amazon.",
     lead:
-      "Hype films that sell Dreamies’ plans to markets, sales teams and retailers, year after year.",
-    services: ["Creative"],
+      "A modular Amazon Brand Store and A+ system, the photography that feeds it, and updates SKU by SKU as packs change. Plus the Connect to Grow films Mars books back.",
+    services: ["Creative", "Strategy"],
+    // Amazon: PET2301 (folder 187026509023), concept rounds V01 to V07, final assets 216040276843 (Osaka Labs, now 2PT).
+    // Shoot: PET2104 Dreamies & Whiskas E-content (144868643887), two days, approved Dreamies finals 155905420695.
     challenge:
-      "Dreamies had real momentum and a bold ambition: become an irresistible icon in treating. Each year that story has to land in a room of markets, sales teams and retail partners in two minutes, with no voiceover. New identity, new packs, influencer wins and in-store plans all had to read fast, feel Gen Z native and stay in the jester tone.",
+      "Amazon is where the product page is the shelf, and where more cat owners buy treats every year. Dreamies needed more than a refresh. It needed an e-commerce setup that could grow with the range, so new flavours, packs and formats slot in without starting again. And the brand’s one promise, cats can’t resist it, had to show up in every module.",
     approach:
-      "Short, music-led films built from the brand’s own assets. Mars’ influencer results, the new visual identity, renovated packs and the Cats Can’t Resist platform cut to the beat, with supers doing the talking. Double Dreamies set the format. The next brief asked for something bolder and more iconic. Each cycle builds on the last, so the room leaves excited and every market leaves with the same story.",
-    // Box: cycles PET2302 (197815328095), PET2401 (1490705310118), PET2503 brief (1792346594316). Mars' influencer stats (1468942664564) are Mars' results, confidential: never claim.
+      "We built it as a system. First the library: a two-day shoot across fifteen set-ups gave Dreamies, Creamy and Meaty Sticks more than 110 approved images of real cats who can’t resist. Then the store: a modular Brand Store and A+ content, designed over seven rounds from wireframe to final, with range, texture and Subscribe & Save modules and animated hero, kibble and snack films. New ranges slot into the same modules, and when packs change we re-retouch the imagery SKU by SKU. Each year we also cut the Connect to Grow films that take the plan to markets and retailers.",
     metrics: [
-      { value: "3", label: "Connect to Grow cycles briefed" },
-      { value: "2 min", label: "Hype film, music-led, no voiceover" },
-      { value: "1 story", label: "For every market, sales team and retailer" },
+      { value: "110+", label: "Approved high-res images from a two-day cat shoot" },
+      { value: "10", label: "Product ranges designed into the Amazon store and A+ content" },
+      { value: "7", label: "Design rounds, wireframe to a modular store" },
     ],
     deliverables: [
-      "Double Dreamies Connect to Grow film and two cut-downs",
-      "Dreamies Connect to Grow films for the prior cycle",
-      "2026 hype video concept and production",
-      "Supers, edit and music sync to the brand’s new identity",
+      "Amazon Brand Store and A+ content design, seven rounds to final",
+      "Animated hero, kibble and snack films for Amazon",
+      "Range, texture and Subscribe & Save modules",
+      "Two-day cat and product photoshoot, fifteen set-ups",
+      "Pack-update retouching, SKU by SKU",
+      "Connect to Grow hype films and cut-downs",
     ],
     tools: ["Creative"],
-    // Demoted from the featured reel: Mars-side uplift data isn't
-    // accessible to us so we can't ship a hero metric that matches the
-    // credibility bar set by Barker / Yamaha / Harken. Case page still
-    // lives at /work/dreamies for brand-platform context.
     featured: false,
     accent: "rose",
     primitive: "orb",
     slideLayout: "takeover",
-    imageSrc: "/images/work/dreamies/dreamies-kitten.jpg",
-    imagePosition: "center 35%",
-    secondaryImageSrc: "/images/work/dreamies/dreamies-cat-treat.jpg",
+    imageSrc: "/images/work/dreamies/dreamies-shoot-guilty-kitten.jpg",
+    imagePosition: "center 40%",
+    secondaryImageSrc: "/images/work/dreamies/dreamies-shoot-cat-on-lap.jpg",
+    insight: "Don’t design pages. Design a system the next ten products can slot into, and fill it with cats who can’t resist.",
+    spotlight: {
+      src: "/images/work/dreamies/dreamies-shoot-window-lick.jpg",
+      alt: "A ginger cat licking the window behind a pack of Dreamies",
+      position: "center 45%",
+      kicker: "The shoot",
+      line: "Two days. Fifteen set-ups. More than 110 cats who can’t resist.",
+    },
+    galleries: [
+      {
+        eyebrow: "Amazon",
+        title: "A modular store, built to grow.",
+        caption:
+          "Dreamies’ Brand Store and A+ content as a set of modules: range banners, texture panels, lifestyle tiles from our shoot and animated films. New flavours and packs slot in without a redesign.",
+        items: [
+          { src: "/images/work/dreamies/dreamies-amazon-range.jpg", alt: "Explore all our irresistible treats range banner", span: "wide" },
+          { src: "/images/work/dreamies/dreamies-amazon-cats-cant-resist.jpg", alt: "Cats Can’t Resist lifestyle tile with the Variety Snack Box" },
+          { src: "/images/work/dreamies/dreamies-amazon-textures.jpg", alt: "Textures and flavours cats can’t resist panel" },
+          { src: "/videos/work/dreamies/dreamies-amazon-snack.mp4", poster: "/videos/work/dreamies/dreamies-amazon-snack.jpg", alt: "Animated snack film: crunchy outside, soft inside", span: "wide", fit: "contain", bg: "#F9DA06" },
+        ],
+      },
+      {
+        eyebrow: "Photography",
+        title: "Real cats. Real reactions.",
+        caption:
+          "Fifteen set-ups over two days across Dreamies, Creamy and Meaty Sticks. The library feeds Amazon, e-commerce and social, and we keep it current as packs change.",
+        items: [
+          { src: "/images/work/dreamies/dreamies-shoot-blue-bed.jpg", alt: "Cats on a blue bed with a Dreamies tub", span: "tall", position: "center 40%" },
+          { src: "/images/work/dreamies/dreamies-shoot-kitten-couch.jpg", alt: "A kitten on the couch with a pack of Dreamies", span: "wide" },
+          { src: "/images/work/dreamies/dreamies-shoot-hunting-pack.jpg", alt: "A cat stalking a pack of Dreamies", span: "wide" },
+        ],
+      },
+    ],
     // Cuts from our Double Dreamies Connect to Grow film and cut-down (Box 1490705310118, 1490710067128), 360p preview. Mars' Chill & Play ad excluded.
     reel: {
       aspect: "16/9",
-      eyebrow: "Films",
+      eyebrow: "Connect to Grow",
       title: "Loud, bold, irresistible.",
-      caption: "Cuts from the Double Dreamies Connect to Grow film and its cut-downs.",
+      caption: "Cuts from the Double Dreamies Connect to Grow film and its cut-downs: two minutes, no voiceover, built to sell the plan in the room.",
       clips: [
         { src: "/videos/work/dreamies/dreamies-ambition.mp4", poster: "/videos/work/dreamies/dreamies-ambition.jpg", label: "A bold ambition" },
         { src: "/videos/work/dreamies/dreamies-double.mp4", poster: "/videos/work/dreamies/dreamies-double.jpg", label: "Double Dreamies" },
         { src: "/videos/work/dreamies/dreamies-loved-by-cats.mp4", poster: "/videos/work/dreamies/dreamies-loved-by-cats.jpg", label: "Loved by cats" },
       ],
     },
-    insight: "Two minutes, no voiceover. Music and supers do all the talking.",
     results: {
-      title: "A format Mars keeps coming back to.",
+      title: "An Amazon setup that grows with the range.",
       body:
-        "Double Dreamies set the format: a music-led hype film and two cut-downs, built from the brand’s own assets and its influencer wins. Mars briefed the next cycle to go bolder and more iconic, so each film builds on the last.",
+        "Ten ranges now sit in one modular store, fed by a library of our own photography. New packs and flavours slot in without a redesign, and the imagery stays current SKU by SKU. The same team cuts the Connect to Grow films that take the brand into the room each year, and Mars keeps booking them.",
+      points: [
+        { value: "15", label: "Shoot set-ups across Dreamies, Creamy and Meaty Sticks" },
+        { value: "3", label: "Connect to Grow film cycles briefed by Mars" },
+      ],
     },
     timeline: [
-      { when: "First cycle", what: "Connect to Grow films for the earlier plan." },
-      { when: "Double Dreamies", what: "A music-led hype film and two cut-downs set the format." },
-      { when: "Next brief", what: "Bolder and more iconic, building on the last." },
+      { when: "The library", what: "Two days, fifteen set-ups, more than 110 approved images." },
+      { when: "The store", what: "A modular Brand Store and A+ system, seven rounds to final." },
+      { when: "Pack updates", what: "New packs slot in, imagery re-retouched SKU by SKU." },
+      { when: "Connect to Grow", what: "Hype films that sell each year’s plan to markets and retailers." },
     ],
   },
   {
@@ -1727,6 +1779,14 @@ export const WORK_SPOTLIGHTS: WorkSpotlight[] = [
       { value: "64.2M", label: "People reached that month" },
       { value: "11.4M", label: "YouTube views at a quarter of a cent each" },
     ],
+  },
+  {
+    slug: "dreamies",
+    image: "/images/work/dreamies/dreamies-shoot-window-lick.jpg",
+    imagePosition: "center 45%",
+    alt: "A ginger cat licking the window behind a pack of Dreamies",
+    validator: "For Mars Petcare",
+    headline: "A future-proof Amazon store, built on our own photography.",
   },
 ]
 export const FEATURED_CASES = FEATURED_ORDER.map((slug) => CASES.find((c) => c.slug === slug)).filter(

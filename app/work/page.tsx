@@ -43,13 +43,14 @@ export default function WorkIndexPage() {
               className="font-semibold tracking-[-0.045em] leading-[0.95] text-[var(--2pt-black)] [text-wrap:balance]"
               style={{ fontSize: "clamp(56px, 11vw, 180px)" }}
             >
-              <span className="block">The work</span>
-              <span className="block text-[var(--2pt-black)]/45">the brands own.</span>
+              <span className="block">Our clients stay.</span>
+              <span className="block text-[var(--2pt-black)]/45">Here’s why.</span>
             </h1>
             <p className="mt-10 text-[17px] md:text-[20px] min-[1920px]:text-[22px] leading-[1.5] text-[var(--2pt-black)]/75 max-w-[700px]">
-              Selected work from the studio. Strategy, creative, media and the
-              software underneath, taken from brief to in-market. Everything we
-              build stays with the brand.
+              Mars books us back every year. Yazoo has been with us for five
+              years, Declaration for four. We work as one team with the brand:
+              strategy, creative, media and the software underneath, and
+              everything we build stays theirs.
             </p>
           </header>
 

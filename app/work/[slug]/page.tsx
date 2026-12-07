@@ -12,6 +12,7 @@ import { VideoReel } from "@/components/work/video-reel"
 import { CaseSpotlight } from "@/components/work/case-spotlight"
 import { CaseFlow } from "@/components/work/case-flow"
 import { CasePress } from "@/components/work/case-press"
+import { CaseGallery } from "@/components/work/case-gallery"
 import { SITE_URL } from "@/lib/site"
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld"
 
@@ -224,6 +225,8 @@ export default async function CasePage({
         ) : null}
 
         {c.flow ? <CaseFlow flow={c.flow} tone={tone} /> : null}
+
+        {c.galleries?.map((g) => <CaseGallery key={g.eyebrow} gallery={g} tone={tone} />)}
 
         {/* How it ran: the engagement, step by step */}
         {c.timeline?.length ? (
