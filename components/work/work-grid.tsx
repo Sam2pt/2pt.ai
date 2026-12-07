@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { INDUSTRIES, cardMetric, type CaseStudy, type Industry } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
@@ -39,6 +39,8 @@ export function WorkGrid({ cases }: { cases: CaseStudy[] }) {
   }, [cases])
 
   const shown = filter === "All" ? cases : cases.filter((c) => c.industry === filter)
+  const gridRef = useRef<HTMLDivElement>(null)
+  useCardParallax(gridRef, filter)
   const options: Filter[] = ["All", ...INDUSTRIES.filter((i) => counts.get(i))]
 
   return (
@@ -78,13 +80,48 @@ export function WorkGrid({ cases }: { cases: CaseStudy[] }) {
       </p>
 
       {/* With an odd count, the last card spans both tablet columns so no row is ragged. */}
-      <div key={filter} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 min-[1920px]:gap-8 animate-[fadeIn_0.5s_ease-out]">
+      <div ref={gridRef} key={filter} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 min-[1920px]:gap-8 animate-[fadeIn_0.5s_ease-out]">
         {shown.map((c, i) => (
           <CasePanel key={c.slug} case={c} feature={i === shown.length - 1 && shown.length % 2 === 1} />
         ))}
       </div>
     </>
   )
+}
+
+/**
+ * Sets --p on each card: -1 as it enters at the bottom of the screen, 0 at the
+ * middle, 1 as it leaves at the top. CaseVisual turns that into a small drift.
+ * One passive scroll listener, batched to animation frames; off for reduced motion.
+ */
+function useCardParallax(ref: React.RefObject<HTMLDivElement | null>, key: string) {
+  useEffect(() => {
+    const grid = ref.current
+    if (!grid || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const cards = [...grid.querySelectorAll<HTMLElement>("[data-parallax]")]
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const vh = window.innerHeight
+      for (const el of cards) {
+        const r = el.getBoundingClientRect()
+        if (r.bottom < -100 || r.top > vh + 100) continue
+        const p = (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)
+        el.style.setProperty("--p", Math.max(-1, Math.min(1, p)).toFixed(3))
+      }
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [ref, key])
 }
 
 function CasePanel({ case: c, feature = false }: { case: CaseStudy; feature?: boolean }) {
@@ -94,6 +131,7 @@ function CasePanel({ case: c, feature = false }: { case: CaseStudy; feature?: bo
     <Link
       href={`/work/${c.slug}`}
       aria-label={`Open the ${c.client} case study`}
+      data-parallax
       className={`group flex flex-col h-full overflow-hidden transition-transform duration-500 hover:-translate-y-1 ${
         feature ? "md:col-span-2 lg:col-span-1" : ""
       }`}

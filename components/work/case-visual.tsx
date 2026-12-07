@@ -94,6 +94,23 @@ export function CaseVisual({
   const showGlyph = variant !== "secondary"
   const imgSizes = sizes ?? (variant === "thumb" ? "160px" : "(max-width: 768px) 90vw, 560px")
 
+  // Scroll parallax on work-grid cards. The grid sets --p (-1 to 1) on each card
+  // as it crosses the viewport; the photo drifts inside its frame (with bleed so
+  // no edge shows) and the glyph drifts the other way. Other variants stay still.
+  const parallax = variant === "card"
+  const bleed = (children: React.ReactNode) =>
+    parallax ? (
+      <div
+        className="absolute inset-x-0 -top-[11%] -bottom-[11%] will-change-transform"
+        style={{ transform: "translate3d(0, calc(var(--p, 0) * 8%), 0)" }}
+      >
+        {children}
+      </div>
+    ) : (
+      children
+    )
+  const glyphStyle = parallax ? { transform: "translate3d(0, calc(var(--p, 0) * -36px), 0)" } : undefined
+
   const photo = (filtered: boolean) =>
     src ? (
       <Image
@@ -126,8 +143,8 @@ export function CaseVisual({
         {showGlyph ? (
           <span
             aria-hidden
-            className="absolute -left-[0.04em] -top-[0.12em] font-semibold leading-none tracking-[-0.06em] select-none"
-            style={{ color: tone.ink, fontSize: variant === "thumb" ? "120px" : "clamp(140px, 22vw, 360px)" }}
+            className="absolute -left-[0.04em] -top-[0.12em] font-semibold leading-none tracking-[-0.06em] select-none will-change-transform"
+            style={{ color: tone.ink, fontSize: variant === "thumb" ? "120px" : "clamp(140px, 22vw, 360px)", ...glyphStyle }}
           >
             {glyph}
           </span>
@@ -141,16 +158,18 @@ export function CaseVisual({
         <div
           className={`absolute ${sheet} overflow-hidden bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)]`}
         >
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes={imgSizes}
-            priority={priority}
-            quality={90}
-            className="object-cover"
-            style={{ objectPosition: position ?? "center top" }}
-          />
+          {bleed(
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              sizes={imgSizes}
+              priority={priority}
+              quality={90}
+              className="object-cover"
+              style={{ objectPosition: position ?? "center top" }}
+            />,
+          )}
         </div>
       </div>
     )
@@ -178,10 +197,11 @@ export function CaseVisual({
       {showGlyph ? (
         <span
           aria-hidden
-          className="absolute -left-[0.04em] -top-[0.12em] font-semibold leading-none tracking-[-0.06em] select-none"
+          className="absolute -left-[0.04em] -top-[0.12em] font-semibold leading-none tracking-[-0.06em] select-none will-change-transform"
           style={{
             color: tone.ink,
             fontSize: variant === "thumb" ? "120px" : "clamp(140px, 22vw, 360px)",
+            ...glyphStyle,
           }}
         >
           {glyph}
@@ -196,8 +216,12 @@ export function CaseVisual({
       />
 
       <div className={`absolute ${frame} ${shape} overflow-hidden`} style={{ backgroundColor: dark }}>
-        {photo(false)}
-        {duotone ? photo(true) : null}
+        {bleed(
+          <>
+            {photo(false)}
+            {duotone ? photo(true) : null}
+          </>,
+        )}
         {!src ? (
           <span
             className="absolute inset-0 flex items-end p-4 text-[14px] font-medium"
