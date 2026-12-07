@@ -27,7 +27,7 @@ export type ToolTag =
   | "SEM"
   | "SEO"
 
-export const INDUSTRIES = ["Pet care", "Food & drink", "Technology & finance"] as const
+export const INDUSTRIES = ["Pet care", "Food & drink", "Technology & finance", "Professional services"] as const
 export type Industry = (typeof INDUSTRIES)[number]
 
 export type CaseStudy = {
@@ -35,6 +35,8 @@ export type CaseStudy = {
   client: string
   /** Filter group on /work. */
   industry: Industry
+  /** Extra filter groups the case also shows under on /work. */
+  alsoIn?: Industry[]
   brand?: string
   sector: string
   year: string
@@ -138,6 +140,7 @@ const ALL_CASES: CaseStudy[] = [
   {
     slug: "accenture",
     industry: "Technology & finance",
+    alsoIn: ["Professional services"],
     client: "Accenture",
     brand: "Investment Management Business Insights",
     sector: "Professional services · Client portal",
@@ -625,7 +628,7 @@ const ALL_CASES: CaseStudy[] = [
   {
     slug: "clifford-chance",
     // Fit note: legal services. Closest of the three groups, but not a natural home.
-    industry: "Technology & finance",
+    industry: "Professional services",
     client: "Clifford Chance",
     sector: "Law firm · Sector films",
     // Box: SOW 1768636677006 (4 Feb 2025); sector exports March 2025; rebrand mockups 2051347283764 (19 Nov 2025);
@@ -865,6 +868,7 @@ const ALL_CASES: CaseStudy[] = [
   {
     slug: "kyndryl",
     industry: "Technology & finance",
+    alsoIn: ["Professional services"],
     client: "Kyndryl",
     sector: "Enterprise technology · Digital origination",
     // Pilot dates from the 10X Programme Impact Summary (Box 2166725473589):
@@ -1486,9 +1490,9 @@ const ALL_CASES: CaseStudy[] = [
     accent: "slate",
     primitive: "contour",
     slideLayout: "split",
-    imageSrc: "/images/work/motive-partners/motive-report-charts.jpg",
+    imageSrc: "/images/work/motive-partners/motive-gallery-fintech-funding.jpg",
     imagePosition: "center",
-    secondaryImageSrc: "/images/work/motive-partners/motive-report-cover.jpg",
+    secondaryImageSrc: "/images/work/motive-partners/motive-gallery-challenger-banks.jpg",
     insight: "One team that knows the whole business beats a roster that knows one brief.",
     results: {
       title: "Six workstreams, one partner.",
@@ -1508,8 +1512,6 @@ const ALL_CASES: CaseStudy[] = [
       title: "Thinking, made readable.",
       caption: "Motive Labs reports on challenger banks, fintech funding and cyber insurance, designed to carry the firm’s point of view.",
       clips: [
-        { src: "/images/work/motive-partners/motive-gallery-challenger-banks.jpg", label: "Challenger banks" },
-        { src: "/images/work/motive-partners/motive-gallery-fintech-funding.jpg", label: "Fintech funding" },
         { src: "/images/work/motive-partners/motive-gallery-cyber-insurance.jpg", label: "Cyber and insurance" },
         { src: "/images/work/motive-partners/motive-gallery-cyber-data.jpg", label: "Cyber, in data" },
       ],
@@ -1525,6 +1527,7 @@ const ALL_CASES: CaseStudy[] = [
   {
     slug: "prosapient",
     industry: "Technology & finance",
+    alsoIn: ["Professional services"],
     client: "proSapient",
     sector: "Expert networks · Private markets",
     year: "2026",
@@ -1727,6 +1730,9 @@ const ALL_CASES: CaseStudy[] = [
   },
 
 ]
+
+/** Is a case in a filter group, as its main industry or a secondary one? */
+export const inIndustry = (c: CaseStudy, i: Industry) => c.industry === i || (c.alsoIn?.includes(i) ?? false)
 
 export const CASES: CaseStudy[] = ALL_CASES.filter((c) => c.enabled !== false)
 export const CASES_BY_SLUG = new Map(CASES.map((c) => [c.slug, c]))

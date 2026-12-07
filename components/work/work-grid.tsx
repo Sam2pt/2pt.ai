@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
-import { INDUSTRIES, WORK_SPOTLIGHTS, cardMetric, type CaseStudy, type Industry, type WorkSpotlight } from "@/lib/cases"
+import { INDUSTRIES, WORK_SPOTLIGHTS, cardMetric, inIndustry, type CaseStudy, type Industry, type WorkSpotlight } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 
@@ -35,11 +35,11 @@ export function WorkGrid({ cases }: { cases: CaseStudy[] }) {
 
   const counts = useMemo(() => {
     const m = new Map<Filter, number>([["All", cases.length]])
-    for (const c of cases) m.set(c.industry, (m.get(c.industry) ?? 0) + 1)
+    for (const c of cases) for (const i of INDUSTRIES) if (inIndustry(c, i)) m.set(i, (m.get(i) ?? 0) + 1)
     return m
   }, [cases])
 
-  const filtered = filter === "All" ? cases : cases.filter((c) => c.industry === filter)
+  const filtered = filter === "All" ? cases : cases.filter((c) => inIndustry(c, filter))
   // Spotlight cases lead full width whenever they're in the current filter.
   const spotlights = WORK_SPOTLIGHTS.flatMap((s) => {
     const c = filtered.find((x) => x.slug === s.slug)

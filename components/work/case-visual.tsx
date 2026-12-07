@@ -158,18 +158,17 @@ export function CaseVisual({
         <div
           className={`absolute ${sheet} overflow-hidden bg-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)]`}
         >
-          {bleed(
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              sizes={imgSizes}
-              priority={priority}
-              quality={90}
-              className="object-cover"
-              style={{ objectPosition: position ?? "center top" }}
-            />,
-          )}
+          {/* No parallax bleed here: graphic sheets carry type to the edge, and bleed would crop it. */}
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={imgSizes}
+            priority={priority}
+            quality={90}
+            className="object-cover"
+            style={{ objectPosition: position ?? "center top" }}
+          />
         </div>
       </div>
     )

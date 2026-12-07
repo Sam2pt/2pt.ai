@@ -3,7 +3,7 @@ import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld"
-import { INDUSTRIES, CASES } from "@/lib/cases"
+import { INDUSTRIES, CASES, inIndustry } from "@/lib/cases"
 import { CaseList, FaqList, PAGE_UPDATED, SectionHead, eyebrow, faqSchema, heading as h2 } from "@/components/location/blocks"
 import { serviceTone } from "@/lib/work-tones"
 import { SITE_URL, ORG_NAME } from "@/lib/site"
@@ -54,7 +54,7 @@ export function LocationPage({ loc }: { loc: Location }) {
   const url = `${SITE_URL}/${loc.slug}`
   const byIndustry = INDUSTRIES.map((ind) => ({
     name: ind,
-    cases: CASES.filter((c) => c.industry === ind).slice(0, 4),
+    cases: CASES.filter((c) => inIndustry(c, ind)).slice(0, 4),
   }))
   const a = loc.address
 
@@ -188,7 +188,7 @@ export function LocationPage({ loc }: { loc: Location }) {
           {/* Industries */}
           <section className="border-t border-[var(--2pt-black)]/12 pt-14 md:pt-20 pb-20 md:pb-28">
             <SectionHead kicker={`Industries`} title={`Where we do our best work.`} />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
               {byIndustry.map((ind) => (
                 <div key={ind.name} className="border-t border-[var(--2pt-black)]/15 pt-6">
                   <h3 className="text-[20px] md:text-[24px] font-semibold tracking-[-0.02em] mb-4">{ind.name}</h3>
