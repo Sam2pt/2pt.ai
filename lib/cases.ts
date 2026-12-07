@@ -465,6 +465,8 @@ const ALL_CASES: CaseStudy[] = [
       { when: "August", what: "Advent calendar lead gen opens the season." },
       { when: "20 October", what: "Christmas video and dynamic prospecting go live." },
       { when: "December", what: "Free delivery push and retargeting through peak." },
+      // Box 1124900823029 p8 (Winter & NYE Promo report, ours): 9.41x Meta ROAS, lower funnel.
+      { when: "January", what: "Winter sale retargeting returns 9.4x on Meta." },
       { when: "February", what: "Valentine’s series, with upper-funnel spend cut by 71%." },
     ],
   },
@@ -552,14 +554,15 @@ const ALL_CASES: CaseStudy[] = [
     // one-day onsite London shoot, two-camera setup, 4-5 participants, V1 then three structured feedback rounds, 3-4 min final.
     // Box 1798913680477 etc.: sector films cut from interviews (folder Exports/Interviews). Box 2051347283764: rebrand mockups.
     approach:
-      "We wrote the scripts and built a repeatable format. Sector leads on camera, in their own words. One day onsite in London. Two cameras. Four or five people per shoot. Then a first cut and three set rounds of feedback, so sign-off never drifted. Each sector got its own film in the same look. When the brand changed, we mocked up the films in the new identity and kept the system going.",
+      "We wrote the scripts and built a repeatable format. Sector leads on camera, in their own words. The launch shoot ran four days in London: fifteen interviews with thirteen sector leads, a senior associate and hero talent, plus a day of hero scenes. After that, each new sector fit a one-day shoot. Two cameras. Four or five people per shoot. Then a first cut and three set rounds of feedback, so sign-off never drifted. Each sector got its own film in the same look. When the brand changed, we mocked up the films in the new identity and kept the system going.",
     services: ["Strategy", "Creative", "Brand"],
     // Scope metrics, not results. Box Pending Approval folder 286673300736 holds six sector films:
     // 1798922036473, 1798912938978, 1798909395915, 1795660077031, 1798913680477, 1795684648228. SOW 1768636677006.
     metrics: [
       { value: "6", label: "Sector films in the first wave" },
       { value: "10", label: "Sectors, one film format for all" },
-      { value: "5", label: "Jobs, from internal comms to the rebrand" },
+      // Box 1668711198188 (Sectors Check List): 4-day London shoot, 15 interview slots, 13 sector leads.
+      { value: "13", label: "Sector leads interviewed in a four-day launch shoot" },
     ],
     deliverables: [
       "Scripts and pre-production",
@@ -588,6 +591,7 @@ const ALL_CASES: CaseStudy[] = [
     },
     // Box 1768636677006 (SOW timeline); exports created 10 Mar; 2051347283764 (Nov); 2044203183795 (Dec).
     timeline: [
+      { when: "October", what: "Four-day launch shoot in London. Fifteen interviews." },
       { when: "February", what: "Scope signed. Kickoff and script refinement." },
       { when: "Late February", what: "One-day onsite shoot in London." },
       { when: "March", what: "Six sector films exported for approval." },
@@ -1371,13 +1375,14 @@ const ALL_CASES: CaseStudy[] = [
     challenge:
       "Motive Partners invests in and builds financial technology companies. Its thinking lived in decks and long reports. Its website no longer matched the business it had become. It did not want a roster of agencies. It wanted one team that could carry the whole story, from research to film to the front door.",
     approach:
-      "It ran as one partnership, not a string of jobs. We designed the Motive Labs research reports on banking, payments and insurance. We made the Motive Create intro film and the AGM video. We rebuilt the website in a five-phase, 16-week programme from moodboard to migration, with SEO across every page and an SEM plan. Careers and a newsletter followed. One team, one voice, every touchpoint.",
+      "It ran as one partnership, not a string of jobs. We designed the Motive Labs research reports on banking, payments and insurance. We made the Motive Create intro film and the AGM video. We rebuilt the website in a five-phase, 16-week programme from moodboard to migration, with SEO across every page and an SEM plan. Careers and a newsletter followed. For portfolio company Tegra118 we launched Google Search and SEO, and clicks came in at $1.36 against a $3.55 financial services benchmark. One team, one voice, every touchpoint.",
     services: ["Strategy", "Creative", "Technology", "SEO"],
     // Box: website SOW 904797935277 (5 phases, 16 weeks); report layouts 711398330340, 711397744498; Motive Create film 861272687305; careers SOW 958379182665; 2019 (711400934381) to Nov 2022 (1072716044190). Dashboards unconfirmed: not counted.
     metrics: [
-      { value: "3+ years", label: "One partnership, research to recruitment" },
+      // Box 784604527211 slide 2 (Marketing Overview_Oolys_Tegra118, ours): CPC $1.36 vs $3.55 benchmark, 804k impressions, 16k+ unique visitors.
+      { value: "62%", label: "Below the financial services cost per click, Tegra118 search launch" },
       { value: "6", label: "Workstreams run by one team" },
-      { value: "16 weeks", label: "Website rebuild, moodboard to migration" },
+      { value: "3+ years", label: "One partnership, research to recruitment" },
     ],
     deliverables: [
       "Motive Labs research report design: banking, payments and insurance",
@@ -1385,6 +1390,7 @@ const ALL_CASES: CaseStudy[] = [
       "Website design, build and migration on a modern stack",
       "Keyword analysis, on-page SEO and SEM strategy",
       "Careers site and newsletter",
+      "Google Search and SEO launch for portfolio company Tegra118",
     ],
     tools: ["Strategy", "Creative", "Technology", "SEO"],
     featured: false,
@@ -1403,7 +1409,7 @@ const ALL_CASES: CaseStudy[] = [
         { value: "3", label: "Research reports: banking, payments, insurance" },
         { value: "2", label: "Films: Motive Create and the AGM" },
         { value: "5", label: "Phases in the website rebuild" },
-        { value: "1", label: "Team across every touchpoint" },
+        { value: "16k+", label: "Unique visitors from search for Tegra118" },
       ],
     },
     // Motive Labs report layouts (Box 711397744498, 711398330340).
@@ -1424,6 +1430,7 @@ const ALL_CASES: CaseStudy[] = [
       { when: "Film", what: "The Motive Create intro and the AGM video." },
       { when: "Website", what: "Five phases in 16 weeks, moodboard to migration, SEO on every page." },
       { when: "People", what: "A careers site and a newsletter." },
+      { when: "Portfolio", what: "Search and SEO launch for Tegra118, 62% under the category cost per click." },
     ],
   },
   {
