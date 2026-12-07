@@ -87,6 +87,10 @@ export type CaseStudy = {
     caption: string
     pages: [SiteScrollPage, SiteScrollPage]
   }
+  /** The one idea the work turned on, set large on the case page. */
+  insight?: string
+  /** What happened: a results paragraph plus extra proof points beyond the headline three. */
+  results?: { title: string; body: string; points?: { value: string; label: string }[] }
   /** Optional client logo, shown in place of the typed name on the homepage. */
   logo?: { src: string; width: number; height: number }
   /** Optional reel of vertical films as they ran in feed. */
@@ -162,6 +166,18 @@ const ALL_CASES: CaseStudy[] = [
         },
       ],
     },
+    insight: "One global account, sixteen markets. India for scale, Western markets for intent.",
+    results: {
+      title: "A quarter that ran every day.",
+      body:
+        "Moving boosting from four days a week to every day changed the account. In one quarter, paid support delivered 81.5 million impressions, 4.3 million engagements and 224,000 clicks across 16 markets, with Instagram carrying 80% of the engagement. The International Day of Persons with Disabilities film beat its YouTube forecast by 42%, with 608,646 views. Organic reach held at 2.2 million a month with no paid support at all.",
+      points: [
+        { value: "4.3M", label: "Engagements in one quarter" },
+        { value: "224K", label: "Clicks in the same quarter" },
+        { value: "608K", label: "YouTube views on the IDPD film" },
+        { value: "80%", label: "Of the quarter’s engagement from Instagram" },
+      ],
+    },
   },
   {
     slug: "harken-sweets",
@@ -223,6 +239,16 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/harken-sweets/harken-walmart-halloween.mp4", poster: "/videos/work/harken-sweets/harken-walmart-halloween.jpg", label: "Walmart Halloween" },
       ],
     },
+    insight: "A shelf is won before the shopper reaches the aisle.",
+    results: {
+      title: "From audit to retail growth partner.",
+      body:
+        "Our audit found 30% of keyword spend going to low performers and no retargeting at all. We rebuilt the account around the full funnel, took back the listing with an official storefront, and ran Halloween, holiday, New Year and Valentine’s pushes across Walmart and Amazon. The work earned a renewal as Harken’s retail growth partner, optimising every day across both retailers.",
+      points: [
+        { value: "2", label: "Retailers run as one system: Walmart and Amazon" },
+        { value: "Daily", label: "Optimisation under the renewed partnership" },
+      ],
+    },
   },
   {
     slug: "barker-beds",
@@ -280,6 +306,18 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/barker-beds/barker-holiday-puppy.mp4", poster: "/videos/work/barker-beds/barker-holiday-puppy.jpg", label: "Holiday gifting" },
       ],
     },
+    insight: "People who finished the quiz bought like customers, not browsers. So the quiz became the front door for paid media.",
+    results: {
+      title: "The perfect month.",
+      body:
+        "By February the rebuilt engine was running at full speed. Shopify growth hit 74% year on year, with more orders and bigger baskets, and media came in under budget and on target. Meta reach grew more than five-fold from October to January as costs per thousand fell, and engagement peaked at over 723,000 in February. A puppy bundle and wider keyword coverage were lined up next.",
+      points: [
+        { value: "$134k", label: "Media spend, against a $150k budget" },
+        { value: "1.42%", label: "Conversion rate, against a 1% benchmark" },
+        { value: "723k+", label: "Meta engagements in February" },
+        { value: "5x", label: "Meta reach, October to January" },
+      ],
+    },
   },
   {
     slug: "dreamies",
@@ -332,6 +370,12 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/dreamies/dreamies-loved-by-cats.mp4", poster: "/videos/work/dreamies/dreamies-loved-by-cats.jpg", label: "Loved by cats" },
       ],
     },
+    insight: "Two minutes, no voiceover. Music and supers do all the talking.",
+    results: {
+      title: "A format Mars keeps coming back to.",
+      body:
+        "Double Dreamies set the format: a music-led hype film and two cut-downs, built from the brand’s own assets and its influencer wins. Mars briefed the next cycle to go bolder and more iconic, so each film builds on the last.",
+    },
   },
   {
     slug: "pedigree",
@@ -381,6 +425,12 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/pedigree/pedigree-pome.mp4", poster: "/videos/work/pedigree/pedigree-pome.jpg", label: "Puppy film" },
         { src: "/videos/work/pedigree/pedigree-ecosystem.mp4", poster: "/videos/work/pedigree/pedigree-ecosystem.jpg", label: "Ecosystem explainer" },
       ],
+    },
+    insight: "Connect to Grow is where Pedigree’s year gets sold. The films have to do the selling.",
+    results: {
+      title: "Booked again for the next cycle.",
+      body:
+        "Three films and an ecosystem explainer, approved in 4K for every market. The brand film tackled the myths with Waltham science and showed the good Pedigree does for shelter dogs. The oral care film made Dentastix the simple answer. The puppy film mapped the whole start of life. Mars booked us again for the 2027 oral care film.",
     },
   },
   {
@@ -437,6 +487,16 @@ const ALL_CASES: CaseStudy[] = [
         },
       ],
     },
+    insight: "The brand’s name was one of the hardest search terms in English. So we set out to own it.",
+    results: {
+      title: "Reach, followers and the word this.",
+      body:
+        "Paid social delivered 1.9 million impressions in a single month. Two months of follower campaigns added 3,246 new followers at $1.22 per new potential customer. Search and content kept working the name until THIS outranked the dictionary for the word “this”. The brand went on to become Europe’s largest independent vegan food company.",
+      points: [
+        { value: "2", label: "Films: a blind taste test and a first birthday" },
+        { value: "3", label: "Platforms, one job each: TikTok, Facebook, Instagram" },
+      ],
+    },
   },
   {
     slug: "declaration-partners",
@@ -488,6 +548,16 @@ const ALL_CASES: CaseStudy[] = [
           path: "/private-investments/",
           alt: "Declaration Partners private investments portfolio",
         },
+      ],
+    },
+    insight: "Investors decide in seconds. The site had to explain four strategies at a glance.",
+    results: {
+      title: "A platform that kept pace with the firm.",
+      body:
+        "The site launched as the firm’s front door, then grew with it. Nine projects shipped across four years: a strategy workshop, imagery direction, a digital elevation programme, SEO and LinkedIn strategy, a podcast identity and a home for every episode. Monthly support kept it secure, fast and found. In 2026 we planned a structured handover, so the team runs the platform without us.",
+      points: [
+        { value: "4", label: "Strategies on one platform" },
+        { value: "Monthly", label: "Analytics insights sent to the team" },
       ],
     },
   },
@@ -556,6 +626,18 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/kyndryl/kyndryl-ai-maturity-retail.mp4", poster: "/videos/work/kyndryl/kyndryl-ai-maturity-retail.jpg", label: "AI Maturity, Retail" },
       ],
     },
+    insight: "Creative has to move as fast as the data, or the data is wasted.",
+    results: {
+      title: "Seventy million impressions, one model.",
+      body:
+        "Across the pilot, the media model delivered over 71 million impressions and more than 455,000 clicks. Paid search ran at a 6.7% click-through rate on $86,679 of spend. Paid social drew 39,773 clicks from 771,685 impressions. YouTube and Display carried the scale, with 70.6 million impressions and 382,119 clicks on $119,217.",
+      points: [
+        { value: "70.6M", label: "YouTube and Display impressions" },
+        { value: "382K", label: "YouTube and Display clicks" },
+        { value: "33.9K", label: "Paid search clicks" },
+        { value: "39.8K", label: "Paid social clicks" },
+      ],
+    },
   },
   {
     slug: "accenture",
@@ -610,6 +692,15 @@ const ALL_CASES: CaseStudy[] = [
     secondaryImageSrc: "/images/work/accenture/accenture-portal-events.jpg",
     // Official logo from Box (754700441585), recoloured black for light fields.
     logo: { src: "/brand/clients/accenture-logo-black.png", width: 1760, height: 466 },
+    insight: "Members came for one paper or one event. Every click before that was friction.",
+    results: {
+      title: "A portal rebuilt around what members came for.",
+      body:
+        "We rebuilt the portal for more than 600 paying members around discovery, search and a clear content taxonomy, on mobile, desktop and tablet. Then we launched it to members properly, with launch emails, flyers, a sales deck and social cards, so the new portal arrived with a reason to come back.",
+      points: [
+        { value: "4", label: "Launch channels: email, print, sales and social" },
+      ],
+    },
   },
   {
     slug: "fielden",
@@ -646,6 +737,18 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/fielden/fielden-hero.jpg",
     imagePosition: "40% center",
     secondaryImageSrc: "/images/work/fielden/fielden-ad-movement.jpg",
+    insight: "Bold statics with a clear offer beat video for sign-ups.",
+    results: {
+      title: "A direct community, built from almost nothing.",
+      body:
+        "The launch went live in May. In the first 11 days the campaigns delivered 1.4 million impressions at a $0.98 CPM against a $1.89 forecast, and lead gen ran at about a third of its forecast cost per lead. By the end of the month, 5,610 people had signed up at $1.02 each. Over the summer, How We Farm films drove link click-through rates above 3%, and Regenerative Farming carousels passed a million impressions.",
+      points: [
+        { value: "$0.98", label: "CPM in launch week, against a $1.89 forecast" },
+        { value: "3.25%", label: "Link click-through on How We Farm films" },
+        { value: "1.02M", label: "Impressions on Regenerative Farming carousels" },
+        { value: "2", label: "Audiences tested: Urban Trendsetters, Whisky Connoisseurs" },
+      ],
+    },
   },
   {
     slug: "prosapient",
@@ -693,6 +796,16 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/prosapient/prosapient-experts.mp4", poster: "/videos/work/prosapient/prosapient-experts.jpg", label: "Instant access to experts" },
       ],
     },
+    insight: "Tell the future like an editorial, not an ad. Concept over UI. Human in the loop.",
+    results: {
+      title: "On stage in 16 days.",
+      body:
+        "The film went from kickoff to final in 16 days, on fixed daily milestones and four live review calls, with a professional voiceover and delivery in every ratio. It was built for one moment: proSapient’s vision, told to senior private equity investors live on stage at a technology showcase.",
+      points: [
+        { value: "5", label: "Acts: problem, dataset, signal, intelligence, experts" },
+        { value: "Every", label: "Ratio delivered, with and without captions" },
+      ],
+    },
   },
   {
     slug: "motive-partners",
@@ -729,6 +842,18 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/motive-partners/motive-report-charts.jpg",
     imagePosition: "center",
     secondaryImageSrc: "/images/work/motive-partners/motive-report-cover.jpg",
+    insight: "One team that knows the whole business beats a roster that knows one brief.",
+    results: {
+      title: "Six workstreams, one partner.",
+      body:
+        "Over more than three years we carried Motive’s story across every surface: research reports on banking, payments and insurance, the Motive Create film and the AGM video, a rebuilt website with SEO across every page, careers and a newsletter. Each piece built on the last, because the same team made all of it.",
+      points: [
+        { value: "3", label: "Research reports: banking, payments, insurance" },
+        { value: "2", label: "Films: Motive Create and the AGM" },
+        { value: "5", label: "Phases in the website rebuild" },
+        { value: "1", label: "Team across every touchpoint" },
+      ],
+    },
   },
   {
     slug: "shandy-shack",
@@ -766,6 +891,18 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/shandy-shack/shandy-label.jpg",
     imagePosition: "center",
     secondaryImageSrc: "/images/work/shandy-shack/shandy-shirt.jpg",
+    insight: "The checkout is where people actually decide. So that is where the brand had to be.",
+    results: {
+      title: "A retail media playbook, written on a challenger.",
+      body:
+        "Over two months on Sainsbury’s Nectar360, $1,124 of spend bought 819,763 impressions, 364 clicks and 247 sales, at $3.31 a sale. The Check Out Before You Go placement drove record daily sales for the brand. We fixed search so Shandy Shack finally showed for shandy, and found which flavours converted. About a year later, SHS Drinks, the owner of WKD and Shloer, bought the brand.",
+      points: [
+        { value: "247", label: "Sales from $1,124 of spend" },
+        { value: "$3.31", label: "Cost per sale" },
+        { value: "364", label: "Clicks from 819,763 impressions" },
+        { value: "6", label: "Retail media placements tested side by side" },
+      ],
+    },
   },
   {
     slug: "complyadvantage",
@@ -805,6 +942,16 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/complyadvantage/comply-thumbnail.jpg",
     imagePosition: "center",
     secondaryImageSrc: "/images/work/complyadvantage/comply-homepage.jpg",
+    insight: "Compliance teams read every word. The site had to be as precise as the product.",
+    results: {
+      title: "A front door that matched the momentum.",
+      body:
+        "The new site launched with a homepage built on one clear claim: the leader in AI-driven fraud and AML risk detection. A dedicated SEO plan protected rankings through the migration, and Parse.ly went in to show what content worked. After launch we kept shipping product pages and motion. Today ComplyAdvantage says it serves more than 3,000 firms in 75 countries.",
+      points: [
+        { value: "$20M", label: "Goldman Sachs investment, extending the Series C" },
+        { value: "75", label: "Countries the platform serves today" },
+      ],
+    },
   },
   {
     slug: "moments-of-space",
@@ -841,6 +988,12 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/moments-of-space/mos-paths.jpg",
     imagePosition: "center 20%",
     secondaryImageSrc: "/images/work/moments-of-space/mos-walking-mode.jpg",
+    insight: "Five ad platforms, one question: what actually drives a download?",
+    results: {
+      title: "Launch, measured in one place.",
+      body:
+        "Launch reporting for Moments of Space sits in one Looker Studio dashboard. Meta, Google Ads, TikTok, Apple Search Ads and Google Play feed a single view with app downloads at the top. The insight report turns that view into what to do next, channel by channel.",
+    },
   },
   {
     slug: "yazoo",
@@ -893,6 +1046,18 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/yazoo/yazoo-mixing-flavours.mp4", poster: "/videos/work/yazoo/yazoo-mixing-flavours.jpg", label: "Mixing flavours" },
         { src: "/videos/work/yazoo/yazoo-asmr.mp4", poster: "/videos/work/yazoo/yazoo-asmr.jpg", label: "ASMR" },
         { src: "/videos/work/yazoo/yazoo-flute.mp4", poster: "/videos/work/yazoo/yazoo-flute.jpg", label: "Flute" },
+      ],
+    },
+    insight: "Boost only what organic has already proved.",
+    results: {
+      title: "Small budgets, big numbers.",
+      body:
+        "Trend-led posts went out every week. The ones the audience picked up got a small boost, never a big one. By March the TikTok channel had 57,800 followers and 727,200 likes. The Intro Dance post reached 194,300 views on a $317 boost at a $1.66 CPM, and The best drink reached 149,800 on the same budget. When Yazoo took social in-house, we handed over every account clean.",
+      points: [
+        { value: "57.8K", label: "TikTok followers" },
+        { value: "727K", label: "TikTok likes" },
+        { value: "150K", label: "Views on a second $317 boost" },
+        { value: "$2.20", label: "CPM on that boost" },
       ],
     },
   },
@@ -949,6 +1114,18 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/fortnum-mason/fortnum-tea.mp4", poster: "/videos/work/fortnum-mason/fortnum-tea.jpg", label: "Tea" },
       ],
     },
+    insight: "Video won the attention. Retargeting closed the sale.",
+    results: {
+      title: "Christmas, paid for many times over.",
+      body:
+        "Between 20 October and 31 December the Christmas programme reached 9.6 million people with 98 million impressions on about $358,000 of spend, and drove $4.3M in revenue. The advent calendar campaign alone brought in 6,100 leads and 631 purchases. Makers of Merriment reached 4 million people. For Valentine’s, spend at the top of the funnel fell by 71% and purchases still rose, from 53 to 94.",
+      points: [
+        { value: "98M", label: "Impressions, October to December" },
+        { value: "6.1k", label: "Advent calendar leads, 631 purchases" },
+        { value: "4M", label: "People reached by Makers of Merriment" },
+        { value: "+77%", label: "Valentine’s purchases on 71% less upper-funnel spend" },
+      ],
+    },
   },
   {
     slug: "ncr",
@@ -995,6 +1172,12 @@ const ALL_CASES: CaseStudy[] = [
         { src: "/videos/work/ncr/ncr-scaling-kitchen.mp4", poster: "/videos/work/ncr/ncr-scaling-kitchen.jpg", label: "Insight to decision" },
         { src: "/videos/work/ncr/ncr-scaling-cafe.mp4", poster: "/videos/work/ncr/ncr-scaling-cafe.jpg", label: "In the restaurant" },
       ],
+    },
+    insight: "Buyers don’t buy AI. They buy what it does in their store or restaurant.",
+    results: {
+      title: "One story, in every format a buyer meets.",
+      body:
+        "The films take NCR’s data and AI services out of the abstract and into checkouts, kitchens and cafés. The brochures carry the same story into the sales room, and the AI as a Service web copy carries it online. Three services, explained the same way everywhere.",
     },
   },
 ]

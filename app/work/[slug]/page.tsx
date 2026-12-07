@@ -176,12 +176,64 @@ export default async function CasePage({
           </section>
         </div>
 
+        {/* The insight: one idea, set large */}
+        {c.insight ? (
+          <section aria-label="The insight" className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 pb-20 md:pb-28">
+            <div className="border-t border-[var(--2pt-black)]/10 pt-12 md:pt-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-16">
+              <p className="md:col-span-3 flex items-center gap-2 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45 h-fit">
+                <span aria-hidden className="w-2 h-2" style={{ backgroundColor: tone.bg }} />
+                The insight
+              </p>
+              <p className="md:col-span-9 text-[28px] md:text-[44px] min-[1920px]:text-[52px] font-medium tracking-[-0.03em] leading-[1.1] text-[var(--2pt-black)] [text-wrap:balance]">
+                {c.insight}
+              </p>
+            </div>
+          </section>
+        ) : null}
+
         {/* Optional recorded pass through the client's live site */}
         {c.siteScroll || c.reel ? (
           <div className="mb-20 md:mb-28">
             {c.siteScroll ? <SiteScroll site={c.siteScroll} tone={tone} client={c.client} /> : null}
             {c.reel ? <VideoReel reel={c.reel} tone={tone} client={c.client} /> : null}
           </div>
+        ) : null}
+
+        {/* What happened: results narrative and extra proof points */}
+        {c.results ? (
+          <section aria-label="What happened" className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 pb-20 md:pb-28">
+            <div className="border-t border-[var(--2pt-black)]/10 pt-12 md:pt-16 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
+              <div className="md:col-span-5">
+                <p className="flex items-center gap-2 mb-6 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45">
+                  <span aria-hidden className="w-2 h-2" style={{ backgroundColor: tone.bg }} />
+                  What happened
+                </p>
+                <h2 className="text-[32px] md:text-[44px] font-medium tracking-[-0.03em] leading-[1.05] text-[var(--2pt-black)] [text-wrap:balance]">
+                  {c.results.title}
+                </h2>
+              </div>
+              <div className="md:col-span-7">
+                <p className="text-[17px] md:text-[19px] min-[1920px]:text-[20px] leading-[1.6] text-[var(--2pt-black)]/80 [text-wrap:pretty]">
+                  {c.results.body}
+                </p>
+                {c.results.points?.length ? (
+                  <dl className="mt-10 grid grid-cols-2 gap-px bg-[var(--2pt-black)]/10 border border-[var(--2pt-black)]/10">
+                    {c.results.points.map((pt) => (
+                      <div key={pt.label} className="bg-[var(--2pt-offwhite)] p-5 md:p-6">
+                        <dt className="sr-only">{pt.label}</dt>
+                        <dd className="text-[28px] md:text-[36px] font-medium tracking-[-0.03em] leading-none tabular-nums text-[var(--2pt-black)]">
+                          {pt.value}
+                        </dd>
+                        <p aria-hidden className="mt-3 text-[10px] md:text-[11px] font-mono tracking-[0.18em] uppercase leading-[1.5] text-[var(--2pt-black)]/50">
+                          {pt.label}
+                        </p>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+              </div>
+            </div>
+          </section>
         ) : null}
 
         {/* Optional pull quote: neutral, marked by a rule in the case's colour */}
