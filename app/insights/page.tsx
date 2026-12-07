@@ -3,12 +3,12 @@ import { FloatingNav } from "@/components/ui/floating-nav"
 import { InsightsSection } from "@/components/sections/insights-section"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { PlaybookFeature } from "@/components/insights/playbook-feature"
+import { SITE_URL } from "@/lib/site"
 
-const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/insights`
 
 export const metadata: Metadata = {
-  title: "Insights. Points of view from the studio.",
+  title: "Insights on marketing in the AI era",
   description:
     "Positions the Two Point Technologies team has taken on marketing in the AI era. The full nine live in the Playbook.",
   alternates: { canonical: PAGE_URL },

@@ -12,6 +12,7 @@
  * threading callbacks.
  */
 
+import { track } from "@/lib/analytics"
 import { useEffect, useState, type FormEvent } from "react"
 import { X, ArrowUpRight } from "lucide-react"
 
@@ -33,6 +34,7 @@ export function ContactModal() {
     const onOpen = () => {
       setOpen(true)
       setState("idle")
+      track("contact_open", { page: window.location.pathname })
     }
     window.addEventListener(OPEN_EVENT, onOpen)
     return () => window.removeEventListener(OPEN_EVENT, onOpen)
@@ -81,9 +83,11 @@ export function ContactModal() {
         throw new Error(json.error ?? `Server responded ${res.status}`)
       }
       setState("sent")
+      track("generate_lead", { page: window.location.pathname })
       form.reset()
     } catch (err) {
       setState("error")
+      track("contact_error")
       setErrorMsg(err instanceof Error ? err.message : "unknown error")
     }
   }

@@ -9,6 +9,8 @@ import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 import { SiteScroll } from "@/components/work/site-scroll"
 import { VideoReel } from "@/components/work/video-reel"
+import { SITE_URL } from "@/lib/site"
+import { JsonLd, breadcrumbs } from "@/components/seo/json-ld"
 
 /**
  * /work/[slug] — individual case page.
@@ -17,7 +19,13 @@ import { VideoReel } from "@/components/work/video-reel"
  * preview-quality and pixelate at banner scale.
  */
 
-const SITE_URL = "https://2pt.ai"
+
+/** Lead plus the headline metric, trimmed to fit a search snippet. */
+function caseDescription(c: NonNullable<ReturnType<typeof getCase>>) {
+  const m = c.metrics[0]
+  const s = m ? `${c.lead} ${m.value} ${m.label.charAt(0).toLowerCase()}${m.label.slice(1)}.` : c.lead
+  return s.length > 158 ? c.lead : s
+}
 
 export function generateStaticParams() {
   return CASES.map((c) => ({ slug: c.slug }))
@@ -33,15 +41,15 @@ export async function generateMetadata({
   if (!c) return { title: "Work · Two Point Technologies" }
   const url = `${SITE_URL}/work/${c.slug}`
   return {
-    title: `${c.client}. ${c.title} · 2pt case study`,
-    description: c.lead,
+    title: `${c.client} case study: ${c.title.replace(/\.$/, "")}`,
+    description: caseDescription(c),
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
       title: `${c.client}. ${c.title}`,
-      description: c.lead,
-      images: ["/opengraph-image"],
+      description: caseDescription(c),
+      images: c.imageSrc ? [c.imageSrc] : ["/opengraph-image"],
     },
   }
 }
@@ -63,6 +71,25 @@ export default async function CasePage({
   return (
     <>
       <FloatingNav />
+      <JsonLd
+        data={[
+          {
+            "@type": "CreativeWork",
+            "@id": `${SITE_URL}/work/${c.slug}#case`,
+            name: `${c.client}: ${c.title}`,
+            headline: c.title,
+            description: c.lead,
+            url: `${SITE_URL}/work/${c.slug}`,
+            image: c.imageSrc ? `${SITE_URL}${c.imageSrc}` : undefined,
+            genre: "Case study",
+            creator: { "@id": `${SITE_URL}#organization` },
+            publisher: { "@id": `${SITE_URL}#organization` },
+            about: { "@type": "Organization", name: c.brand ? `${c.client} (${c.brand})` : c.client },
+            keywords: [...c.services, c.sector].join(", "),
+          },
+          breadcrumbs([["Home", "/"], ["Work", "/work"], [c.client, `/work/${c.slug}`]]),
+        ]}
+      />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
         <div className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
           {/* Masthead: type leads, image stays small so source quality never shows */}

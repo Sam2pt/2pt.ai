@@ -3,10 +3,10 @@ import Link from "next/link"
 import { FAQ, FAQ_CATEGORIES, type FAQItem } from "@/lib/faq"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
+import { SITE_URL } from "@/lib/site"
 
 // Each answer is quoted alone by search and AI assistants, so it must stand alone.
 
-const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/faq`
 
 export const metadata: Metadata = {

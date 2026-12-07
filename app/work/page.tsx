@@ -4,19 +4,19 @@ import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { CASES } from "@/lib/cases"
 import { WorkGrid } from "@/components/work/work-grid"
+import { SITE_URL } from "@/lib/site"
 
-const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/work`
 
 export const metadata: Metadata = {
-  title: "Work. Case studies from 2pt.",
+  title: "Case studies: creative, marketing and AI work for global brands",
   description:
     "Selected work from Two Point Technologies, the integrated innovation studio. Brands taken from brief to in-market across strategy, creative, media and performance, customer intelligence and technology.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "website",
     url: PAGE_URL,
-    title: "Work. Case studies from 2pt.",
+    title: "Case studies: creative, marketing and AI work for global brands",
     description:
       "Brands taken from brief to in-market by Two Point Technologies.",
     images: ["/opengraph-image"],

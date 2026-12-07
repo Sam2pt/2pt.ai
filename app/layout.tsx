@@ -1,13 +1,12 @@
 import React from "react"
 import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@/components/seo/analytics"
 import { Grain } from "@/components/ui/grain"
 import { ContactModal } from "@/components/ui/contact-modal"
 import { CursorGlow } from "@/components/ui/cursor-glow"
-import { FAQ } from "@/lib/faq"
-import { GLOSSARY } from "@/lib/glossary"
 import { SERVICES } from "@/lib/services"
+import { SITE_URL, SITE_NAME, ORG_NAME } from "@/lib/site"
 import "./globals.css"
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -22,15 +21,12 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 // Brand constants — single source of truth for SEO / GEO surfaces.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const SITE_URL = "https://2pt.ai"
-const SITE_NAME = "2PT"
-const ORG_NAME = "Two Point Technologies"
 const TAGLINE = "The integrated innovation studio for the intelligent age."
 const SUMMARY =
   "Two Point Technologies is the integrated innovation studio for the intelligent age. We take brands from brief to in-market: strategy, creative, media and the software underneath. Forward-deployed pods of marketers, AI engineers and data engineers sit inside the client's stack. The client owns the system."
 // Kept under 158 chars so it renders whole in Google snippets and social cards.
 const SHORT_SUMMARY =
-  "The integrated innovation studio for the intelligent age. Market activation from brief to in-market: strategy, creative, media and software. Owned by you."
+  "The integrated innovation studio. A creative, marketing and AI agency in New York and London: strategy, creative, media and software, brief to in-market."
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Metadata — comprehensive, market-leading. Includes title template, OG,
@@ -40,8 +36,9 @@ const SHORT_SUMMARY =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | The integrated innovation studio for the intelligent age`,
-    template: `%s | ${SITE_NAME} · ${ORG_NAME}`,
+    // Leads with the words buyers search: creative, marketing, AI agency, New York.
+    default: `${SITE_NAME} | Creative, marketing and AI agency in New York and London`,
+    template: `%s | ${SITE_NAME}`,
   },
   description: SHORT_SUMMARY,
   applicationName: SITE_NAME,
@@ -91,10 +88,8 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: SITE_URL,
-    languages: { "en-US": SITE_URL, "en-GB": SITE_URL },
-  },
+  // Canonicals are set per page. A canonical here would be inherited by any
+  // page that forgot its own and point it at the homepage.
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -126,6 +121,13 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
+  },
+  // Search Console and Bing Webmaster Tools ownership. Bing also feeds ChatGPT search.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
   manifest: "/site.webmanifest",
   icons: {
@@ -305,71 +307,6 @@ const websiteSchema = {
   description: SHORT_SUMMARY,
   publisher: { "@id": `${SITE_URL}#organization` },
   inLanguage: "en-US",
-  // Sitelinks Searchbox target — Google + AI-search parses this to offer
-  // in-site search from result cards. Uses /faq as the search surface
-  // because that's where the buyer-question corpus lives.
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/faq?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
-}
-
-// FAQPage — derived from the canonical FAQ corpus in lib/faq.ts.
-// Emitting the entire 29-question corpus (rather than a hand-picked 6) widens
-// the surface area for FAQ rich results and AI-search citations.
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": `${SITE_URL}#faq`,
-  url: `${SITE_URL}/faq`,
-  mainEntity: FAQ.map((f) => ({
-    "@type": "Question",
-    name: f.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: f.answer,
-    },
-  })),
-}
-
-// HowTo — the four-phase method, as shown in the homepage method section.
-const howToSchema = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "@id": `${SITE_URL}#how-we-work`,
-  name: "How to take a product or brand from brief to in-market",
-  description:
-    "The four-phase method Two Point Technologies uses for every engagement: Discover, Define, Design, Deploy. The client owns everything built.",
-  step: [
-    {
-      "@type": "HowToStep",
-      position: 1,
-      name: "Discover",
-      text: "Weeks 1 to 2. Audit the function, the stack and the market until the real picture is clear. Outputs: function and stack audit, audience and competitor view, operating-model diagnosis.",
-    },
-    {
-      "@type": "HowToStep",
-      position: 2,
-      name: "Define",
-      text: "Weeks 2 to 4. Write the brief, the measurement model and a build plan the CFO can read. Outputs: strategy and brief, measurement framework, prioritised build plan.",
-    },
-    {
-      "@type": "HowToStep",
-      position: 3,
-      name: "Design",
-      text: "Weeks 4 to 10. Creative, media and software built together by one mixed team inside the client's stack. Outputs: creative and content, media plan and bidding systems, custom tooling and agents.",
-    },
-    {
-      "@type": "HowToStep",
-      position: 4,
-      name: "Deploy",
-      text: "Week 10 onward. Ship it live, run it alongside the client team, then hand it over with training, documentation and IP transfer.",
-    },
-  ],
 }
 
 // LocalBusiness × 2 — discoverable for "AI agency New York" / "AI agency London".
@@ -463,152 +400,6 @@ const personSchema = {
   ],
 }
 
-// Article — frames the homepage as a citable explainer on the studio.
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "@id": `${SITE_URL}#homepage-article`,
-  headline:
-    "The integrated innovation studio for the intelligent age: how Two Point Technologies takes brands from brief to in-market",
-  description: SUMMARY,
-  url: SITE_URL,
-  mainEntityOfPage: SITE_URL,
-  image: `${SITE_URL}/opengraph-image`,
-  author: { "@id": `${SITE_URL}#sam-gormley` },
-  publisher: { "@id": `${SITE_URL}#organization` },
-  inLanguage: "en-US",
-  datePublished: "2026-01-15",
-  dateModified: new Date().toISOString().split("T")[0],
-  articleSection: "Market activation",
-  keywords: [
-    "integrated innovation studio",
-    "market activation",
-    "go-to-market",
-    "product launch",
-    "retail media",
-    "creative systems",
-    "GEO",
-    "customer intelligence",
-    "marketing technology",
-    "Claude Partner Network",
-  ].join(", "),
-  about: [
-    { "@id": `${SITE_URL}#organization` },
-    { "@id": `${SITE_URL}#service` },
-  ],
-}
-
-// Product suite — three SoftwareApplication entities. Each gets its own
-// citable @id so AI search engines can return them as named products when
-// asked things like "what is Chedder" or "what tools exist for GEO".
-function productSchema({
-  id,
-  name,
-  category,
-  description,
-  alternateNames,
-  productUrl,
-}: {
-  id: string
-  name: string
-  category: string
-  description: string
-  alternateNames?: string[]
-  productUrl?: string
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": `${SITE_URL}#${id}`,
-    name,
-    alternateName: alternateNames,
-    applicationCategory: category,
-    operatingSystem: "Cross-platform",
-    url: productUrl ?? `${SITE_URL}/#products`,
-    sameAs: productUrl ? [productUrl] : undefined,
-    image: `${SITE_URL}/opengraph-image`,
-    description,
-    brand: { "@id": `${SITE_URL}#organization` },
-    manufacturer: { "@id": `${SITE_URL}#organization` },
-    provider: { "@id": `${SITE_URL}#organization` },
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        description: "Deployed inside engagement; price scoped per client",
-      },
-    },
-  }
-}
-
-const chedderSchema = productSchema({
-  id: "chedder",
-  name: "Chedder",
-  category: "MarketingApplication",
-  productUrl: "https://chedder.2pt.ai",
-  description:
-    "Chedder is Two Point Technologies' complete GEO audit for DTC brands, live at chedder.2pt.ai. It runs the exact questions shoppers ask ChatGPT, Perplexity and Google for a category, then shows whether the brand shows up in the AI answer, where AI sends shoppers instead, and the specific schema and content fixes to close each gap.",
-  alternateNames: [
-    "GEO audit",
-    "AEO audit",
-    "Generative engine audit",
-    "AI search audit",
-    "LLM citation audit",
-    "DTC GEO audit",
-  ],
-})
-
-const lumenSchema = productSchema({
-  id: "lumen",
-  name: "Lumen",
-  category: "BusinessApplication",
-  productUrl: "https://lumen.2pt.ai",
-  description:
-    "Lumen is Two Point Technologies' productised customer intelligence platform, live at lumen.2pt.ai. It scores every customer cohort on growth, share and trend in real time, so hot segments earn more spend and cooling segments get diagnosed before they break.",
-  alternateNames: [
-    "Customer intelligence platform",
-    "Audience segment AI",
-    "Cohort scoring platform",
-  ],
-})
-
-const conduitSchema = productSchema({
-  id: "conduit",
-  name: "Conduit",
-  category: "BusinessApplication",
-  description:
-    "Conduit is Two Point Technologies' productised marketing-ops plumbing. It links Slack, Monday, CRM, retail-media platforms and creative pipelines into one curated, opinionated workflow stack. Pre-wired and plug-and-play.",
-  alternateNames: [
-    "Marketing-ops plumbing",
-    "Cross-stack alerts",
-    "Slack Monday integration",
-  ],
-})
-
-// DefinedTermSet — emits the glossary corpus as a navigable set of terms.
-// Each DefinedTerm is structured so LLMs can cite an authoritative definition
-// of the underlying concept (embedded AI engineering, GEO, agentic AI, etc.).
-const definedTermSetSchema = {
-  "@context": "https://schema.org",
-  "@type": "DefinedTermSet",
-  "@id": `${SITE_URL}#glossary`,
-  name: "Two Point Technologies. Glossary",
-  description:
-    "The vocabulary of market activation as Two Point Technologies uses it: go-to-market, retail media, creative systems, customer intelligence, GEO and the technology underneath.",
-  url: `${SITE_URL}/glossary`,
-  inDefinedTermSet: { "@id": `${SITE_URL}#glossary` },
-  hasDefinedTerm: GLOSSARY.map((t) => ({
-    "@type": "DefinedTerm",
-    "@id": `${SITE_URL}/glossary#${t.id}`,
-    name: t.term,
-    alternateName: t.alsoKnownAs,
-    description: t.shortDef,
-    url: `${SITE_URL}/glossary#${t.id}`,
-    inDefinedTermSet: `${SITE_URL}#glossary`,
-  })),
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Root layout
 // ─────────────────────────────────────────────────────────────────────────────
@@ -624,7 +415,6 @@ export default function RootLayout({
       className={`scroll-smooth ${geist.variable} ${geistMono.variable}`}
     >
       <head>
-        <link rel="canonical" href={SITE_URL} />
         <link rel="alternate" type="application/llms.txt" href="/llms.txt" />
         {/* Structured data — combined into a single @graph for cleaner indexing */}
         <script
@@ -633,19 +423,14 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@graph": [
+                // Site-wide entities only. Page-specific schema (FAQ, glossary,
+                // method, products, cases) lives on the page that shows it.
                 organizationSchema,
                 professionalServiceSchema,
                 websiteSchema,
                 personSchema,
                 nyOfficeSchema,
                 londonOfficeSchema,
-                howToSchema,
-                articleSchema,
-                chedderSchema,
-                lumenSchema,
-                conduitSchema,
-                faqSchema,
-                definedTermSetSchema,
               ],
             }),
           }}

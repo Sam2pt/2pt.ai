@@ -189,18 +189,18 @@ export function ContactSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-10 pb-12 border-b border-[var(--2pt-white)]/10">
             {/* New York */}
             <div>
-              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-accent-soft)] font-mono uppercase mb-4">
+              <a href="/new-york" className="block text-[10px] tracking-[0.3em] text-[var(--2pt-accent-soft)] font-mono uppercase mb-4 hover:text-[var(--2pt-white)] transition-colors duration-500">
                 New York
-              </div>
+              </a>
               <div className="text-base text-[var(--2pt-white)] leading-relaxed">447 Broadway</div>
               <div className="text-sm text-[var(--2pt-white)]/55 leading-relaxed">NY 10013</div>
             </div>
 
             {/* London */}
             <div>
-              <div className="text-[10px] tracking-[0.3em] text-[var(--2pt-accent-soft)] font-mono uppercase mb-4">
+              <a href="/london" className="block text-[10px] tracking-[0.3em] text-[var(--2pt-accent-soft)] font-mono uppercase mb-4 hover:text-[var(--2pt-white)] transition-colors duration-500">
                 London
-              </div>
+              </a>
               <div className="text-base text-[var(--2pt-white)] leading-relaxed">45 Fitzroy Street</div>
               <div className="text-sm text-[var(--2pt-white)]/55 leading-relaxed">Fitzrovia W1D 3BW</div>
             </div>
@@ -246,6 +246,8 @@ export function ContactSection() {
             {[
               ["Work", "/work"],
               ["Services", "/services"],
+              ["New York", "/new-york"],
+              ["London", "/london"],
               ["Studio", "/studio"],
               ["Insights", "/insights"],
               ["FAQ", "/faq"],

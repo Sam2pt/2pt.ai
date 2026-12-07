@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { FloatingNav } from "@/components/ui/floating-nav"
+import { SITE_URL } from "@/lib/site"
 
 /**
  * /playbook: private-link doc surfacing how the studio works.
@@ -11,7 +12,6 @@ import { FloatingNav } from "@/components/ui/floating-nav"
  * this is an operating manual, not marketing copy.
  */
 
-const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/playbook`
 
 export const metadata: Metadata = {

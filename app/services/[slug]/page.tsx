@@ -7,8 +7,18 @@ import { SERVICES, getService } from "@/lib/services"
 import { displayYear, getCase, type CaseStudy } from "@/lib/cases"
 import { serviceTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
+import { SITE_URL } from "@/lib/site"
+import { JsonLd, breadcrumbs } from "@/components/seo/json-ld"
 
-const SITE_URL = "https://2pt.ai"
+
+// The phrase buyers search for each discipline, used in the page title.
+const SEARCH_NAME: Record<string, string> = {
+  strategy: "Marketing strategy agency",
+  creative: "Creative agency",
+  media: "Media and performance marketing agency",
+  "customer-intelligence": "Customer intelligence and analytics agency",
+  technology: "Technology and AI agency",
+}
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }))
@@ -24,7 +34,7 @@ export async function generateMetadata({
   if (!s) return { title: "Services · 2pt" }
   const url = `${SITE_URL}/services/${s.slug}`
   return {
-    title: `${s.name}. ${s.tagline} · 2pt`,
+    title: `${SEARCH_NAME[s.slug] ?? `${s.name} agency`} in New York and London`,
     description: s.lead,
     alternates: { canonical: url },
     openGraph: {
@@ -66,6 +76,26 @@ export default async function ServicePage({
   return (
     <>
       <FloatingNav />
+      <JsonLd
+        data={[
+          {
+            "@type": "Service",
+            "@id": `${SITE_URL}/services/${s.slug}#service`,
+            name: s.name,
+            serviceType: s.name,
+            description: s.lead,
+            url: `${SITE_URL}/services/${s.slug}`,
+            provider: { "@id": `${SITE_URL}#organization` },
+            areaServed: [
+              { "@type": "City", name: "New York" },
+              { "@type": "City", name: "London" },
+              { "@type": "Country", name: "United States" },
+              { "@type": "Country", name: "United Kingdom" },
+            ],
+          },
+          breadcrumbs([["Home", "/"], ["Services", "/services"], [s.name, `/services/${s.slug}`]]),
+        ]}
+      />
       <main className="relative min-h-screen bg-[var(--2pt-offwhite)] text-[var(--2pt-black)]">
         <header className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12">
           <div className="pt-32 md:pt-40 pb-16 md:pb-24">

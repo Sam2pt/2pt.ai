@@ -4,12 +4,12 @@ import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
 import { SERVICES } from "@/lib/services"
 import { serviceTone } from "@/lib/work-tones"
+import { SITE_URL } from "@/lib/site"
 
-const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/services`
 
 export const metadata: Metadata = {
-  title: "Services. The disciplines a modern CMO runs.",
+  title: "Marketing, creative, media and AI services",
   description:
     "Strategy, creative, media and performance, customer intelligence and technology. Five disciplines, one studio, taking brands from brief to in-market.",
   alternates: { canonical: PAGE_URL },

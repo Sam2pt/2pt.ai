@@ -219,6 +219,20 @@ export const FAQ: FAQItem[] = [
     answer:
       "Sam Gormley founded Two Point Technologies in 2017 and is the CEO. The studio works from New York and London with clients including Mars, Yamaha and Fortnum & Mason.",
   },
+  {
+    id: "2pt-not-2point-agency",
+    category: "about",
+    question: "Is 2PT the same as 2POINT Agency?",
+    answer:
+      "No. 2PT is Two Point Technologies, a creative, marketing and technology studio at 447 Broadway in New York and 45 Fitzroy Street in London, online at 2pt.ai. It is not connected to 2POINT Agency, which is a separate company.",
+  },
+  {
+    id: "creative-agency-new-york",
+    category: "about",
+    question: "Is 2PT a creative agency in New York?",
+    answer:
+      "Yes. 2PT is a creative, marketing and AI agency with its US studio at 447 Broadway in SoHo, New York, and a second studio in London. One team runs strategy, creative, media and technology for brands including Mars Petcare, Yamaha, Kyndryl and Accenture.",
+  },
 ]
 
 export const FAQ_CATEGORIES: { id: FAQItem["category"]; label: string }[] = [

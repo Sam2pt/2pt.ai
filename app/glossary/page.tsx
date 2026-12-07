@@ -3,6 +3,7 @@ import Link from "next/link"
 import { GLOSSARY, GLOSSARY_GROUPS } from "@/lib/glossary"
 import { FloatingNav } from "@/components/ui/floating-nav"
 import { ContactCTA } from "@/components/ui/contact-cta"
+import { SITE_URL } from "@/lib/site"
 
 /**
  * /glossary. The page-of-record for the studio's vocabulary. Each term is a
@@ -10,7 +11,6 @@ import { ContactCTA } from "@/components/ui/contact-cta"
  * DefinedTermSet JSON-LD scoped to /glossary.
  */
 
-const SITE_URL = "https://2pt.ai"
 const PAGE_URL = `${SITE_URL}/glossary`
 
 const DESCRIPTION =
