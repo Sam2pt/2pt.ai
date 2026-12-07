@@ -705,6 +705,21 @@ const ALL_CASES: CaseStudy[] = [
         { value: "4", label: "Launch channels: email, print, sales and social" },
       ],
     },
+    // Pages from the AIMBI WordPress mockups (Box 710539691976), cropped to the screen.
+    reel: {
+      aspect: "16/9",
+      eyebrow: "The portal",
+      title: "Built around what members came for.",
+      caption: "Login, homepage, events and the research library, designed to Accenture brand guidelines and built on WordPress.",
+      clips: [
+        { src: "/images/work/accenture/accenture-gallery-login.jpg", label: "Members area" },
+        { src: "/images/work/accenture/accenture-gallery-home.jpg", label: "Homepage" },
+        { src: "/images/work/accenture/accenture-gallery-events.jpg", label: "Events" },
+        { src: "/images/work/accenture/accenture-gallery-member-login.jpg", label: "Members area, alternate" },
+        { src: "/images/work/accenture/accenture-gallery-research.jpg", label: "Research and insights" },
+        { src: "/images/work/accenture/accenture-gallery-research-detail.jpg", label: "Research library" },
+      ],
+    },
   },
   {
     slug: "fielden",
@@ -873,6 +888,19 @@ const ALL_CASES: CaseStudy[] = [
         { value: "1", label: "Team across every touchpoint" },
       ],
     },
+    // Motive Labs report layouts (Box 711397744498, 711398330340).
+    reel: {
+      aspect: "1/1",
+      eyebrow: "Research",
+      title: "Thinking, made readable.",
+      caption: "Motive Labs reports on challenger banks, fintech funding and cyber insurance, designed to carry the firm’s point of view.",
+      clips: [
+        { src: "/images/work/motive-partners/motive-gallery-challenger-banks.jpg", label: "Challenger banks" },
+        { src: "/images/work/motive-partners/motive-gallery-fintech-funding.jpg", label: "Fintech funding" },
+        { src: "/images/work/motive-partners/motive-gallery-cyber-insurance.jpg", label: "Cyber and insurance" },
+        { src: "/images/work/motive-partners/motive-gallery-cyber-data.jpg", label: "Cyber, in data" },
+      ],
+    },
   },
   {
     slug: "shandy-shack",
@@ -984,6 +1012,17 @@ const ALL_CASES: CaseStudy[] = [
       points: [
         { value: "$20M", label: "Goldman Sachs investment, extending the Series C" },
         { value: "75", label: "Countries the platform serves today" },
+      ],
+    },
+    // Our website designs (Box 1019859907903, 1019856240527).
+    reel: {
+      aspect: "16/9",
+      eyebrow: "The site",
+      title: "One clear claim, front and centre.",
+      caption: "The homepage and insights designs, built to win US buyers and keep compliance teams reading.",
+      clips: [
+        { src: "/images/work/complyadvantage/comply-homepage.jpg", label: "Homepage" },
+        { src: "/images/work/complyadvantage/comply-web2.jpg", label: "Insights" },
       ],
     },
   },
