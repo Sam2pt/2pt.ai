@@ -54,7 +54,6 @@ const GRAPHIC_CASES = new Set<string>([
   "motive-partners",
   "kyndryl",
   "declaration-partners",
-  "moments-of-space",
   "ncr",
   "complyadvantage",
 ])

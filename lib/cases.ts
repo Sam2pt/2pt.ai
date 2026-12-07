@@ -96,11 +96,12 @@ export type CaseStudy = {
   /** Optional reel of vertical films as they ran in feed. */
   reel?: {
     /** Tile shape. Defaults to 9/16 (feed). */
-    aspect?: "9/16" | "16/9" | "1/1"
+    aspect?: "9/16" | "16/9" | "1/1" | "4/5"
     eyebrow: string
     title: string
     caption: string
-    clips: { src: string; poster: string; label: string }[]
+    /** Films (mp4, with a poster) or stills (jpg/png); stills show as a grid. */
+    clips: { src: string; poster?: string; label: string }[]
   }
   /** Soft-delete switch. Defaults to true. */
   enabled?: boolean
@@ -227,16 +228,19 @@ const ALL_CASES: CaseStudy[] = [
     imageSrc: "/images/work/harken-sweets/harken-bars-fan.jpg",
     imagePosition: "center 40%",
     secondaryImageSrc: "/images/work/harken-sweets/harken-valentines.jpg",
-    // 8s cuts from Box 1857890750208, 1891549684068, 1664649222039 (360p preview).
+    // Spots (Box 1857890750208, 1891549684068, 1664649222039) and Walmart storefront loops (Box 1599518850371, 1599521142355, 1599523113051), 360p preview.
     reel: {
       aspect: "16/9",
       eyebrow: "In market",
       title: "Small bar, big shelf.",
-      caption: "Spots from the Walmart push: We Shrunk The Bar, Tastes Just Like The Real Thing and the Halloween candy aisle.",
+      caption: "Spots and Walmart storefront loops, from We Shrunk The Bar to the checkout banner.",
       clips: [
         { src: "/videos/work/harken-sweets/harken-shrunk.mp4", poster: "/videos/work/harken-sweets/harken-shrunk.jpg", label: "We Shrunk The Bar" },
+        { src: "/videos/work/harken-sweets/harken-store-caramel.mp4", poster: "/videos/work/harken-sweets/harken-store-caramel.jpg", label: "Storefront: caramel" },
         { src: "/videos/work/harken-sweets/harken-tastes.mp4", poster: "/videos/work/harken-sweets/harken-tastes.jpg", label: "Tastes just like the real thing" },
+        { src: "/videos/work/harken-sweets/harken-store-chocolate.mp4", poster: "/videos/work/harken-sweets/harken-store-chocolate.jpg", label: "Storefront: chocolate" },
         { src: "/videos/work/harken-sweets/harken-walmart-halloween.mp4", poster: "/videos/work/harken-sweets/harken-walmart-halloween.jpg", label: "Walmart Halloween" },
+        { src: "/videos/work/harken-sweets/harken-store-checkout.mp4", poster: "/videos/work/harken-sweets/harken-store-checkout.jpg", label: "Now available at checkout" },
       ],
     },
     insight: "A shelf is won before the shopper reaches the aisle.",
@@ -749,6 +753,21 @@ const ALL_CASES: CaseStudy[] = [
         { value: "2", label: "Audiences tested: Urban Trendsetters, Whisky Connoisseurs" },
       ],
     },
+    // Our launch lead gen test, Movement vs Revolution (Box folder 279926619697).
+    reel: {
+      aspect: "4/5",
+      eyebrow: "The test",
+      title: "Movement or Revolution?",
+      caption: "The launch lead gen test: two messages, three cuts each, run side by side to find what made people sign up.",
+      clips: [
+        { src: "/images/work/fielden/fielden-movement-1a.jpg", label: "Movement, photo" },
+        { src: "/images/work/fielden/fielden-movement-1b.jpg", label: "Movement, close-up" },
+        { src: "/images/work/fielden/fielden-movement-2.jpg", label: "Movement, bold static" },
+        { src: "/images/work/fielden/fielden-revolution-1a.jpg", label: "Revolution, photo" },
+        { src: "/images/work/fielden/fielden-revolution-1b.jpg", label: "Revolution, close-up" },
+        { src: "/images/work/fielden/fielden-revolution-2.jpg", label: "Revolution, bold static" },
+      ],
+    },
   },
   {
     slug: "prosapient",
@@ -903,6 +922,21 @@ const ALL_CASES: CaseStudy[] = [
         { value: "6", label: "Retail media placements tested side by side" },
       ],
     },
+    // Pages from our design concepts deck (Box 711741868026).
+    reel: {
+      aspect: "16/9",
+      eyebrow: "Concepts",
+      title: "Built to work on screen and on shelf.",
+      caption: "Digital activation concepts from the innovation project: cans, bottle, taps and merch, designed as one system.",
+      clips: [
+        { src: "/images/work/shandy-shack/shandy-concept-p5.jpg", label: "IPA-Lemonade can" },
+        { src: "/images/work/shandy-shack/shandy-concept-p6.jpg", label: "The range" },
+        { src: "/images/work/shandy-shack/shandy-concept-p7.jpg", label: "Bottle" },
+        { src: "/images/work/shandy-shack/shandy-concept-p9.jpg", label: "On tap" },
+        { src: "/images/work/shandy-shack/shandy-concept-p10.jpg", label: "Merch" },
+        { src: "/images/work/shandy-shack/shandy-concept-p13.jpg", label: "Merch colourways" },
+      ],
+    },
   },
   {
     slug: "complyadvantage",
@@ -957,22 +991,23 @@ const ALL_CASES: CaseStudy[] = [
     slug: "moments-of-space",
     industry: "Technology & finance",
     client: "Moments of Space",
-    sector: "Wellness tech · App launch",
+    sector: "Wellness tech · Celebrity app launch",
     year: "2024",
-    title: "One dashboard for Gwyneth Paltrow’s meditation app launch.",
+    title: "Measuring the launch of Gwyneth Paltrow’s meditation app.",
     lead:
-      "Launch analytics across five ad platforms for the eyes-open meditation app Gwyneth Paltrow co-owns.",
+      "Gwyneth Paltrow came on as co-owner. We built the analytics that showed what was really driving downloads.",
     challenge:
-      "Moments of Space was relaunching as an eyes-open meditation app, with Gwyneth Paltrow joining as co-owner. The launch would run across five ad platforms at once. The team needed one view of what was driving downloads, and a clear read on where to put the next dollar.",
+      "Moments of Space was relaunching as the eyes-open meditation app, with Gwyneth Paltrow joining as co-owner and global community director. A celebrity launch draws attention everywhere at once: press, podcasts, paid social and the app stores. Spend would run across five ad platforms. The team needed to know which of it was turning attention into downloads, and fast.",
     approach:
-      "We built a single launch dashboard in Looker Studio that pulls Meta, Google Ads, TikTok, Apple Search Ads and Google Play into one view, with app downloads as the north star. Then we wrote an actionable insight report on what each channel was delivering and what to do next.",
+      "We built one launch dashboard in Looker Studio, pulling Meta, Google Ads, TikTok, Apple Search Ads and Google Play into a single view, with app downloads as the north star. Every launch asset, from the Gwyneth-led films to the static adapts, could be read against the same number. Then we wrote an actionable insight report: what each channel was really delivering, and where the next dollar should go.",
     services: ["Customer intelligence", "Technology"],
     // Box: invoice 2171389972771 (Dashboard Development and Actionable Insight Report), dashboard spec 1488195681408. Paltrow co-owner, launch 13 Mar 2024: PR Newswire.
     // No download figures are public or in Box: none claimed. App Store screenshots are the client's product, used as the visual.
+    // Paltrow co-owner with equity and a role in strategy: The Drum (3 Apr 2024); co-owner and global community director: The Guardian; launch 13 Mar 2024: PR Newswire.
     metrics: [
-      { value: "5", label: "Ad platforms in one launch dashboard" },
-      { value: "1", label: "North star: app downloads" },
-      { value: "1", label: "Actionable insight report for the launch team" },
+      { value: "Co-owner", label: "Gwyneth Paltrow, with equity and a role in strategy" },
+      { value: "5", label: "Ad platforms read as one launch" },
+      { value: "1", label: "North star for every channel: app downloads" },
     ],
     deliverables: [
       "Launch dashboard spec and build in Looker Studio",
@@ -985,14 +1020,30 @@ const ALL_CASES: CaseStudy[] = [
     accent: "rose",
     primitive: "orb",
     slideLayout: "split",
-    imageSrc: "/images/work/moments-of-space/mos-paths.jpg",
-    imagePosition: "center 20%",
-    secondaryImageSrc: "/images/work/moments-of-space/mos-walking-mode.jpg",
-    insight: "Five ad platforms, one question: what actually drives a download?",
+    imageSrc: "/images/work/moments-of-space/mos-gwyneth-shoot.jpg",
+    imagePosition: "center 35%",
+    secondaryImageSrc: "/images/work/moments-of-space/mos-gp-ripple.jpg",
+    insight: "Celebrity buys attention everywhere at once. The hard part is knowing which attention turns into a download.",
     results: {
-      title: "Launch, measured in one place.",
+      title: "Every channel, one number.",
       body:
-        "Launch reporting for Moments of Space sits in one Looker Studio dashboard. Meta, Google Ads, TikTok, Apple Search Ads and Google Play feed a single view with app downloads at the top. The insight report turns that view into what to do next, channel by channel.",
+        "The launch landed with Gwyneth Paltrow front and centre, and coverage from The Guardian and The Drum to TechRadar and Grazia. Behind it, every platform reported into one view, so the team could see which channels and which creative were turning that attention into downloads, and act on it.",
+      points: [
+        { value: "5+", label: "Titles covered the launch: The Guardian, The Drum, TechRadar, Grazia, Yahoo" },
+        { value: "3", label: "Creative routes read side by side: Open your eyes, Awareness of Sound, Any moment" },
+      ],
+    },
+    // Launch creative supplied by the client (Box 257424524584): the campaign we measured, not ours.
+    reel: {
+      aspect: "4/5",
+      eyebrow: "The launch",
+      title: "Open your eyes to a new reality.",
+      caption: "The launch campaign we measured across Meta, Google, TikTok, Apple Search Ads and Google Play.",
+      clips: [
+        { src: "/images/work/moments-of-space/mos-ad-any-moment.jpg", label: "Meditate in any moment" },
+        { src: "/images/work/moments-of-space/mos-ad-awareness-of-sound.jpg", label: "Awareness of Sound, read by Gwyneth Paltrow" },
+        { src: "/images/work/moments-of-space/mos-ad-open-your-eyes.jpg", label: "Open your eyes" },
+      ],
     },
   },
   {
