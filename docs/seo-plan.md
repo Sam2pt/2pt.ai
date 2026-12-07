@@ -106,13 +106,13 @@ Prestige shops like Huge, R/GA, Instrument and Code and Theory mostly don't rank
 
 ## 5. Tracking
 
-The code is in and turns on when these Netlify environment variables are set (Site configuration → Environment variables), followed by a redeploy:
+**Set up December 2026.**
 
-| Variable | Value | Where to get it |
-|---|---|---|
-| `NEXT_PUBLIC_GA_ID` | `G-XXXXXXX` | GA4 → Admin → Data streams → Web → Measurement ID |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | the token only | Search Console → Add property → HTML tag method |
-| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | the token only | Bing Webmaster Tools → Add site → Meta tag (or import from Search Console and skip this) |
+- **GA4:** account "Two Point Technologies", property "2pt.ai", web stream `https://www.2pt.ai`, measurement ID `G-R0KGMZYY56`. Time zone New York, currency USD. Optional data sharing with Google is off.
+- **Search Console:** URL-prefix property `https://www.2pt.ai/`, verified by HTML meta tag.
+- **Bing Webmaster Tools:** import the site from Search Console. No tag is needed.
+
+The GA4 ID and the Search Console token are public by design, since they ship in every page. They live in code (`components/seo/analytics.tsx` and `app/layout.tsx`). The env vars `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` override them if they're ever needed.
 
 **What gets measured:**
 - Page views, including in-app navigation.

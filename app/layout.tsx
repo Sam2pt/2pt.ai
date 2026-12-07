@@ -124,7 +124,8 @@ export const metadata: Metadata = {
   },
   // Search Console and Bing Webmaster Tools ownership. Bing also feeds ChatGPT search.
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    // Search Console, URL-prefix property https://www.2pt.ai/. Public by design.
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "8xywW89prKdSlcAP_01m-sqtbTu1-VnlWv4CapYmjGo",
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
       ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
       : undefined,

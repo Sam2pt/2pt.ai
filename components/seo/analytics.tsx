@@ -4,7 +4,8 @@ import Script from "next/script"
 import { useEffect } from "react"
 
 /**
- * Google Analytics 4, loaded only when NEXT_PUBLIC_GA_ID is set (Netlify env).
+ * Google Analytics 4. The measurement ID is public (it ships in every page),
+ * so it lives here; NEXT_PUBLIC_GA_ID can override it.
  *
  * Consent Mode v2: analytics storage is denied by default for UK and EEA
  * visitors (GA sends cookieless pings there) and granted elsewhere. Page views
@@ -15,7 +16,8 @@ import { useEffect } from "react"
  * Custom events: see lib/analytics.ts.
  */
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID
+// GA4 property "2pt.ai" (account Two Point Technologies). Env var overrides it.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-R0KGMZYY56"
 
 // UK + EEA + Switzerland, where analytics cookies need consent.
 const CONSENT_REGIONS = [
