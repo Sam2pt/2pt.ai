@@ -191,6 +191,35 @@ export default async function CasePage({
           </section>
         ) : null}
 
+        {/* How it ran: the engagement, step by step */}
+        {c.timeline?.length ? (
+          <section aria-label="How it ran" className="max-w-[1200px] min-[1920px]:max-w-[1440px] mx-auto px-6 md:px-12 pb-20 md:pb-28">
+            <p className="flex items-center gap-2 mb-8 md:mb-10 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--2pt-black)]/45">
+              <span aria-hidden className="w-2 h-2" style={{ backgroundColor: tone.bg }} />
+              How it ran
+            </p>
+            <ol
+              className={`grid grid-cols-1 gap-px bg-[var(--2pt-black)]/10 border border-[var(--2pt-black)]/10 ${
+                c.timeline.length >= 5 ? "md:grid-cols-5" : c.timeline.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"
+              }`}
+            >
+              {c.timeline.map((step, i) => (
+                <li key={step.when} className="bg-[var(--2pt-offwhite)] p-5 md:p-6 flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono tabular-nums tracking-[0.2em] text-[var(--2pt-black)]/35">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span aria-hidden className="h-px flex-1 mx-3 bg-[var(--2pt-black)]/10" />
+                    <span aria-hidden className="w-1.5 h-1.5" style={{ backgroundColor: i === c.timeline!.length - 1 ? tone.bg : "rgba(10,10,12,0.2)" }} />
+                  </div>
+                  <p className="text-[13px] font-mono tracking-[0.12em] uppercase text-[var(--2pt-black)]/70">{step.when}</p>
+                  <p className="text-[15px] md:text-[16px] leading-[1.5] text-[var(--2pt-black)]/80 [text-wrap:pretty]">{step.what}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
         {/* Optional recorded pass through the client's live site */}
         {c.siteScroll || c.reel ? (
           <div className="mb-20 md:mb-28">
