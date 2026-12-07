@@ -202,7 +202,8 @@ export function ContactSection() {
                 London
               </a>
               <div className="text-base text-[var(--2pt-white)] leading-relaxed">45 Fitzroy Street</div>
-              <div className="text-sm text-[var(--2pt-white)]/55 leading-relaxed">Fitzrovia W1D 3BW</div>
+              <div className="text-sm text-[var(--2pt-white)]/55 leading-relaxed">4th Floor, Silverstream House</div>
+              <div className="text-sm text-[var(--2pt-white)]/55 leading-relaxed">Fitzrovia W1T 6EB</div>
             </div>
 
             {/* Contact */}

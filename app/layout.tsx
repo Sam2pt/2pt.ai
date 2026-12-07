@@ -230,9 +230,9 @@ const organizationSchema = {
     },
     {
       "@type": "PostalAddress",
-      streetAddress: "45 Fitzroy Street",
+      streetAddress: "4th Floor, Silverstream House, 45 Fitzroy Street",
       addressLocality: "London",
-      postalCode: "W1D 3BW",
+      postalCode: "W1T 6EB",
       addressCountry: "GB",
     },
   ],
@@ -356,9 +356,9 @@ const londonOfficeSchema = {
   priceRange: "$$$$",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "45 Fitzroy Street",
+    streetAddress: "4th Floor, Silverstream House, 45 Fitzroy Street",
     addressLocality: "London",
-    postalCode: "W1D 3BW",
+    postalCode: "W1T 6EB",
     addressCountry: "GB",
   },
   geo: {

@@ -83,7 +83,7 @@ export function LocationPage({ loc }: { loc: Location }) {
             parentOrganization: { "@id": `${SITE_URL}#organization` },
             address: {
               "@type": "PostalAddress",
-              streetAddress: a.street,
+              streetAddress: a.building ? `${a.building}, ${a.street}` : a.street,
               addressLocality: a.locality,
               ...(a.region ? { addressRegion: a.region } : {}),
               postalCode: a.postalCode,
@@ -233,6 +233,7 @@ export function LocationPage({ loc }: { loc: Location }) {
             <address className="md:col-span-7 not-italic grid grid-cols-1 sm:grid-cols-2 gap-8 text-[15px] md:text-[17px] leading-[1.6]">
               <div>
                 <p className={`${eyebrow} mb-3`}>Address</p>
+                {a.building ? <p>{a.building}</p> : null}
                 <p>{a.street}</p>
                 <p>{a.locality}{a.region ? `, ${a.region}` : ""} {a.postalCode}</p>
                 <p className="text-[var(--2pt-black)]/55">{a.area}</p>

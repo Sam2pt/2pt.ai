@@ -210,7 +210,7 @@ export const FAQ: FAQItem[] = [
     category: "about",
     question: "Where is Two Point Technologies based?",
     answer:
-      "Two Point Technologies has offices in New York (447 Broadway, NY 10013) and London (45 Fitzroy Street, Fitzrovia W1D 3BW). The studio was founded in 2017 and has around 30 people across strategy, creative, media, data and engineering.",
+      "Two Point Technologies has offices in New York (447 Broadway, NY 10013) and London (4th Floor, Silverstream House, 45 Fitzroy Street, Fitzrovia W1T 6EB). The studio was founded in 2017 and has around 30 people across strategy, creative, media, data and engineering.",
   },
   {
     id: "who-founded-2pt",

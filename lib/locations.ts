@@ -17,7 +17,8 @@ export type Location = {
   description: string
   h1: [string, string]
   intro: string
-  address: { street: string; locality: string; region?: string; postalCode: string; country: string; area: string }
+  /** building: floor and building name, shown above the street and joined into the schema streetAddress. */
+  address: { building?: string; street: string; locality: string; region?: string; postalCode: string; country: string; area: string }
   mapsUrl: string
   /** What the team does from this office, in search language, linked to services. */
   offer: { name: string; service: string; line: string }[]
@@ -138,13 +139,14 @@ export const LOCATIONS: Location[] = [
     intro:
       "We are a studio of marketers, creatives and engineers at 45 Fitzroy Street in Fitzrovia. Strategy, creative, media and the software underneath, run as one team. UK and global brands come to us to launch, to grow, and to build the AI tools their marketing runs on.",
     address: {
+      building: "4th Floor, Silverstream House",
       street: "45 Fitzroy Street",
       locality: "London",
-      postalCode: "W1D 3BW",
+      postalCode: "W1T 6EB",
       country: "GB",
       area: "Fitzrovia",
     },
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=45+Fitzroy+Street+London+W1D+3BW",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Silverstream+House+45+Fitzroy+Street+London+W1T+6EB",
     offer: [
       {
         name: "Creative agency",
@@ -176,7 +178,7 @@ export const LOCATIONS: Location[] = [
     faqs: [
       {
         q: "Where is 2PT’s London office?",
-        a: "At 45 Fitzroy Street, London W1D 3BW, in Fitzrovia. Our other studio is at 447 Broadway in New York.",
+        a: "On the 4th floor of Silverstream House, 45 Fitzroy Street, London W1T 6EB, in Fitzrovia. Our other studio is at 447 Broadway in New York.",
       },
       {
         q: "What kind of agency is 2PT?",

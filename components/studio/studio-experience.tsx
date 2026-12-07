@@ -66,7 +66,7 @@ const alpha = (hex: string, a: number) =>
 
 const OFFICES = [
   { city: "New York", short: "NYC", tz: "America/New_York", address: "447 Broadway, NY 10013", area: "SoHo", image: "/images/studio/nyc-taxi.jpg", position: "center 62%" },
-  { city: "London", short: "LDN", tz: "Europe/London", address: "45 Fitzroy Street, W1D 3BW", area: "Fitzrovia", image: "/images/studio/london-buses.jpg", position: "center 55%" },
+  { city: "London", short: "LDN", tz: "Europe/London", address: "45 Fitzroy Street, W1T 6EB", area: "Fitzrovia", image: "/images/studio/london-buses.jpg", position: "center 55%" },
 ] as const
 
 const SHIPPED_FOR = [
