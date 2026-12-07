@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
-import { INDUSTRIES, WORK_SPOTLIGHT, cardMetric, type CaseStudy, type Industry } from "@/lib/cases"
+import { INDUSTRIES, WORK_SPOTLIGHTS, cardMetric, type CaseStudy, type Industry, type WorkSpotlight } from "@/lib/cases"
 import { caseTone } from "@/lib/work-tones"
 import { CaseVisual } from "@/components/work/case-visual"
 
@@ -40,9 +40,12 @@ export function WorkGrid({ cases }: { cases: CaseStudy[] }) {
   }, [cases])
 
   const filtered = filter === "All" ? cases : cases.filter((c) => c.industry === filter)
-  // The spotlight case leads full width whenever it's in the current filter.
-  const spotlight = filtered.find((c) => c.slug === WORK_SPOTLIGHT.slug)
-  const shown = spotlight ? filtered.filter((c) => c !== spotlight) : filtered
+  // Spotlight cases lead full width whenever they're in the current filter.
+  const spotlights = WORK_SPOTLIGHTS.flatMap((s) => {
+    const c = filtered.find((x) => x.slug === s.slug)
+    return c ? [{ spot: s, case: c }] : []
+  })
+  const shown = filtered.filter((c) => !spotlights.some((s) => s.case === c))
   const gridRef = useRef<HTMLDivElement>(null)
   useCardParallax(gridRef, filter)
   const options: Filter[] = ["All", ...INDUSTRIES.filter((i) => counts.get(i))]
@@ -83,7 +86,9 @@ export function WorkGrid({ cases }: { cases: CaseStudy[] }) {
         {filtered.length} {filtered.length === 1 ? "case" : "cases"} shown
       </p>
 
-      {spotlight ? <SpotlightPanel key={`spot-${filter}`} case={spotlight} /> : null}
+      {spotlights.map((s, i) => (
+        <SpotlightPanel key={`${s.case.slug}-${filter}`} case={s.case} spot={s.spot} reverse={i % 2 === 1} />
+      ))}
 
       {/* With an odd count, the last card spans both tablet columns so no row is ragged. */}
       <div ref={gridRef} key={filter} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 min-[1920px]:gap-8 animate-[fadeIn_0.5s_ease-out]">
@@ -131,26 +136,26 @@ function useCardParallax(ref: React.RefObject<HTMLDivElement | null>, key: strin
 }
 
 /** Full-width featured card. The face does the validating; the copy stays short. */
-function SpotlightPanel({ case: c }: { case: CaseStudy }) {
+function SpotlightPanel({ case: c, spot, reverse }: { case: CaseStudy; spot: WorkSpotlight; reverse: boolean }) {
   const tone = caseTone(c.slug)
-  const metrics = c.metrics.slice(0, 3)
+  const [hero, ...rest] = (spot.metrics ?? c.metrics).slice(0, 3)
   return (
     <Link
       href={`/work/${c.slug}`}
       aria-label={`Open the ${c.client} case study`}
       className="group mb-5 md:mb-6 min-[1920px]:mb-8 grid grid-cols-1 lg:grid-cols-12 overflow-hidden border border-[var(--2pt-black)]/10 bg-[var(--2pt-white)] transition-transform duration-500 ease-out hover:-translate-y-1 motion-reduce:transition-none animate-[fadeIn_0.5s_ease-out]"
     >
-      <div className="relative lg:col-span-7 aspect-[4/3] md:aspect-[16/9] lg:aspect-auto lg:min-h-[560px] overflow-hidden bg-[var(--2pt-black)]">
+      <div className={`relative lg:col-span-7 aspect-[4/3] md:aspect-[16/9] lg:aspect-auto lg:min-h-[560px] overflow-hidden bg-[var(--2pt-black)] ${reverse ? "lg:order-2" : ""}`}>
         <div className="absolute inset-0 case-ken-burns">
           <Image
-            src={WORK_SPOTLIGHT.image}
-            alt={`${WORK_SPOTLIGHT.validator.replace("Co-owned by ", "")} for ${c.client}`}
+            src={spot.image}
+            alt={spot.alt}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 60vw"
             quality={88}
             className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-            style={{ objectPosition: WORK_SPOTLIGHT.imagePosition }}
+            style={{ objectPosition: spot.imagePosition }}
           />
         </div>
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
@@ -158,7 +163,7 @@ function SpotlightPanel({ case: c }: { case: CaseStudy }) {
           Featured case
         </span>
         <p className="absolute bottom-5 left-5 md:bottom-7 md:left-7 text-white text-[13px] md:text-[15px] font-medium tracking-[-0.01em]">
-          {WORK_SPOTLIGHT.validator}
+          {spot.validator}
         </p>
       </div>
 
@@ -174,19 +179,34 @@ function SpotlightPanel({ case: c }: { case: CaseStudy }) {
           {c.title}
         </p>
 
-        <dl className="mt-auto pt-10 grid grid-cols-3 gap-4 md:gap-6 border-t border-[var(--2pt-black)]/10">
-          {metrics.map((m) => (
-            <div key={m.label} className="pt-6">
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="text-[22px] md:text-[30px] font-medium tracking-[-0.03em] leading-none tabular-nums text-[var(--2pt-black)] whitespace-nowrap">
-                {m.value}
-              </dd>
-              <p aria-hidden className="mt-2 text-[9px] md:text-[10px] font-mono tracking-[0.16em] uppercase leading-[1.4] text-[var(--2pt-black)]/50">
-                {m.label}
+        {/* One hero number, two supporting ones */}
+        <div className="mt-auto pt-10 border-t border-[var(--2pt-black)]/10">
+          {hero ? (
+            <div className="pt-6">
+              <p className="font-semibold tracking-[-0.045em] leading-[0.9] tabular-nums text-[var(--2pt-black)] whitespace-nowrap" style={{ fontSize: "clamp(56px, 6vw, 104px)" }}>
+                {hero.value}
+              </p>
+              <p className="mt-3 max-w-[340px] text-[11px] font-mono tracking-[0.18em] uppercase leading-[1.5] text-[var(--2pt-black)]/55">
+                {hero.label}
               </p>
             </div>
-          ))}
-        </dl>
+          ) : null}
+          {rest.length ? (
+            <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-[var(--2pt-black)]/10">
+              {rest.map((m) => (
+                <div key={m.label} className="pt-5">
+                  <dt className="sr-only">{m.label}</dt>
+                  <dd className="font-medium tracking-[-0.035em] leading-none tabular-nums text-[var(--2pt-black)] whitespace-nowrap" style={{ fontSize: "clamp(28px, 2.6vw, 44px)" }}>
+                    {m.value}
+                  </dd>
+                  <p aria-hidden className="mt-2.5 text-[10px] font-mono tracking-[0.16em] uppercase leading-[1.45] text-[var(--2pt-black)]/50">
+                    {m.label}
+                  </p>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
 
         <span aria-hidden className="mt-8 inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.22em] uppercase text-[var(--2pt-black)]/50 group-hover:text-[var(--2pt-black)] transition-[color,transform] duration-500 group-hover:translate-x-1">
           Read the case →

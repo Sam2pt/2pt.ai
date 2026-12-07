@@ -362,10 +362,10 @@ const ALL_CASES: CaseStudy[] = [
     // Coverage confirmed: Guardian, Telegraph, TechRadar, Elle, InStyle, Grazia, The Drum (7+).
     // Paltrow co-owner with equity and a role in strategy: The Drum (3 Apr 2024); co-owner and global community director: The Guardian; launch 13 Mar 2024: PR Newswire.
     metrics: [
-      { value: "7+", label: "Titles covered the launch, from The Guardian to The Drum" },
-      { value: "5", label: "Ad platforms read as one launch" },
+      { value: "5 → 1", label: "Ad platforms into one live view of downloads" },
+      { value: "US + UK", label: "Launched the same day, every channel read together" },
       // Same-day US and UK release: press release (Box 1493475860992).
-      { value: "Same day", label: "US and UK launch, every channel read in one view" },
+      { value: "7+", label: "Titles covered the launch, from The Guardian to The Drum" },
     ],
     deliverables: [
       "Launch dashboard spec and build in Looker Studio",
@@ -1681,13 +1681,39 @@ export const CASES_BY_SLUG = new Map(CASES.map((c) => [c.slug, c]))
 // Homepage order. Cases not yet in the list are skipped.
 const FEATURED_ORDER = ["yamaha", "pedigree", "harken-sweets", "accenture"]
 
-/** The case shown full width at the top of /work, ahead of the grid. */
-export const WORK_SPOTLIGHT = {
-  slug: "moments-of-space",
-  image: "/images/work/moments-of-space/mos-gwyneth-shoot.jpg",
-  imagePosition: "center 28%",
-  validator: "Co-owned by Gwyneth Paltrow",
+/** Cases shown full width at the top of /work, ahead of the grid, each led by a recognisable face. */
+export type WorkSpotlight = {
+  slug: string
+  image: string
+  imagePosition: string
+  alt: string
+  validator: string
+  /** Optional override for the card's numbers. The first one is shown large. Defaults to the case metrics. */
+  metrics?: { value: string; label: string }[]
 }
+export const WORK_SPOTLIGHTS: WorkSpotlight[] = [
+  {
+    slug: "moments-of-space",
+    image: "/images/work/moments-of-space/mos-gwyneth-shoot.jpg",
+    imagePosition: "center 28%",
+    alt: "Gwyneth Paltrow on the Moments of Space launch shoot",
+    validator: "Co-owned by Gwyneth Paltrow",
+  },
+  {
+    // Image from the Declaration homepage we built (wp-content banner_shot.png), set on the brand navy.
+    slug: "declaration-partners",
+    image: "/images/work/declaration-partners/declaration-rubenstein.jpg",
+    imagePosition: "right center",
+    alt: "David M. Rubenstein, anchor investor of Declaration Partners",
+    validator: "Anchored by David M. Rubenstein",
+    // $1.9B AUM as of 30 Jun 2026: declarationpartners.com homepage.
+    metrics: [
+      { value: "4+ years", label: "As the firm’s digital partner, from first site to handover" },
+      { value: "$1.9B", label: "Assets under management at the firm" },
+      { value: "14", label: "Podcast episodes launched" },
+    ],
+  },
+]
 export const FEATURED_CASES = FEATURED_ORDER.map((slug) => CASES.find((c) => c.slug === slug)).filter(
   (c): c is CaseStudy => Boolean(c),
 )
