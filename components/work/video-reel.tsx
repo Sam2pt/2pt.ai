@@ -133,16 +133,21 @@ export function VideoReel({ reel, tone, client }: Props) {
           {strip.map((clip, i) => (
             <figure key={`${clip.src}-${i}`} className={`shrink-0 ${tile}`} aria-hidden={i >= reel.clips.length ? true : undefined}>
               <div className="relative overflow-hidden bg-white/[0.04] border border-white/10" style={{ aspectRatio: aspect }}>
-                <video
-                  src={clip.src}
-                  poster={clip.poster}
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  aria-label={clip.label}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
+                {isImage(clip.src) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={clip.src} alt={clip.label} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                ) : (
+                  <video
+                    src={clip.src}
+                    poster={clip.poster}
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    aria-label={clip.label}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                )}
               </div>
               <figcaption className="mt-3 text-[10px] font-mono tracking-[0.22em] uppercase text-white/45 truncate">
                 {clip.label}

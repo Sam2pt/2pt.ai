@@ -349,13 +349,13 @@ const ALL_CASES: CaseStudy[] = [
     client: "Moments of Space",
     sector: "Wellness tech · Celebrity app launch",
     year: "2024",
-    title: "Measuring the launch of Gwyneth Paltrow’s meditation app.",
+    title: "Gwyneth Paltrow’s app launch, read live across every channel.",
     lead:
       "Gwyneth Paltrow came on as co-owner. We built the analytics that showed what was really driving downloads.",
     challenge:
-      "Moments of Space was relaunching as the eyes-open meditation app, with Gwyneth Paltrow joining as co-owner and global community director. A celebrity launch draws attention everywhere at once: press, podcasts, paid social and the app stores. Spend would run across five ad platforms. The team needed to know which of it was turning attention into downloads, and fast.",
+      "Moments of Space was relaunching as the eyes-open meditation app, with AI-personalised sessions, a walking mode and Gwyneth Paltrow joining as co-owner and global community director. A celebrity launch draws attention everywhere at once: press, podcasts, paid social and the app stores. Spend would run across five ad platforms. The team needed to know which of it was turning attention into downloads, and fast.",
     approach:
-      "We built one launch dashboard in Looker Studio, pulling Meta, Google Ads, TikTok, Apple Search Ads and Google Play into a single view, with app downloads as the north star. Every launch asset, from the Gwyneth-led films to the static adapts, could be read against the same number. Then we wrote an actionable insight report: what each channel was really delivering, and where the next dollar should go.",
+      "We built one launch dashboard in Looker Studio, pulling Meta, Google Ads, TikTok, Apple Search Ads and Google Play into a single view, with app downloads as the north star and an overview the founders could put in front of investors. Every launch asset, from the Gwyneth-led films to the static adapts, could be read against the same number. Then we wrote an actionable insight report: what each channel was really delivering, and where the next dollar should go.",
     services: ["Customer intelligence", "Technology"],
     // Box: invoice 2171389972771 (Dashboard Development and Actionable Insight Report), dashboard spec 1488195681408. Paltrow co-owner, launch 13 Mar 2024: PR Newswire.
     // No download figures are public or in Box: none claimed. App Store screenshots are the client's product, used as the visual.
@@ -364,7 +364,8 @@ const ALL_CASES: CaseStudy[] = [
     metrics: [
       { value: "7+", label: "Titles covered the launch, from The Guardian to The Drum" },
       { value: "5", label: "Ad platforms read as one launch" },
-      { value: "1", label: "North star for every channel: app downloads" },
+      // Same-day US and UK release: press release (Box 1493475860992).
+      { value: "Same day", label: "US and UK launch, every channel read in one view" },
     ],
     deliverables: [
       "Launch dashboard spec and build in Looker Studio",
@@ -408,24 +409,33 @@ const ALL_CASES: CaseStudy[] = [
         "The launch landed with Gwyneth Paltrow front and centre, and coverage from The Guardian, The Telegraph and The Drum to TechRadar, Elle, InStyle and Grazia. Behind it, every platform reported into one view, so the team could see which channels and which creative were turning that attention into downloads, and act on it.",
       points: [
         { value: "3", label: "Creative routes read side by side: Open your eyes, Awareness of Sound, Any moment" },
+        // Box From Clients folder: 13 podcast Q&A topics, each cut 1:1 and 9:16.
+        { value: "13", label: "Gwyneth Q&A topics in the launch, each cut for every platform" },
       ],
     },
-    // Launch creative supplied by the client (Box 257424524584): the campaign we measured, not ours.
+    // Launch creative supplied by the client (Box 251167739669 From Clients): the campaign we measured, not ours.
+    // Clips are 9s cuts from Box's 360p previews.
     reel: {
       aspect: "4/5",
-      eyebrow: "The launch",
+      eyebrow: "The launch we measured",
       title: "Open your eyes to a new reality.",
-      caption: "The launch campaign we measured across Meta, Google, TikTok, Apple Search Ads and Google Play.",
+      caption:
+        "The Moments of Space team’s launch: hero film, Gwyneth’s welcome, the podcast Q&A series, the app itself and the shoot behind it. Every piece reported into one dashboard.",
       clips: [
-        { src: "/images/work/moments-of-space/mos-ad-any-moment.jpg", label: "Meditate in any moment" },
-        { src: "/images/work/moments-of-space/mos-ad-awareness-of-sound.jpg", label: "Awareness of Sound, read by Gwyneth Paltrow" },
+        { src: "/videos/work/moments-of-space/mos-hero-cut.mp4", poster: "/videos/work/moments-of-space/mos-hero-cut.jpg", label: "Hero film" },
+        { src: "/videos/work/moments-of-space/mos-welcome-selfie.mp4", poster: "/videos/work/moments-of-space/mos-welcome-selfie.jpg", label: "Gwyneth’s welcome" },
         { src: "/images/work/moments-of-space/mos-ad-open-your-eyes.jpg", label: "Open your eyes" },
+        { src: "/videos/work/moments-of-space/mos-podcast-creativity.mp4", poster: "/videos/work/moments-of-space/mos-podcast-creativity.jpg", label: "Podcast Q&A: creativity" },
+        { src: "/images/work/moments-of-space/mos-ad-awareness-of-sound.jpg", label: "Awareness of Sound, read by Gwyneth Paltrow" },
+        { src: "/videos/work/moments-of-space/mos-app-tour.mp4", poster: "/videos/work/moments-of-space/mos-app-tour.jpg", label: "Inside the app" },
+        { src: "/videos/work/moments-of-space/mos-behind-scenes.mp4", poster: "/videos/work/moments-of-space/mos-behind-scenes.jpg", label: "Behind the scenes" },
+        { src: "/images/work/moments-of-space/mos-ad-any-moment.jpg", label: "Meditate in any moment" },
       ],
     },
     timeline: [
       { when: "Spec", what: "Launch dashboard spec across five ad platforms." },
       { when: "Build", what: "Looker Studio dashboard with app downloads as the north star." },
-      { when: "Launch", what: "Gwyneth Paltrow unveiled as co-owner. The campaign goes live." },
+      { when: "Launch", what: "Gwyneth Paltrow unveiled as co-owner. The US and UK go live the same day." },
       { when: "Insight", what: "Actionable report: what each channel delivered and where to spend next." },
     ],
   },
