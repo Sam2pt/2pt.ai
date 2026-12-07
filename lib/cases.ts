@@ -354,8 +354,8 @@ const ALL_CASES: CaseStudy[] = [
     // No download figures are public or in Box: none claimed. App Store screenshots are the client's product, used as the visual.
     // Paltrow co-owner with equity and a role in strategy: The Drum (3 Apr 2024); co-owner and global community director: The Guardian; launch 13 Mar 2024: PR Newswire.
     metrics: [
-      { value: "Co-owner", label: "Gwyneth Paltrow, with equity and a role in strategy" },
       { value: "5", label: "Ad platforms read as one launch" },
+      { value: "5+", label: "Titles covered the launch, from The Guardian to The Drum" },
       { value: "1", label: "North star for every channel: app downloads" },
     ],
     deliverables: [
@@ -378,7 +378,6 @@ const ALL_CASES: CaseStudy[] = [
       body:
         "The launch landed with Gwyneth Paltrow front and centre, and coverage from The Guardian and The Drum to TechRadar and Grazia. Behind it, every platform reported into one view, so the team could see which channels and which creative were turning that attention into downloads, and act on it.",
       points: [
-        { value: "5+", label: "Titles covered the launch: The Guardian, The Drum, TechRadar, Grazia, Yahoo" },
         { value: "3", label: "Creative routes read side by side: Open your eyes, Awareness of Sound, Any moment" },
       ],
     },
