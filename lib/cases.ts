@@ -576,7 +576,7 @@ const ALL_CASES: CaseStudy[] = [
         caption:
           "Dreamies’ Brand Store and A+ content as a set of modules: range banners, texture panels, lifestyle tiles from our shoot and animated films. New flavours and packs slot in without a redesign.",
         items: [
-          { src: "/images/work/dreamies/dreamies-amazon-range.jpg", alt: "Explore all our irresistible treats range banner", span: "wide" },
+          { src: "/images/work/dreamies/dreamies-amazon-range.jpg", alt: "Explore all our irresistible treats range banner", span: "wide", fit: "contain", bg: "#FCD800" },
           { src: "/images/work/dreamies/dreamies-amazon-cats-cant-resist.jpg", alt: "Cats Can’t Resist lifestyle tile with the Variety Snack Box" },
           { src: "/images/work/dreamies/dreamies-amazon-textures.jpg", alt: "Textures and flavours cats can’t resist panel" },
           { src: "/videos/work/dreamies/dreamies-amazon-snack.mp4", poster: "/videos/work/dreamies/dreamies-amazon-snack.jpg", alt: "Animated snack film: crunchy outside, soft inside", span: "wide", fit: "contain", bg: "#F9DA06" },

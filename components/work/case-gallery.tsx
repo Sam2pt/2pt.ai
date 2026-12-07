@@ -49,7 +49,7 @@ export function CaseGallery({ gallery: g, tone }: { gallery: Gallery; tone: Tone
                 fill
                 sizes={it.span === "wide" ? "(max-width: 768px) 100vw, 800px" : "(max-width: 768px) 100vw, 400px"}
                 quality={88}
-                className="object-cover transition-transform duration-[1200ms] ease-out hover:scale-[1.03] motion-reduce:transition-none"
+                className={`${it.fit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-[1200ms] ease-out hover:scale-[1.03] motion-reduce:transition-none`}
                 style={{ objectPosition: it.position ?? "center" }}
               />
             )}
