@@ -210,7 +210,7 @@ export const FAQ: FAQItem[] = [
     category: "about",
     question: "Where is Two Point Technologies based?",
     answer:
-      "Two Point Technologies has offices in New York (447 Broadway, NY 10013) and London (4th Floor, Silverstream House, 45 Fitzroy Street, Fitzrovia W1T 6EB). The studio was founded in 2017 and has around 30 people across strategy, creative, media, data and engineering.",
+      "Two Point Technologies is headquartered in New York (447 Broadway, NY 10013), with a studio in London (4th Floor, Silverstream House, 45 Fitzroy Street, Fitzrovia W1T 6EB). The studio was founded in 2017 and has around 30 people across strategy, creative, media, data and engineering.",
   },
   {
     id: "who-founded-2pt",
@@ -231,7 +231,7 @@ export const FAQ: FAQItem[] = [
     category: "about",
     question: "Is 2PT a creative agency in New York?",
     answer:
-      "Yes. 2PT is a creative, marketing and AI agency with its US studio at 447 Broadway in SoHo, New York, and a second studio in London. One team runs strategy, creative, media and technology for brands including Mars Petcare, Yamaha, Kyndryl and Accenture.",
+      "Yes. 2PT is a creative, marketing and AI agency headquartered at 447 Broadway in SoHo, New York, with a second studio in London. One team runs strategy, creative, media and technology for brands including Mars Petcare, Yamaha, Kyndryl and Accenture.",
   },
 ]
 

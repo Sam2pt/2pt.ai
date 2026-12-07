@@ -219,9 +219,11 @@ const organizationSchema = {
     affiliation: { "@type": "Organization", name: ORG_NAME },
   },
   numberOfEmployees: { "@type": "QuantitativeValue", value: 30 },
+  // New York is the headquarters, listed first; London is the second studio.
   address: [
     {
       "@type": "PostalAddress",
+      name: "Headquarters",
       streetAddress: "447 Broadway",
       addressLocality: "New York",
       addressRegion: "NY",
@@ -315,7 +317,7 @@ const nyOfficeSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}#office-ny`,
-  name: `${ORG_NAME}, New York`,
+  name: `${ORG_NAME}, New York (headquarters)`,
   parentOrganization: { "@id": `${SITE_URL}#organization` },
   url: `${SITE_URL}#offices`,
   image: `${SITE_URL}/opengraph-image`,

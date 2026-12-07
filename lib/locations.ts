@@ -41,7 +41,7 @@ export const LOCATIONS: Location[] = [
       "2PT is a creative, marketing and AI agency at 447 Broadway, New York. Strategy, creative, media and AI tools, run as one team for brands across the US.",
     h1: ["A creative, marketing and AI agency", "in New York."],
     intro:
-      "We are a studio of marketers, creatives and engineers at 447 Broadway in SoHo. Strategy, creative, media and the software underneath, run as one team. Brands come to us to launch, to grow, and to build the AI tools their marketing runs on.",
+      "Our headquarters is at 447 Broadway in SoHo: a studio of marketers, creatives and engineers. Strategy, creative, media and the software underneath, run as one team. Brands come to us to launch, to grow, and to build the AI tools their marketing runs on.",
     address: {
       street: "447 Broadway",
       locality: "New York",
@@ -82,7 +82,7 @@ export const LOCATIONS: Location[] = [
     faqs: [
       {
         q: "Where is 2PT’s New York office?",
-        a: "At 447 Broadway, New York, NY 10013, in SoHo. Our other studio is at 45 Fitzroy Street in London.",
+        a: "At 447 Broadway, New York, NY 10013, in SoHo. New York is our headquarters. Our London studio is at 45 Fitzroy Street in Fitzrovia.",
       },
       {
         q: "What kind of agency is 2PT?",
@@ -106,7 +106,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         q: "Is 2PT the same as 2POINT Agency?",
-        a: "No. 2PT is Two Point Technologies, online at 2pt.ai, with studios at 447 Broadway in New York and 45 Fitzroy Street in London. It is not connected to 2POINT Agency.",
+        a: "No. 2PT is Two Point Technologies, online at 2pt.ai, headquartered at 447 Broadway in New York, with a studio at 45 Fitzroy Street in London. It is not connected to 2POINT Agency.",
       },
       {
         q: "Which industries does 2PT work in?",
@@ -137,7 +137,7 @@ export const LOCATIONS: Location[] = [
       "2PT is a creative, marketing and AI agency at 45 Fitzroy Street, London. Strategy, creative, media and AI tools, run as one team for UK and global brands.",
     h1: ["A creative, marketing and AI agency", "in London."],
     intro:
-      "We are a studio of marketers, creatives and engineers at 45 Fitzroy Street in Fitzrovia. Strategy, creative, media and the software underneath, run as one team. UK and global brands come to us to launch, to grow, and to build the AI tools their marketing runs on.",
+      "Our London studio is at 45 Fitzroy Street in Fitzrovia, working with the team at our New York headquarters. Strategy, creative, media and the software underneath, run as one team. UK and global brands come to us to launch, to grow, and to build the AI tools their marketing runs on.",
     address: {
       building: "4th Floor, Silverstream House",
       street: "45 Fitzroy Street",
@@ -178,7 +178,7 @@ export const LOCATIONS: Location[] = [
     faqs: [
       {
         q: "Where is 2PT’s London office?",
-        a: "On the 4th floor of Silverstream House, 45 Fitzroy Street, London W1T 6EB, in Fitzrovia. Our other studio is at 447 Broadway in New York.",
+        a: "On the 4th floor of Silverstream House, 45 Fitzroy Street, London W1T 6EB, in Fitzrovia. Our headquarters is at 447 Broadway in New York.",
       },
       {
         q: "What kind of agency is 2PT?",
@@ -202,7 +202,7 @@ export const LOCATIONS: Location[] = [
       },
       {
         q: "Is 2PT the same as 2POINT Agency?",
-        a: "No. 2PT is Two Point Technologies, online at 2pt.ai, with studios at 447 Broadway in New York and 45 Fitzroy Street in London. It is not connected to 2POINT Agency.",
+        a: "No. 2PT is Two Point Technologies, online at 2pt.ai, headquartered at 447 Broadway in New York, with a studio at 45 Fitzroy Street in London. It is not connected to 2POINT Agency.",
       },
       {
         q: "Which industries does 2PT work in?",
